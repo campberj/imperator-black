@@ -31,7 +31,15 @@ public sealed class TroopValueCalculator(ContentSet content)
     private readonly Dictionary<string, double> _meleeBases = new();
     private readonly Dictionary<(int Armour, int Wounds), double> _survivals = new();
 
-    private static double Rounded(double value, int decimals) => Math.Round(value, decimals, MidpointRounding.ToEven);
+    /// <summary>
+    /// Rounds as Python's <c>round()</c> does: on the double's own decimal value, half to even. Math.Round(double, int)
+    /// scales by 10^n first, which can land a value just above a half exactly on it (3.1 × 1.5 → 46.5 → 4.6, where
+    /// Python gives 4.7). The shortest round-trip string ("G17") keeps the double's value, so decimal rounding agrees.
+    /// </summary>
+    private static double Rounded(double value, int decimals) =>
+        (double)Math.Round(decimal.Parse(value.ToString("G17", System.Globalization.CultureInfo.InvariantCulture),
+            System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture),
+            decimals, MidpointRounding.ToEven);
 
     public double Multiplier(int? value)
     {
