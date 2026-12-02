@@ -406,7 +406,8 @@ def reference():
         p, k = load_pack(f)
         prices = price_pack(p, k)
         data["packs"][p["id"]] = {
-            "file": str(f.relative_to(ROOT)), "errors": check_pack(p, k),
+            "file": str(f.relative_to(ROOT)), "pack": p, "errors": check_pack(p, k),
+            "error_subjects": sorted({x.split(":")[0] for x in check_pack(p, k)}),
             "troops": {i: {"tv": v, "requisition": r} for i, (v, r, _) in prices.items()},
             "weapon_base": {w["id"]: _with(k, lambda: tvm.weapon_base(w["id"])) for w in p.get("weapons", {}).get("ranged", [])},
         }

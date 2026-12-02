@@ -1,6 +1,6 @@
 # Unit builder
 
-**Status:** Proposed (decision 6.19, expanding 6.12). Written 2026-12-02 from RJ's answers. Nothing here is built yet.
+**Status:** Proposed (decision 6.19, expanding 6.12). Written 2026-12-02 from RJ's answers. Stage B0 done (2026-12-02): chapter 15 *Building troops, kit and factions*, `content/building.yaml`, `tools/packs.py`, the sample pack [`docs/packs/void_corsairs.yaml`](../packs/void_corsairs.yaml) and the [calibration](../analysis/builder-calibration.md). App tasks 28–31 are B1–B4.
 
 Players stat up their own models: troops, the kit they carry, fireteams, whole factions. The builder prices each troop by chapter 15, checks it against the rules, and prints its cards and a force roster. Anyone can use it from a link, with nothing to install, so a friend can build a force for a two-player game (chapter 16).
 
@@ -12,6 +12,9 @@ Players stat up their own models: troops, the kit they carry, fireteams, whole f
 | What players can make | **Custom troops**, **custom kit** (weapons, armour, gear), **fireteams and forces**, **custom factions**. |
 | How strict | **Two modes.** *Standard* enforces chapter 15's limits. *Open* allows anything the engine can resolve, priced the same way and marked **Open** on every card and roster. |
 | Timing | No rush: build the whole tool in order, no shortcut first slice. |
+| Weapon limits (standard mode) | **Weapon classes** with caps: sidearm, carbine, rifle, support, heavy, launcher, and melee. |
+| Gear | **Renamed copies** of core items, plus an **initial list** of new generic gear: grapple line, camouflage cloak, stim injector, command uplink, motion scanner (proposed, unplayed). |
+| Order | Claude's call: the builder (app tasks 28–31) goes before the campaign engine and screens (26–27). |
 
 ## 1. What a player makes: a pack
 
@@ -48,6 +51,8 @@ A pack's ids are namespaced (`<pack>/<id>`). A pack may use any core kit by its 
 6. **Not buildable:** new skills and new keywords. The rules only know the listed ones; a new one is a rules change, made in content by RJ.
 
 **Calibration.** The simulator generates a spread of standard-mode custom troops and kit and runs the troop value duels (`--values`). The ranking must hold up (Spearman ≥ 0.8, today's core troops score 0.84) before the additions settle.
+
+**Result (2026-12-02):** custom troops rank **0.67**. Heavy, high-damage and long-range weapons are underpriced; 2d4 weapons and sidearms overpriced. A steeper weapon curve with more weight on weapons reaches 0.80 and improves core troops to 0.87, but raises every core Troop Value by about a quarter, and the game sizes with them. That choice is RJ's; the formula is unchanged until he makes it. [Write-up](../analysis/builder-calibration.md).
 
 ## 3. Architecture
 
@@ -96,4 +101,4 @@ B1 to B4 become app tasks (*chatgpt authorized*) once B0 settles. Claude reviews
 - **Open-mode prices extrapolate** past the calibrated ranges. The card says so.
 - **Gear effects menu:** deferred until packs show a need.
 - **Chapter 16 is unplayed.** The first games with RJ's friend are its first test: log them with the playtest template.
-- **Order against the campaign tasks (25–27)** is RJ's call.
+- **The weapon formula** (calibration above): keep it, or steepen it and raise every Troop Value and game size. RJ's call.

@@ -34,7 +34,7 @@ Last updated: 2026-10-23, rules v0.5 (chapters 10–16: solo opponent, ship layo
 
 These are foundations that don't depend on unfinished rules. Each should leave CI green.
 
-**Open tasks, suggested order: 24, 25, 26, 27, then 22.** Tasks 1–21 and 23 are done. Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
+**Open tasks, suggested order: 24 and 25 (in review), then the unit builder 28, 29, 30, 31, then the campaign game 26, 27, then 22.** Tasks 1–21 and 23 are done. Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
 
 ### 1. Move tests to xUnit ✅ done (2026-10-20)
 
@@ -321,6 +321,62 @@ Authorized 2026-11-09 (RJ, decision 7.17): the paper playthrough gate is waived,
 - **Out of scope:** procedural campaigns, the base and its threat track, events with choices, accounts, and anything during the tabletop game (the paper dashboard covers that).
 - **Done when:** a Vitest run plays Foundry Moon through the screens against mocked task 26 responses along one branch (1 Decisive → 2A → 3) to the end screen; each screen has its own test; the PR description carries a screen capture of each of the four screens (hub, briefing, debrief, end) for RJ's review; lint, tests and build pass.
 
+### 28. Unit builder B1: packs in Core — *chatgpt authorized*
+
+Decision 6.19, plan [`docs/design/unit-builder.md`](../docs/design/unit-builder.md). Rules: chapter 15 *Building troops, kit and factions*, limits in `content/building.yaml`. Reference implementation: **`tools/packs.py`**; fixture **`app/tests/Imperator.Core.Tests/Fixtures/pack-reference.json`** (`python3 tools/packs.py --reference`; CI fails if stale). It holds three packs, each with the pack itself as JSON, its errors and the subjects of those errors, and its troops' TV and Requisition and weapons' base values:
+- `void_corsairs`: valid, standard mode (`docs/packs/void_corsairs.yaml`);
+- `open_heroes`: valid, open mode;
+- `broken_pack`: one error of every kind.
+
+- `ContentSet` gains `building` (typed records for `content/building.yaml`).
+- `Imperator.Core/Packs/`: pack records (the schema of `docs/packs/void_corsairs.yaml`: header, faction, weapons, armour, gear and grenade copies, troops, fireteams, forces); a loader from JSON; `PackChecker` porting every check in `tools/packs.py` (both modes); pricing of pack troops by extending `TroopValueCalculator` with the pack's kit (renamed copies cost what their original costs); force TV against the chapter 16 size.
+- Also port `--check-core`: every core troop passes the standard limits, and every core ranged weapon fits a class except `ac20`, `droideka_cannons` and `dsd1_cannon`.
+- API (local app): `POST /packs/check` takes a pack and returns its errors, each troop's TV, Requisition and breakdown, and each force's TV.
+- **Done when:** for each fixture pack, the set of error subjects (the text before the first colon) matches, and every TV, Requisition and weapon base matches exactly; the core check matches; CI is green. Messages may be worded differently from the Python, but each names its subject the same way.
+
+### 29. Unit builder B2: Core in the browser and the public site — *chatgpt authorized*
+
+The builder must work from a link with no server (RJ, 2026-12-02), and rules math stays in Core (ADR-001). Needs task 28.
+
+- `app/src/Imperator.Wasm`: `Imperator.Core` compiled for `browser-wasm` (.NET 10), with a small `BuilderApi` exposing, by `[JSExport]`, the calls the pages need: content version; check and price a pack (task 28's result as JSON); price one troop with a given loadout; check a force. Content (`content.json`) is embedded.
+- Web: a **static build** (`npm --prefix app/web run build:static`) that bundles the content and uses the WebAssembly module wherever the pages now call `/content`, `/values`, `/fireteams` or `/forces/check`. Views that need the API (generators, campaigns) are left out of the static build. The local build is unchanged.
+- **GitHub Pages:** a workflow builds the static site and deploys it on every push to `main` (the repo is public), at `https://campberj.github.io/imperator-black/`.
+- A test loads the WebAssembly module in Node and checks every core troop against `troop-values-reference.json` and every pack against `pack-reference.json`.
+- **Measure first:** the compressed download size and the time to the first price on a mid-range laptop. Put both in the PR. If the download is over 10 MB compressed or the first price takes over 5 seconds, stop and report before task 30.
+- **Done when:** the site is live with the unit database, the reference and the force planner, priced through WebAssembly; the fixture tests pass through WebAssembly; size and timing are in the PR; CI is green.
+
+### 30. Unit builder B3: kit and troop screens — *chatgpt authorized*
+
+Screens 1 to 3 of the plan (*Packs*, *Kit*, *Troop*). Needs task 29. Every limit, message and price comes from Core; nothing from chapter 15 is typed into the web app.
+
+- **Packs:** new, import, export (`<id>.ibpack.json`), share link, mode (standard or open), and a warning when a pack was priced against an older content version, showing what changed.
+  - Drafts are kept in browser storage (wrap every read and write in try/catch; the page must work without it). The exported file is the durable copy.
+  - A **share link** carries the pack compressed in the URL fragment; when it is too long, say so and offer the file.
+- **Kit:** ranged weapons by class (pickers show only what the class allows in standard mode), melee weapons, armour, and renamed copies of core gear and grenades. Each item's cost appears as it changes.
+- **Troop:** start from the baseline or a copy of any core troop. Set attributes, Move, Wounds, Size, armour, weapon and options, melee, gear, grenades and skills. TV, Requisition and the breakdown update live, laid out like chapter 15's example. Rule messages appear beside the field they concern, with a card preview (reuse `UnitCard`). Faction kit from another faction is not offered.
+- **Done when:**
+  - a Vitest run builds the Void Corsairs pack through the screens, and the exported JSON equals `docs/packs/void_corsairs.yaml` read as data, with every price matching the fixture;
+  - importing `broken_pack` shows its errors;
+  - the screens work in both the static and the local build;
+  - lint, tests and build pass, and the PR has screen captures of the three screens.
+
+### 31. Unit builder B4: fireteams, forces and printing — *chatgpt authorized*
+
+Screens 4 to 6 of the plan. Needs task 30.
+
+- **Fireteams:** pick a type, fill its slots from the pack's troops (class counts checked by Core, messages beside the slots).
+- **Forces:** pick a game size (chapter 16), add fireteams and characters, see the TV total against the limit (task 20's force check plus the pack).
+- **Print:**
+  - cards for a force or a whole pack, laid out like `tools/print_sheets.py`'s cards: 3.5" × 5", four to a letter page, cut marks, 100% scale;
+  - a roster sheet;
+  - the page title names the PDF `ImperatorBlack_<pack>-cards` or `ImperatorBlack_<pack>-roster` when printed to PDF;
+  - open-mode troops carry an **Open** mark on card and roster.
+- **Done when:**
+  - Vitest covers each screen;
+  - the Corsair boarding party totals 301 TV against the patrol limit of 350;
+  - the PR shows a printed page of cards beside `docs/print/ImperatorBlack_unit-cards.pdf`;
+  - lint, tests and build pass.
+
 ### 22. Stop and check the roadmap
 
 Beyond this, the app's real features wait on rules:
@@ -328,7 +384,7 @@ Beyond this, the app's real features wait on rules:
 | App feature | Waits on |
 |---|---|
 | Live mission dashboard (alert, clock, contacts, models during play) | Saved game state; built with the Phase 7 campaign tracker (RJ, 2026-10-22). The paper dashboard is `docs/print/ImperatorBlack_mission-dashboard.pdf`. |
-| Custom troop and unit builder | Ready after tasks 16, 18 and 20: chapter 15 limits and costs; Phase 9 (decision 6.12) |
+| Custom troop and unit builder | Tasks 28–31 (decision 6.19). Factions as solo enemies (behaviours, contact tables) come later. |
 | Campaign game (Phase 9) | Short arcs: tasks 25–27. Procedural campaigns, the base and its threat track, events with choices: S3, after Foundry Moon runs in the app (decisions 1.11, 7.14–7.17). |
 
 Planned app feature (RJ, 2026-10-20): an in-app reference that explains every gear item, keyword and special rule, read from `content/` (the list will grow). Build it from the same `text` fields the rulebook tables use.
