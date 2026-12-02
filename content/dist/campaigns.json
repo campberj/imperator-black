@@ -19,7 +19,7 @@
           "label": "1",
           "file": "1-lights-out.yaml",
           "board": "Industrial table, 36\" × 36\" (generated layout)",
-          "force": "250 TV, 6 models",
+          "force": "325 TV, 6 models",
           "mission": {
             "id": "foundry-moon-1-lights-out",
             "title": "Foundry Moon 1: Lights Out at Refinery Nine",
@@ -33,7 +33,7 @@
             "opposition": "separatist",
             "size": "small",
             "force_limit": {
-              "tv": 250,
+              "tv": 325,
               "models": 6
             },
             "clock": {
@@ -76,7 +76,7 @@
               },
               {
                 "heading": "Force",
-                "text": "Republic: up to 250 TV and 6 models from the roster (chapter 14, short arcs)."
+                "text": "Republic: up to 325 TV and 6 models from the roster (chapter 14, short arcs)."
               }
             ],
             "board": {
@@ -440,7 +440,7 @@
           "label": "2A",
           "file": "2a-krakens-convoy.yaml",
           "board": "Desert table, 35\" × 43\" (Gym 2)",
-          "force": "300 TV, 7 models",
+          "force": "400 TV, 7 models",
           "mission": {
             "id": "foundry-moon-2a-krakens-convoy",
             "title": "Foundry Moon 2A: Kraken's Convoy",
@@ -458,7 +458,7 @@
             "opposition": "separatist",
             "size": "small",
             "force_limit": {
-              "tv": 300,
+              "tv": 400,
               "models": 7
             },
             "clock": {
@@ -894,7 +894,7 @@
               },
               {
                 "heading": "Force",
-                "text": "Republic: up to 300 TV and 7 models from the soldiers fit for duty (chapter 14, short arcs)."
+                "text": "Republic: up to 400 TV and 7 models from the soldiers fit for duty (chapter 14, short arcs)."
               }
             ]
           }
@@ -903,7 +903,7 @@
           "label": "2B",
           "file": "2b-bring-them-home.yaml",
           "board": "Desert table, 35\" × 43\" (Gym 2)",
-          "force": "300 TV, 7 models",
+          "force": "400 TV, 7 models",
           "mission": {
             "id": "foundry-moon-2b-bring-them-home",
             "title": "Foundry Moon 2B: Bring Them Home",
@@ -921,7 +921,7 @@
             "opposition": "separatist",
             "size": "small",
             "force_limit": {
-              "tv": 300,
+              "tv": 400,
               "models": 7
             },
             "clock": {
@@ -1268,30 +1268,30 @@
                 "grade": "Decisive",
                 "to": "3",
                 "effects": {
-                  "force_tv": 50,
+                  "force_tv": 65,
                   "initiative": "player"
                 },
                 "report": "SITREP. Pilot recovered unhurt. Gunship Two-Nine available for insertion.",
-                "text": "Mission 3, The Foundry Ship. The pilot flies the surviving gunship: mission 3's force limit is 50 TV higher, and the Republic wins initiative in round 1."
+                "text": "Mission 3, The Foundry Ship. The pilot flies the surviving gunship: mission 3's force limit is 65 TV higher, and the Republic wins initiative in round 1."
               },
               {
                 "grade": "Marginal",
                 "to": "3",
                 "effects": {
-                  "force_tv": 50
+                  "force_tv": 65
                 },
                 "report": "SITREP. Pilot recovered. Gunship Two-Nine available for insertion.",
-                "text": "Mission 3, The Foundry Ship. The pilot flies the surviving gunship: mission 3's force limit is 50 TV higher."
+                "text": "Mission 3, The Foundry Ship. The pilot flies the surviving gunship: mission 3's force limit is 65 TV higher."
               },
               {
                 "grade": "Failure",
                 "to": "3",
                 "effects": {
-                  "force_tv": -50,
+                  "force_tv": -65,
                   "alert_start": 1
                 },
                 "report": "SITREP. Pilot lost. No gunship support. Ground approach only.",
-                "text": "Mission 3, The Foundry Ship. No gunship and no pilot: mission 3's force limit is 50 TV lower, and its alert track starts 1 higher."
+                "text": "Mission 3, The Foundry Ship. No gunship and no pilot: mission 3's force limit is 65 TV lower, and its alert track starts 1 higher."
               }
             ],
             "special_rules": [
@@ -1343,7 +1343,7 @@
               },
               {
                 "heading": "Force",
-                "text": "Republic: up to 300 TV and 7 models from the soldiers fit for duty (chapter 14, short arcs)."
+                "text": "Republic: up to 400 TV and 7 models from the soldiers fit for duty (chapter 14, short arcs)."
               }
             ]
           }
@@ -1352,7 +1352,7 @@
           "label": "3",
           "file": "3-the-foundry-ship.yaml",
           "board": "Frigate command deck, 30\" × 18\" (corvette layout, deck 8)",
-          "force": "350 TV, 8 models (400 or 300 after 2B)",
+          "force": "450 TV, 8 models (515 or 385 after 2B)",
           "mission": {
             "id": "foundry-moon-3-the-foundry-ship",
             "title": "Foundry Moon 3: The Foundry Ship",
@@ -1366,7 +1366,7 @@
             "opposition": "separatist",
             "size": "small",
             "force_limit": {
-              "tv": 350,
+              "tv": 450,
               "models": 8
             },
             "clock": {
@@ -1409,7 +1409,7 @@
               },
               {
                 "heading": "Force",
-                "text": "Republic: up to 350 TV and 8 models from the soldiers fit for duty (chapter 14, short arcs); 400 or 300 TV after 2B."
+                "text": "Republic: up to 450 TV and 8 models from the soldiers fit for duty (chapter 14, short arcs); 515 or 385 TV after 2B."
               }
             ],
             "board": {
@@ -1751,7 +1751,7 @@
             "special_rules": [
               {
                 "title": "From mission 2",
-                "text": "2A Decisive: remove two contact chips of your choice before play; Marginal: remove one. 2A Failure: alert starts 1 higher. 2B Decisive: +50 TV and the Republic wins initiative in round 1; Marginal: +50 TV; Failure: -50 TV and alert starts 1 higher."
+                "text": "2A Decisive: remove two contact chips of your choice before play; Marginal: remove one. 2A Failure: alert starts 1 higher. 2B Decisive: +65 TV and the Republic wins initiative in round 1; Marginal: +65 TV; Failure: -65 TV and alert starts 1 higher."
               },
               {
                 "title": "General Grievous",

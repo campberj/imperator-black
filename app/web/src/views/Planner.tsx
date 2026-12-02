@@ -10,7 +10,7 @@ type Character = { troop: string; joins?: string; weapon?: string; armour?: stri
 type Soldier = { troop: string; group: number; weapon?: string; armour?: string; gear?: string[] }
 type Plan = { name: string; faction: string; setting: 'fireteam' | 'soldier'; source: string; sourceId?: string; tvLimit?: number; modelLimit?: number; fireteams: Team[]; characters: Character[]; soldiers: Soldier[] }
 type Result = { tv: number; models: number; fireteams: number; characters: number; findings: { code: string; subject?: string; message: string }[]; team_totals: { id: string; tv: number; models: number }[]; character_totals: { index: number; tv: number }[]; troop_values: Record<string, number> }
-const example = (): Plan => ({ name: 'My force', faction: 'republic', setting: 'fireteam', source: 'custom', tvLimit: 350, fireteams: [], characters: [], soldiers: [] })
+const example = (): Plan => ({ name: 'My force', faction: 'republic', setting: 'fireteam', source: 'custom', tvLimit: 475, fireteams: [], characters: [], soldiers: [] })
 export function Planner({ content }: { content: Content }) {
   const params = useHashParams()
   const encoded = params.get('plan')

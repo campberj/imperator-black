@@ -13,7 +13,7 @@ tier: 3
 opposition: separatist
 size: small
 force_limit:
-  tv: 350
+  tv: 450
   models: 8
 clock:
   die: d4
@@ -48,7 +48,7 @@ briefing:
   text: 'Out by the airlock (P1). Enemy entry and exit: P3. Second enemy exit: secondary airlock (S2). Small mission: 20 minutes,
     clock die d4. Check-ins every 5 minutes from minute 10.'
 - heading: Force
-  text: 'Republic: up to 350 TV and 8 models from the soldiers fit for duty (chapter 14, short arcs); 400 or 300 TV after
+  text: 'Republic: up to 450 TV and 8 models from the soldiers fit for duty (chapter 14, short arcs); 515 or 385 TV after
     2B.'
 board:
   width: 30
@@ -312,7 +312,7 @@ arc:
 special_rules:
 - title: From mission 2
   text: '2A Decisive: remove two contact chips of your choice before play; Marginal: remove one. 2A Failure: alert starts
-    1 higher. 2B Decisive: +50 TV and the Republic wins initiative in round 1; Marginal: +50 TV; Failure: -50 TV and alert
+    1 higher. 2B Decisive: +65 TV and the Republic wins initiative in round 1; Marginal: +65 TV; Failure: -65 TV and alert
     starts 1 higher.'
 - title: General Grievous
   text: 'At alert 4, Grievous and two MagnaGuards arrive at the enemy entry (P3), Alerted, Aggressive. Grievous is a Leader:

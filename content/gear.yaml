@@ -103,3 +103,30 @@ gear:
     text: "A droideka's shield generator. While the carrier has not Moved or rolled this round, it counts as in Heavy cover against every shot. Suppressive Fire ignores it, as it ignores cover."
     grants_skills: {}
     status: proposed
+
+  # Generic gear for custom factions (decision 6.19, RJ 2026-12-02: build out an initial list). Proposed: unplayed.
+  - id: grapple_line
+    name: Grapple line
+    text: "Climbing a sheer face, a ladder or through a window costs only the distance climbed: no obstacle cost and no doubling."
+    grants_skills: {}
+    status: proposed
+  - id: camo_cloak
+    name: Camouflage cloak
+    text: "While the carrier is in cover and has not Moved this round, a shot at it from beyond the firer's short range takes a further -1. Suppressive Fire ignores it, as it ignores cover."
+    grants_skills: {}
+    status: proposed
+  - id: stim_injector
+    name: Stim injector
+    text: "One use. As an action, the carrier, or a friendly model in base contact that is not Down, removes one Wounded marker."
+    grants_skills: {}
+    status: proposed
+  - id: command_uplink
+    name: Command uplink
+    text: "For Rally, a friendly model within 6\" of the carrier counts as within 6\" and in line of sight of any friendly Leader within 12\" of the carrier."
+    grants_skills: {}
+    status: proposed
+  - id: motion_scanner
+    name: Motion scanner
+    text: "At the start of each round, the carrier may reveal one enemy blind (chapter 16) or contact (chapter 10) within 12\", in line of sight or not."
+    grants_skills: {}
+    status: proposed

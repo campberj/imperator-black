@@ -560,6 +560,18 @@ def render(key):
         return table(["Charge", "Effect"], [(d["name"], d["effect"]) for d in data])
     if key == "armour.armour":
         return table(["Armour", "Value", "Keywords"], [(a["name"], a["value"], kw(a["keywords"])) for a in data])
+    if key == "building.weapon_classes":
+        def rng(v):
+            return f"{v[0]}–{v[1]}" if v[0] != v[1] else str(v[0])
+        rows = []
+        for c in data:
+            auto = rng(c["auto"]) if "auto" in c else (f"up to {c['auto_max']}" if c.get("auto_max") else "—")
+            rows.append((c["name"], f'up to {c["damage_max"]}', f'{c["short_range"][0]}"–{c["short_range"][1]}"',
+                         f'up to {c["ap_max"]}', auto, rng(c["explosion"]) if c.get("explosion") else "—",
+                         kw(c["keywords"]), c["text"]))
+        return table(["Class", "Damage", "Short range", "AP", "Auto", "Explosion", "Keywords allowed", "Notes"], rows)
+    if key == "building.tiers":
+        return table(["Tier", "Troops"], [(t["tier"], t["name"]) for t in data])
     if key.startswith("keywords."):
         return table(["Keyword", "Effect"], [(f'*{k["name"]}*', k["text"]) for k in data])
     raise KeyError(f"No renderer for table '{key}'")

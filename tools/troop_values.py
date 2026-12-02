@@ -68,6 +68,15 @@ def lethality(damage, ap):
     return sum(vals) / len(vals)
 
 
+@lru_cache(None)
+def weighted(damage, ap):
+    """Lethality raised to the formula's exponent, normalised so the reference weapon keeps its value."""
+    F = V["weapon_formula"]
+    p = F.get("lethality_exponent", 1.0)
+    ref = lethality(F["reference"]["damage"], F["reference"]["ap"]) if "reference" in F else 1.0
+    return lethality(damage, ap) ** p / ref ** (p - 1)
+
+
 def range_factor(short):
     for b in V["weapon_formula"]["range"]:
         if short <= b["up_to"]:
@@ -77,7 +86,7 @@ def range_factor(short):
 
 def shot_value(damage, ap, keywords, auto, explosion, short):
     F = V["weapon_formula"]
-    v = lethality(damage, ap) * range_factor(short)
+    v = weighted(damage, ap) * range_factor(short)
     if auto and "auto" in keywords:
         v *= 1 + (auto - 1) * F["auto_extra_target"]
     for k in keywords:
@@ -101,7 +110,7 @@ def weapon_base(wid):
 
 def melee_base(mid):
     m = MELEE[mid]
-    return round(lethality(m["damage"], m["ap"]) * V["melee_scale"], 1)
+    return round(weighted(m["damage"], m["ap"]) * V["melee_scale"], 1)
 
 
 @lru_cache(None)

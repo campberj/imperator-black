@@ -1,0 +1,967 @@
+{
+  "content_version": "0.5.0",
+  "packs": {
+    "void_corsairs": {
+      "file": "docs/packs/void_corsairs.yaml",
+      "pack": {
+        "kind": "pack",
+        "format": 1,
+        "id": "void_corsairs",
+        "name": "Void Corsairs",
+        "author": "Imperator Black (sample)",
+        "pack_version": 1,
+        "content_version": "0.5.0",
+        "mode": "standard",
+        "faction": {
+          "name": "Void Corsairs",
+          "side": "either",
+          "summary": "Salvage crews turned pirates: they board drifting hulks and slow freighters with cutting gear, scatterguns and nerve."
+        },
+        "weapons": {
+          "ranged": [
+            {
+              "id": "needler",
+              "name": "Needle pistol",
+              "class": "sidearm",
+              "damage": "2d6",
+              "short_range": 8,
+              "ap": 0,
+              "keywords": [
+                "handy"
+              ]
+            },
+            {
+              "id": "scattergun",
+              "name": "Scattergun",
+              "class": "carbine",
+              "damage": "2d12",
+              "short_range": 8,
+              "ap": 0,
+              "keywords": [
+                "handy"
+              ]
+            },
+            {
+              "id": "slug_rifle",
+              "name": "Slug rifle",
+              "class": "rifle",
+              "damage": "2d8",
+              "short_range": 24,
+              "ap": 0,
+              "keywords": []
+            },
+            {
+              "id": "rail_rifle",
+              "name": "Rail rifle",
+              "class": "rifle",
+              "damage": "2d10",
+              "short_range": 40,
+              "ap": 1,
+              "keywords": []
+            },
+            {
+              "id": "rotary",
+              "name": "Rotary gun",
+              "class": "support",
+              "damage": "2d8",
+              "short_range": 24,
+              "ap": 0,
+              "keywords": [
+                "auto",
+                "suppressing"
+              ],
+              "auto": 3
+            },
+            {
+              "id": "hull_cracker",
+              "name": "Hull cracker",
+              "class": "launcher",
+              "damage": "d8+d10",
+              "short_range": 18,
+              "ap": 1,
+              "keywords": [
+                "one_per_round",
+                "breach"
+              ],
+              "explosion": 2
+            }
+          ],
+          "melee": [
+            {
+              "id": "boarding_cutlass",
+              "name": "Boarding cutlass",
+              "damage": "2d10",
+              "ap": 0
+            }
+          ]
+        },
+        "armour": [
+          {
+            "id": "rig_plate",
+            "name": "Rig plate",
+            "value": 1,
+            "keywords": [
+              "sealed"
+            ]
+          },
+          {
+            "id": "salvage_hardsuit",
+            "name": "Salvage hardsuit",
+            "value": 2,
+            "keywords": [
+              "sealed"
+            ]
+          }
+        ],
+        "gear": [
+          {
+            "id": "plasma_cutter",
+            "name": "Plasma cutter",
+            "copy_of": "breaching_charge",
+            "text": "Cuts a hole the size of a door."
+          },
+          {
+            "id": "slicer_deck",
+            "name": "Slicer deck",
+            "copy_of": "hacking_rig"
+          }
+        ],
+        "grenades": [
+          {
+            "id": "shrapnel_charge",
+            "name": "Shrapnel charge",
+            "copy_of": "frag"
+          }
+        ],
+        "troops": [
+          {
+            "id": "corsair_captain",
+            "name": "Corsair Captain",
+            "role": "Leader",
+            "class": "leader",
+            "rank": "veteran",
+            "stats": {
+              "move": 6,
+              "shoot": 2,
+              "fight": 3,
+              "physique": 1,
+              "nerve": 3,
+              "tech": 1,
+              "wounds": 2,
+              "size": 2
+            },
+            "armour": "salvage_hardsuit",
+            "weapon": "needler",
+            "weapon_options": [
+              "scattergun"
+            ],
+            "melee": "boarding_cutlass",
+            "grenades": [
+              "shrapnel_charge"
+            ],
+            "gear": [
+              "motion_scanner"
+            ],
+            "skills": {
+              "leader": 1,
+              "void_trained": 1
+            },
+            "miniatures": "Any pirate or salvager captain"
+          },
+          {
+            "id": "corsair",
+            "name": "Corsair",
+            "role": "Rifleman",
+            "class": "trooper",
+            "rank": "regular",
+            "stats": {
+              "move": 6,
+              "shoot": 1,
+              "fight": 1,
+              "physique": 1,
+              "nerve": 1,
+              "tech": 0,
+              "wounds": 1,
+              "size": 2
+            },
+            "armour": "rig_plate",
+            "weapon": "slug_rifle",
+            "weapon_options": [
+              "scattergun"
+            ],
+            "melee": "boarding_cutlass",
+            "grenades": [
+              "shrapnel_charge"
+            ],
+            "gear": [],
+            "skills": {
+              "void_trained": 1
+            }
+          },
+          {
+            "id": "corsair_boarder",
+            "name": "Boarder",
+            "role": "Assaulter",
+            "class": "trooper",
+            "rank": "regular",
+            "stats": {
+              "move": 6,
+              "shoot": 1,
+              "fight": 2,
+              "physique": 2,
+              "nerve": 1,
+              "tech": 0,
+              "wounds": 2,
+              "size": 2
+            },
+            "armour": "salvage_hardsuit",
+            "weapon": "scattergun",
+            "melee": "boarding_cutlass",
+            "grenades": [
+              "shrapnel_charge"
+            ],
+            "gear": [
+              "grapple_line"
+            ],
+            "skills": {
+              "void_trained": 1
+            }
+          },
+          {
+            "id": "corsair_gunner",
+            "name": "Corsair Gunner",
+            "role": "Gunner",
+            "class": "specialist",
+            "rank": "regular",
+            "stats": {
+              "move": 5,
+              "shoot": 1,
+              "fight": 1,
+              "physique": 2,
+              "nerve": 1,
+              "tech": 0,
+              "wounds": 2,
+              "size": 2
+            },
+            "armour": "salvage_hardsuit",
+            "weapon": "rotary",
+            "melee": "boarding_cutlass",
+            "grenades": [],
+            "gear": [],
+            "skills": {
+              "void_trained": 1
+            }
+          },
+          {
+            "id": "corsair_rigger",
+            "name": "Rigger",
+            "role": "Data specialist",
+            "class": "specialist",
+            "rank": "regular",
+            "stats": {
+              "move": 6,
+              "shoot": 1,
+              "fight": 0,
+              "physique": 1,
+              "nerve": 1,
+              "tech": 3,
+              "wounds": 1,
+              "size": 2
+            },
+            "armour": "rig_plate",
+            "weapon": "needler",
+            "melee": "knife",
+            "grenades": [],
+            "gear": [
+              "slicer_deck",
+              "plasma_cutter"
+            ],
+            "skills": {
+              "void_trained": 1
+            }
+          },
+          {
+            "id": "corsair_breacher",
+            "name": "Breacher",
+            "role": "Anti-armour",
+            "class": "specialist",
+            "rank": "regular",
+            "stats": {
+              "move": 5,
+              "shoot": 2,
+              "fight": 1,
+              "physique": 2,
+              "nerve": 2,
+              "tech": 0,
+              "wounds": 2,
+              "size": 2
+            },
+            "armour": "salvage_hardsuit",
+            "weapon": "hull_cracker",
+            "melee": "boarding_cutlass",
+            "grenades": [],
+            "gear": [],
+            "skills": {
+              "void_trained": 1
+            }
+          },
+          {
+            "id": "corsair_longshot",
+            "name": "Longshot",
+            "role": "Marksman",
+            "class": "character",
+            "rank": "veteran",
+            "stats": {
+              "move": 6,
+              "shoot": 3,
+              "fight": 1,
+              "physique": 1,
+              "nerve": 2,
+              "tech": 1,
+              "wounds": 2,
+              "size": 2
+            },
+            "armour": "rig_plate",
+            "weapon": "rail_rifle",
+            "melee": "knife",
+            "grenades": [],
+            "gear": [
+              "camo_cloak"
+            ],
+            "skills": {
+              "marksman": 1,
+              "void_trained": 1
+            }
+          }
+        ],
+        "fireteams": [
+          {
+            "id": "corsair_crew",
+            "name": "Boarding crew",
+            "type": "line",
+            "summary": "Captain, riflemen and a rotary gunner.",
+            "slots": [
+              {
+                "troop": "corsair_captain",
+                "count": 1
+              },
+              {
+                "troop": "corsair",
+                "count": 3
+              },
+              {
+                "troop": "corsair_gunner",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "corsair_boarders",
+            "name": "Boarders",
+            "type": "assault",
+            "summary": "Scatterguns and cutlasses, with a rigger to open the way.",
+            "slots": [
+              {
+                "troop": "corsair_boarder",
+                "count": 3
+              },
+              {
+                "troop": "corsair_rigger",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "corsair_breach_team",
+            "name": "Breach team",
+            "type": "support",
+            "summary": "A hull cracker and its loader.",
+            "slots": [
+              {
+                "troop": "corsair_breacher",
+                "count": 1
+              },
+              {
+                "troop": "corsair_gunner",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "forces": [
+          {
+            "id": "corsair_patrol",
+            "name": "Corsair boarding party",
+            "size": "patrol",
+            "fireteams": [
+              "corsair_crew"
+            ],
+            "characters": [
+              "corsair_longshot"
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "error_subjects": [],
+      "troops": {
+        "corsair_captain": {
+          "tv": 86,
+          "requisition": 7
+        },
+        "corsair": {
+          "tv": 45,
+          "requisition": 4
+        },
+        "corsair_boarder": {
+          "tv": 76,
+          "requisition": 6
+        },
+        "corsair_gunner": {
+          "tv": 89,
+          "requisition": 7
+        },
+        "corsair_rigger": {
+          "tv": 43,
+          "requisition": 4
+        },
+        "corsair_breacher": {
+          "tv": 105,
+          "requisition": 9
+        },
+        "corsair_longshot": {
+          "tv": 91,
+          "requisition": 7
+        }
+      },
+      "weapon_base": {
+        "needler": 3.8,
+        "scattergun": 10.3,
+        "slug_rifle": 8.3,
+        "rail_rifle": 15.1,
+        "rotary": 21.1,
+        "hull_cracker": 19.4
+      }
+    },
+    "broken_pack": {
+      "file": "app/tests/Imperator.Core.Tests/Fixtures/packs/broken_pack.yaml",
+      "pack": {
+        "kind": "pack",
+        "format": 1,
+        "id": "broken_pack",
+        "name": "Broken pack",
+        "author": "tests",
+        "pack_version": 1,
+        "content_version": "0.5.0",
+        "mode": "standard",
+        "faction": {
+          "name": "Broken",
+          "side": "neutral",
+          "summary": "Every check fails once."
+        },
+        "weapons": {
+          "ranged": [
+            {
+              "id": "big_pistol",
+              "name": "Big pistol",
+              "class": "sidearm",
+              "damage": "2d10",
+              "short_range": 8,
+              "ap": 1,
+              "keywords": [
+                "suppressing"
+              ]
+            },
+            {
+              "id": "no_class_gun",
+              "name": "No class gun",
+              "damage": "2d8",
+              "short_range": 24,
+              "ap": 0,
+              "keywords": []
+            },
+            {
+              "id": "auto_marksman",
+              "name": "Auto marksman rifle",
+              "class": "rifle",
+              "damage": "2d10",
+              "short_range": 40,
+              "ap": 0,
+              "keywords": [
+                "auto"
+              ],
+              "auto": 2
+            },
+            {
+              "id": "light_support",
+              "name": "Light support",
+              "class": "support",
+              "damage": "2d10",
+              "short_range": 24,
+              "ap": 0,
+              "keywords": [
+                "auto"
+              ],
+              "auto": 3
+            },
+            {
+              "id": "rifle",
+              "name": "Duplicate core id",
+              "class": "rifle",
+              "damage": "2d8",
+              "short_range": 24,
+              "ap": 0,
+              "keywords": []
+            }
+          ],
+          "melee": [
+            {
+              "id": "great_axe",
+              "name": "Great axe",
+              "damage": "2d12",
+              "ap": 3
+            }
+          ]
+        },
+        "armour": [
+          {
+            "id": "tin_can",
+            "name": "Tin can",
+            "value": 3,
+            "keywords": [
+              "sealed"
+            ]
+          }
+        ],
+        "gear": [
+          {
+            "id": "magic_box",
+            "name": "Box",
+            "copy_of": "no_such_gear"
+          }
+        ],
+        "troops": [
+          {
+            "id": "overbuilt",
+            "name": "Overbuilt",
+            "role": "Rifleman",
+            "class": "trooper",
+            "rank": "regular",
+            "stats": {
+              "move": 8,
+              "shoot": 1,
+              "fight": 4,
+              "physique": 3,
+              "nerve": 1,
+              "tech": 4,
+              "wounds": 2,
+              "size": 2
+            },
+            "armour": "tin_can",
+            "weapon": "big_pistol",
+            "melee": "great_axe",
+            "grenades": [],
+            "gear": [],
+            "skills": {
+              "telepathy": 1
+            }
+          },
+          {
+            "id": "lone_gunner",
+            "name": "Lone gunner",
+            "role": "Gunner",
+            "class": "specialist",
+            "rank": "regular",
+            "stats": {
+              "move": 6,
+              "shoot": 1,
+              "fight": 1,
+              "physique": 1,
+              "nerve": 1,
+              "tech": 0,
+              "wounds": 1,
+              "size": 2
+            },
+            "armour": "flak",
+            "weapon": "lmg",
+            "melee": "knife",
+            "grenades": [],
+            "gear": [],
+            "skills": {}
+          }
+        ],
+        "fireteams": [
+          {
+            "id": "too_many_specialists",
+            "name": "Too many specialists",
+            "type": "line",
+            "summary": "Two specialists in a line fireteam.",
+            "slots": [
+              {
+                "troop": "lone_gunner",
+                "count": 2
+              },
+              {
+                "troop": "overbuilt",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "forces": [
+          {
+            "id": "too_big",
+            "name": "Too big",
+            "size": "patrol",
+            "characters": [
+              "lone_gunner",
+              "lone_gunner",
+              "lone_gunner",
+              "lone_gunner",
+              "lone_gunner",
+              "lone_gunner",
+              "lone_gunner",
+              "lone_gunner",
+              "lone_gunner"
+            ]
+          },
+          {
+            "id": "wrong_size",
+            "name": "Wrong size",
+            "size": "skirmish",
+            "fireteams": [
+              "too_many_specialists"
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "pack: faction side must be one of player, enemy, either",
+        "weapon rifle: id repeats a core id",
+        "weapon big_pistol: damage above 2d6 for a sidearm",
+        "weapon big_pistol: AP above 0 for a sidearm",
+        "weapon big_pistol: a sidearm cannot have suppressing",
+        "weapon big_pistol: needs one of handy",
+        "weapon no_class_gun: class must be one of sidearm, carbine, rifle, support, heavy, launcher",
+        "weapon auto_marksman: no Auto here",
+        "weapon light_support: needs one of cumbersome",
+        "melee weapon great_axe: above 2d12, AP 2",
+        "armour tin_can: armour 3 has the Heavy keyword",
+        "gear magic_box: copy_of must name a core gear item",
+        "troop overbuilt: unknown skill telepathy",
+        "troop overbuilt: Tech above 3",
+        "troop overbuilt: Move 8\" outside 5\"-7\"",
+        "troop overbuilt: melee weapon great_axe: above 2d12, AP 2",
+        "fireteam too_many_specialists: 1 trooper(s), but a line fireteam takes 2 to 5",
+        "fireteam too_many_specialists: 2 specialist(s), but a line fireteam takes 0 to 1",
+        "force too_big: lone_gunner is not a character",
+        "force too_big: 549 TV, above the patrol limit of 475",
+        "force wrong_size: size must be one of patrol, strike"
+      ],
+      "error_subjects": [
+        "armour tin_can",
+        "fireteam too_many_specialists",
+        "force too_big",
+        "force wrong_size",
+        "gear magic_box",
+        "melee weapon great_axe",
+        "pack",
+        "troop overbuilt",
+        "weapon auto_marksman",
+        "weapon big_pistol",
+        "weapon light_support",
+        "weapon no_class_gun",
+        "weapon rifle"
+      ],
+      "troops": {
+        "lone_gunner": {
+          "tv": 61,
+          "requisition": 5
+        }
+      },
+      "weapon_base": {
+        "big_pistol": 10.3,
+        "no_class_gun": 8.3,
+        "auto_marksman": 20.2,
+        "light_support": 25.3,
+        "rifle": 8.3
+      }
+    },
+    "open_heroes": {
+      "file": "app/tests/Imperator.Core.Tests/Fixtures/packs/open_heroes.yaml",
+      "pack": {
+        "kind": "pack",
+        "format": 1,
+        "id": "open_heroes",
+        "name": "Open heroes",
+        "author": "tests",
+        "pack_version": 1,
+        "content_version": "0.5.0",
+        "mode": "open",
+        "faction": {
+          "name": "Open heroes",
+          "side": "player",
+          "summary": "Test pack for open mode."
+        },
+        "weapons": {
+          "ranged": [
+            {
+              "id": "storm_cannon",
+              "name": "Storm cannon",
+              "damage": "2d12",
+              "short_range": 36,
+              "ap": 3,
+              "keywords": [
+                "auto",
+                "suppressing"
+              ],
+              "auto": 4
+            }
+          ],
+          "melee": [
+            {
+              "id": "star_blade",
+              "name": "Star blade",
+              "damage": "2d12",
+              "ap": 3
+            }
+          ]
+        },
+        "armour": [
+          {
+            "id": "aegis_plate",
+            "name": "Aegis plate",
+            "value": 4,
+            "keywords": [
+              "sealed"
+            ]
+          }
+        ],
+        "troops": [
+          {
+            "id": "open_titan",
+            "name": "Titan",
+            "role": "Leader",
+            "class": "leader",
+            "rank": "elite",
+            "stats": {
+              "move": 9,
+              "shoot": 5,
+              "fight": 5,
+              "physique": 4,
+              "nerve": 5,
+              "tech": 2,
+              "wounds": 3,
+              "size": 2
+            },
+            "armour": "aegis_plate",
+            "weapon": "storm_cannon",
+            "melee": "star_blade",
+            "grenades": [],
+            "gear": [],
+            "skills": {
+              "leader": 1
+            }
+          },
+          {
+            "id": "open_squire",
+            "name": "Squire",
+            "role": "Rifleman",
+            "class": "trooper",
+            "rank": "regular",
+            "stats": {
+              "move": 6,
+              "shoot": 1,
+              "fight": 1,
+              "physique": 1,
+              "nerve": 1,
+              "tech": 0,
+              "wounds": 1,
+              "size": 2
+            },
+            "armour": "flak",
+            "weapon": "rifle",
+            "melee": "knife",
+            "grenades": [
+              "frag"
+            ],
+            "gear": [],
+            "skills": {}
+          }
+        ],
+        "fireteams": [
+          {
+            "id": "open_lance",
+            "name": "Lance",
+            "type": "line",
+            "summary": "A titan and squires.",
+            "slots": [
+              {
+                "troop": "open_titan",
+                "count": 1
+              },
+              {
+                "troop": "open_squire",
+                "count": 2
+              }
+            ]
+          }
+        ],
+        "forces": [
+          {
+            "id": "open_band",
+            "name": "Open band",
+            "size": "strike",
+            "fireteams": [
+              "open_lance"
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "force open_band: 1087 TV, above the strike force limit of 800"
+      ],
+      "error_subjects": [
+        "force open_band"
+      ],
+      "troops": {
+        "open_titan": {
+          "tv": 1003,
+          "requisition": 78
+        },
+        "open_squire": {
+          "tv": 42,
+          "requisition": 4
+        }
+      },
+      "weapon_base": {
+        "storm_cannon": 64.3
+      }
+    }
+  },
+  "core": {
+    "troop_errors": [],
+    "weapon_classes": {
+      "sidearm": [
+        "sidearm",
+        "carbine"
+      ],
+      "smg": [
+        "carbine"
+      ],
+      "carbine": [
+        "carbine"
+      ],
+      "shotgun": [
+        "carbine"
+      ],
+      "rifle": [
+        "rifle"
+      ],
+      "heavy_rifle": [
+        "rifle"
+      ],
+      "lmg": [
+        "support"
+      ],
+      "compact_lmg": [
+        "support"
+      ],
+      "dmr": [
+        "rifle"
+      ],
+      "at_launcher": [
+        "heavy"
+      ],
+      "auto_rifle": [
+        "carbine",
+        "rifle",
+        "support"
+      ],
+      "hmg": [
+        "support"
+      ],
+      "amr": [
+        "heavy"
+      ],
+      "dc17": [
+        "sidearm",
+        "carbine"
+      ],
+      "dc17_pair": [
+        "sidearm",
+        "carbine"
+      ],
+      "dc15s": [
+        "carbine"
+      ],
+      "dc15a": [
+        "rifle"
+      ],
+      "dc15x": [
+        "rifle"
+      ],
+      "dc17m": [
+        "carbine"
+      ],
+      "dc17m_sniper": [
+        "rifle"
+      ],
+      "dc17m_at": [
+        "heavy"
+      ],
+      "dp23": [
+        "carbine"
+      ],
+      "z6": [
+        "support"
+      ],
+      "rps6": [
+        "heavy"
+      ],
+      "m134": [
+        "support"
+      ],
+      "ac20": [],
+      "maaws": [
+        "heavy"
+      ],
+      "cs_lm5": [
+        "support"
+      ],
+      "dzj08": [
+        "heavy"
+      ],
+      "e5": [
+        "carbine",
+        "rifle"
+      ],
+      "e5c": [
+        "carbine",
+        "rifle",
+        "support"
+      ],
+      "e5s": [
+        "rifle"
+      ],
+      "e60r": [
+        "heavy"
+      ],
+      "b2_blasters": [
+        "carbine",
+        "support"
+      ],
+      "acm_blaster": [
+        "support"
+      ],
+      "b2_rocket": [
+        "launcher"
+      ],
+      "droideka_cannons": [],
+      "dsd1_cannon": [],
+      "dt12": [
+        "carbine"
+      ]
+    }
+  }
+}
