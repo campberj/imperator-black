@@ -42,6 +42,8 @@ From the first gym playtest ([log](../docs/playtests/2026-10-20-gym-01-first-bre
 - **Suppressive Fire** (chapter 4): ignores cover, and a hit stops the target reacting until the end of the round (from Gym 2).
 - **Overwatch** (chapter 2): one reaction, not two, and at most one reaction between a model's activations (from Gym 2).
 - **Explosion (X)** (chapter 6): replaces Blast. Launchers fire explosives with Shoot (a miss lands short; a natural 2 is a dud) and choose a round before each Shoot (anti-armour or high explosive). **Half-step damage dice** (chapter 1): d6+d8, d8+d10, d10+d12.
+- **Troop values rise** (chapter 15): weapons are priced on a steeper curve (a hit's wound row to the power 1.5, normalised to 2d8, AP 0) with more weight, so heavy, armour-piercing weapons cost more and light ones less. Troop Values rise by a median of 28%; Patrol is now 475 TV and Strike force 800 (chapter 16), and Requisition is TV ÷ 13, so campaign costs stay put (decision 6.20).
+- **Building troops, kit and factions** (chapter 15): weapon classes, armour, renamed gear and grenades, factions, standard and open modes, and five new gear items for custom factions (decision 6.19).
 - **Hit target 7+** (chapter 4): the hit roll is 2d6 + Shoot + modifiers, 7+ (was 8+), after three playtests found too many misses once cover or Suppression applied. Tests, including Throw, stay 8+. Results: [sim-v0.5-results.md](../docs/analysis/sim-v0.5-results.md).
 - **Missions** (chapter 13): four mission types, threat tiers 1–4, an open guard and hidden contact chips, the alert track, and a mission clock (a time limit and a clock die instead of a round limit). A one-page mission dashboard tracks it all.
 

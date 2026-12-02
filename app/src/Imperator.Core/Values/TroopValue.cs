@@ -6,9 +6,11 @@ namespace Imperator.Core.Values;
 public sealed record ValueBaseline(int Tv, int Move, int Wounds, int Size);
 public sealed record ValueCost(double Cost, string? Per = null);
 public sealed record ValueRangeBand(int UpTo, double Factor);
+public sealed record ValueReferenceWeapon(string Damage, int Ap);
 public sealed record ValueWeaponFormula(
     double Scale, List<int> ArmourMix, List<ValueRangeBand> Range, double AutoExtraTarget,
-    Dictionary<string, double> KeywordFactors, double ExplosionPerInch, double RoundsFlexibility);
+    Dictionary<string, double> KeywordFactors, double ExplosionPerInch, double RoundsFlexibility,
+    double LethalityExponent = 1.0, ValueReferenceWeapon? Reference = null);
 public sealed record ValuesContent(
     string Version, ValueBaseline Baseline, Dictionary<string, double> Multiplier,
     Dictionary<string, double> AttributeCosts, double MovePerInch, ValueWeaponFormula WeaponFormula,
@@ -55,6 +57,19 @@ public sealed class TroopValueCalculator(ContentSet content)
         });
     }
 
+    /// <summary>
+    /// Lethality raised to the formula's exponent, normalised so the reference weapon (2d8, AP 0) keeps its value
+    /// (decision 6.19): heavy, armour-piercing weapons cost more, light ones less. Same order of operations as
+    /// tools/troop_values.py <c>weighted</c>.
+    /// </summary>
+    public double WeightedLethality(string damage, int ap)
+    {
+        var formula = _values.WeaponFormula;
+        double p = formula.LethalityExponent;
+        double reference = formula.Reference is { } r ? Lethality(r.Damage, r.Ap) : 1.0;
+        return Math.Pow(Lethality(damage, ap), p) / Math.Pow(reference, p - 1);
+    }
+
     private double RangeFactor(int shortRange)
     {
         var bands = _values.WeaponFormula.Range;
@@ -65,7 +80,7 @@ public sealed class TroopValueCalculator(ContentSet content)
     {
         var formula = _values.WeaponFormula;
         var keys = keywords.ToArray();
-        double result = Lethality(damage, ap) * RangeFactor(shortRange);
+        double result = WeightedLethality(damage, ap) * RangeFactor(shortRange);
         if (auto is > 0 && keys.Contains("auto")) result *= 1 + (auto.Value - 1) * formula.AutoExtraTarget;
         foreach (string key in keys)
             result *= formula.KeywordFactors.GetValueOrDefault(key, 1.0);
@@ -92,7 +107,7 @@ public sealed class TroopValueCalculator(ContentSet content)
     {
         if (_meleeBases.TryGetValue(id, out var cached)) return cached;
         var weapon = content.Melee(id);
-        return _meleeBases[id] = Rounded(Lethality(weapon.Damage, weapon.Ap) * _values.MeleeScale, 1);
+        return _meleeBases[id] = Rounded(WeightedLethality(weapon.Damage, weapon.Ap) * _values.MeleeScale, 1);
     }
 
     /// <summary>Expected 2d8 AP 0 hits to Down from the Python reference, including wounds markers.</summary>

@@ -59,7 +59,7 @@ def worksheet():
              ("8", "× survival multiplier (Armour ___, Wounds ___)", ""),
              ("9", "× 1.3 if Automated", ""),
              ("10", "Troop Value (round to the nearest whole number)", ""),
-             ("11", "Requisition: TV ÷ 10, rounded up", "")]
+             ("11", f"Requisition: TV ÷ {V['requisition_per']}, rounded up", "")]
     rows = [["", "Line", "Value"]] + [[a, b, c] for a, b, c in lines]
     t = Table([[Paragraph(str(c), S if i == 0 else B) for c in r] for i, r in enumerate(rows)],
               colWidths=[0.3 * inch, W - 1.3 * inch, 1.0 * inch], rowHeights=[None] + [0.27 * inch] * len(lines))

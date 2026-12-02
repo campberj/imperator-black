@@ -52,7 +52,7 @@ A pack's ids are namespaced (`<pack>/<id>`). A pack may use any core kit by its 
 
 **Calibration.** The simulator generates a spread of standard-mode custom troops and kit and runs the troop value duels (`--values`). The ranking must hold up (Spearman ≥ 0.8, today's core troops score 0.84) before the additions settle.
 
-**Result (2026-12-02):** custom troops rank **0.67**. Heavy, high-damage and long-range weapons are underpriced; 2d4 weapons and sidearms overpriced. A steeper weapon curve with more weight on weapons reaches 0.80 and improves core troops to 0.87, but raises every core Troop Value by about a quarter, and the game sizes with them. That choice is RJ's; the formula is unchanged until he makes it. [Write-up](../analysis/builder-calibration.md).
+**Result (2026-12-02):** custom troops rank **0.67**. Heavy, high-damage and long-range weapons are underpriced; 2d4 weapons and sidearms overpriced. A steeper weapon curve with more weight on weapons reaches 0.80 and improves core troops to 0.87, but raises every core Troop Value by about a quarter, and the game sizes with them. RJ chose to let the values rise (decision 6.20): custom troops now rank 0.80. [Write-up](../analysis/builder-calibration.md).
 
 ## 3. Architecture
 
@@ -101,4 +101,4 @@ B1 to B4 become app tasks (*chatgpt authorized*) once B0 settles. Claude reviews
 - **Open-mode prices extrapolate** past the calibrated ranges. The card says so.
 - **Gear effects menu:** deferred until packs show a need.
 - **Chapter 16 is unplayed.** The first games with RJ's friend are its first test: log them with the playtest template.
-- **The weapon formula** (calibration above): keep it, or steepen it and raise every Troop Value and game size. RJ's call.
+- **The weapon formula** was steepened (decision 6.20); the next check is in play, once custom troops reach the table.

@@ -8566,7 +8566,12 @@
     },
     "move_per_inch": 2,
     "weapon_formula": {
-      "scale": 1.0,
+      "lethality_exponent": 1.5,
+      "reference": {
+        "damage": "2d8",
+        "ap": 0
+      },
+      "scale": 2.0,
       "armour_mix": [
         0,
         1,
@@ -8605,7 +8610,7 @@
       "explosion_per_inch": 0.5,
       "rounds_flexibility": 1.1
     },
-    "melee_scale": 0.5,
+    "melee_scale": 0.75,
     "gear": {
       "breaching_charge": {
         "cost": 3
@@ -8754,7 +8759,7 @@
     },
     "survival_exponent": 0.4,
     "automated_factor": 1.3,
-    "requisition_per": 10
+    "requisition_per": 13
   },
   "versus": {
     "version": "0.5.0",
@@ -8762,7 +8767,7 @@
       {
         "id": "patrol",
         "name": "Patrol",
-        "tv": 350,
+        "tv": 475,
         "models": "About 5 to 8 a side",
         "board": "A 36\" × 36\" land table, or a deck (chapter 11)",
         "clock": "small"
@@ -8770,7 +8775,7 @@
       {
         "id": "strike",
         "name": "Strike force",
-        "tv": 600,
+        "tv": 800,
         "models": "About 9 to 14 a side",
         "board": "A 48\" × 48\" land table",
         "clock": "large"

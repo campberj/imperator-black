@@ -219,7 +219,7 @@ Needs tasks 16 (TV in Core) and 18 (fireteam check in Core) merged first. RJ's b
 - **API:** `POST /forces/check` takes a plan as JSON and returns the totals and findings, with the content version.
 - **Web:** `#planner`, calling the API as the plan changes (debounced). The plan lives in the URL (encoded in the hash) so a force can be bookmarked or shared; no database, no accounts.
 
-**Limits.** Pick one of: a two-player size (`versus.yaml` `sizes`: Patrol 350 TV, Strike force 600 TV); a mission size (`missions.yaml` `clock.sizes`: up to 8 or 12 models); a short arc mission (each mission file in `docs/scenarios/arcs/` has `force_limit: { tv, models }`); or custom numbers. The limits can always be edited by hand (Foundry Moon mission 3 is 50 TV higher or lower after 2B).
+**Limits.** Pick one of: a two-player size (`versus.yaml` `sizes`: Patrol 475 TV, Strike force 800 TV); a mission size (`missions.yaml` `clock.sizes`: up to 8 or 12 models); a short arc mission (each mission file in `docs/scenarios/arcs/` has `force_limit: { tv, models }`); or custom numbers. The limits can always be edited by hand (Foundry Moon mission 3 is 65 TV higher or lower after 2B).
 
 **The setting** (chapter 14 *Force selection*, `campaign.yaml` `force_selection`): **by fireteam** (default) or **by soldier**. Two-player sizes force by fireteam.
 
@@ -373,7 +373,7 @@ Screens 4 to 6 of the plan. Needs task 30.
   - open-mode troops carry an **Open** mark on card and roster.
 - **Done when:**
   - Vitest covers each screen;
-  - the Corsair boarding party totals 301 TV against the patrol limit of 350;
+  - the Corsair boarding party totals 401 TV against the patrol limit of 475;
   - the PR shows a printed page of cards beside `docs/print/ImperatorBlack_unit-cards.pdf`;
   - lint, tests and build pass.
 

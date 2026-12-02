@@ -28,7 +28,13 @@ move_per_inch: 2   # per inch above (or below) 5"
 # Weapon base value = scale x lethality x factors. Lethality is the expected wound row from a hit,
 # averaged over Armour 0, 1 and 2 (AP counted), before criticals. Cost on a troop = base x multiplier(Shoot).
 weapon_formula:
-  scale: 1.0
+  # RJ 2026-12-02 (decision 6.19): weapons weigh more. A hit's expected wound row is raised to this power,
+  # normalised so the reference weapon (2d8, AP 0) keeps its row; heavy, armour-piercing weapons cost more and
+  # light ones less. With scale 2 and melee_scale 0.75 the ranking against the simulator's duels rises to 0.80
+  # for custom troops and 0.87 for core troops (docs/analysis/builder-calibration.md).
+  lethality_exponent: 1.5
+  reference: { damage: 2d8, ap: 0 }
+  scale: 2.0
   armour_mix: [0, 1, 2]
   range:            # by short range, inches: the factor for the first band at or above it
     - { up_to: 8,  factor: 0.65 }
@@ -47,7 +53,7 @@ weapon_formula:
   rounds_flexibility: 1.1    # a launcher with a choice of rounds: its best round, times this
 
 # Melee weapons: lethality x this scale; cost on a troop = base x multiplier(Fight).
-melee_scale: 0.5
+melee_scale: 0.75
 
 # Gear and grenades: base cost; "per" names the attribute whose multiplier applies (or none).
 gear:
@@ -107,4 +113,4 @@ survival_exponent: 0.4
 automated_factor: 1.3   # tuned: 1.3 best matches the simulator without letting duels (which reward ignoring Suppression) dominate
 
 # Requisition (campaign cost): TV divided by this, rounded up.
-requisition_per: 10
+requisition_per: 13   # RJ 2026-12-02: TVs rose by about 30%; 13 keeps campaign Requisition costs where they were

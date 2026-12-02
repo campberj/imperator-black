@@ -5,7 +5,7 @@
 Every troop has two values:
 
 - **Troop Value (TV)** is its worth in a fight. It is used to size forces, balance scenarios and compare troops.
-- **Requisition** is its price in a campaign (chapter 14): its TV divided by 10, rounded up. Campaign rules may adjust it (a scarce specialist, a robot repaired rather than replaced).
+- **Requisition** is its price in a campaign (chapter 14): its TV divided by 13, rounded up. Campaign rules may adjust it (a scarce specialist, a robot repaired rather than replaced).
 
 This chapter works out TV from a troop's profile and lets players build troops of their own. The forces are still built like a table of organisation (chapter 9): TV prices the soldiers in a team, it doesn't replace the team.
 
@@ -44,60 +44,60 @@ Armour and Wounds multiply the whole total. A model that survives twice as many 
 5. Add the gear, grenades and skills. Skills that come with gear (the Medic skill from a trauma kit) are paid for by the gear, not again.
 6. Multiply by the **survival multiplier** for its Armour and Wounds.
 7. An **Automated** model multiplies by 1.3 more: it ignores Suppression and morale, though a row of 6 or more destroys it.
-8. Round to the nearest whole number: that is its TV. Its Requisition is TV ÷ 10, rounded up.
+8. Round to the nearest whole number: that is its TV. Its Requisition is TV ÷ 13, rounded up.
 
 ### Ranged weapons
 
 <!-- table:values.weapons_core -->
 | Weapon | Shoot 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
-| Sidearm | 2.2 | 3.3 | 4.4 | 5.5 | 6.6 |
-| SMG | 5.9 | 8.9 | 11.8 | 14.8 | 17.7 |
-| Carbine | 4.1 | 6.1 | 8.2 | 10.2 | 12.3 |
-| Shotgun | 5.3 | 7.9 | 10.6 | 13.2 | 15.9 |
-| Rifle | 4.2 | 6.3 | 8.4 | 10.5 | 12.6 |
-| Heavy rifle | 4.8 | 7.2 | 9.6 | 12 | 14.4 |
-| LMG | 10.6 | 15.9 | 21.2 | 26.5 | 31.8 |
-| Compact LMG | 10.4 | 15.6 | 20.8 | 26 | 31.2 |
-| DMR | 5.7 | 8.6 | 11.4 | 14.2 | 17.1 |
-| AT launcher | 8.2 | 12.3 | 16.4 | 20.5 | 24.6 |
-| Auto rifle | 6.7 | 10.1 | 13.4 | 16.8 | 20.1 |
-| HMG | 12.5 | 18.8 | 25 | 31.2 | 37.5 |
-| Anti-materiel rifle | 6.6 | 9.9 | 13.2 | 16.5 | 19.8 |
+| Sidearm | 3.8 | 5.7 | 7.6 | 9.5 | 11.4 |
+| SMG | 11.7 | 17.5 | 23.4 | 29.2 | 35.1 |
+| Carbine | 8.3 | 12.5 | 16.6 | 20.8 | 24.9 |
+| Shotgun | 12.7 | 19 | 25.4 | 31.8 | 38.1 |
+| Rifle | 8.3 | 12.5 | 16.6 | 20.8 | 24.9 |
+| Heavy rifle | 10.4 | 15.6 | 20.8 | 26 | 31.2 |
+| LMG | 21.1 | 31.7 | 42.2 | 52.8 | 63.3 |
+| Compact LMG | 20.9 | 31.3 | 41.8 | 52.2 | 62.7 |
+| DMR | 12.6 | 18.9 | 25.2 | 31.5 | 37.8 |
+| AT launcher | 17.3 | 26 | 34.6 | 43.2 | 51.9 |
+| Auto rifle | 13.4 | 20.1 | 26.8 | 33.5 | 40.2 |
+| HMG | 29.5 | 44.2 | 59 | 73.8 | 88.5 |
+| Anti-materiel rifle | 17 | 25.5 | 34 | 42.5 | 51 |
 <!-- /table -->
 
 <!-- table:values.weapons_faction -->
 | Weapon | Shoot 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
-| DC-17 hand blaster (Galactic Republic) | 2.2 | 3.3 | 4.4 | 5.5 | 6.6 |
-| Twin DC-17s (Galactic Republic) | 3.6 | 5.4 | 7.2 | 9 | 10.8 |
-| DC-15S blaster carbine (Galactic Republic) | 4.1 | 6.1 | 8.2 | 10.2 | 12.3 |
-| DC-15A blaster rifle (Galactic Republic) | 4.2 | 6.3 | 8.4 | 10.5 | 12.6 |
-| DC-15x sniper rifle (Galactic Republic) | 5.7 | 8.6 | 11.4 | 14.2 | 17.1 |
-| DC-17m (blaster) (Galactic Republic) | 4.6 | 6.9 | 9.2 | 11.5 | 13.8 |
-| DC-17m (sniper) (Galactic Republic) | 5.7 | 8.6 | 11.4 | 14.2 | 17.1 |
-| DC-17m (anti-armour) (Galactic Republic) | 5.7 | 8.6 | 11.4 | 14.2 | 17.1 |
-| DP-23 phase-pulse blaster (Galactic Republic) | 5.3 | 7.9 | 10.6 | 13.2 | 15.9 |
-| Z-6 rotary blaster (Galactic Republic) | 9.5 | 14.2 | 19 | 23.8 | 28.5 |
-| RPS-6 rocket launcher (Galactic Republic) | 8.2 | 12.3 | 16.4 | 20.5 | 24.6 |
-| M134 minigun (Anchorage) | 13.4 | 20.1 | 26.8 | 33.5 | 40.2 |
-| 20mm autocannon (Anchorage) | 12.9 | 19.4 | 25.8 | 32.2 | 38.7 |
-| MAAWS recoilless rifle (Anchorage) | 11.5 | 17.2 | 23 | 28.8 | 34.5 |
-| CS/LM5 rotary gun (Hankou) | 10.6 | 15.9 | 21.2 | 26.5 | 31.8 |
-| Dual DZJ-08 recoilless (Hankou) | 9.2 | 13.8 | 18.4 | 23 | 27.6 |
-| E-5 blaster rifle (Separatist Alliance) | 4.2 | 6.3 | 8.4 | 10.5 | 12.6 |
-| E-5C heavy blaster rifle (Separatist Alliance) | 6.7 | 10.1 | 13.4 | 16.8 | 20.1 |
-| E-5s sniper rifle (Separatist Alliance) | 5.7 | 8.6 | 11.4 | 14.2 | 17.1 |
-| E-60R missile launcher (Separatist Alliance) | 8.2 | 12.3 | 16.4 | 20.5 | 24.6 |
-| Wrist blasters (Separatist Alliance) | 6.6 | 9.9 | 13.2 | 16.5 | 19.8 |
-| ACM heavy blaster (Separatist Alliance) | 10.6 | 15.9 | 21.2 | 26.5 | 31.8 |
-| Wrist rocket launcher (Separatist Alliance) | 7.9 | 11.9 | 15.8 | 19.8 | 23.7 |
-| Twin blaster cannons (Separatist Alliance) | 9.5 | 14.2 | 19 | 23.8 | 28.5 |
-| Heavy blaster cannon (Separatist Alliance) | 6.7 | 10.1 | 13.4 | 16.8 | 20.1 |
-| DT-12 heavy blaster pistol (Separatist Alliance) | 3.7 | 5.6 | 7.4 | 9.2 | 11.1 |
+| DC-17 hand blaster (Galactic Republic) | 3.8 | 5.7 | 7.6 | 9.5 | 11.4 |
+| Twin DC-17s (Galactic Republic) | 6.1 | 9.1 | 12.2 | 15.2 | 18.3 |
+| DC-15S blaster carbine (Galactic Republic) | 8.3 | 12.5 | 16.6 | 20.8 | 24.9 |
+| DC-15A blaster rifle (Galactic Republic) | 8.3 | 12.5 | 16.6 | 20.8 | 24.9 |
+| DC-15x sniper rifle (Galactic Republic) | 12.6 | 18.9 | 25.2 | 31.5 | 37.8 |
+| DC-17m (blaster) (Galactic Republic) | 9.2 | 13.8 | 18.4 | 23 | 27.6 |
+| DC-17m (sniper) (Galactic Republic) | 12.6 | 18.9 | 25.2 | 31.5 | 37.8 |
+| DC-17m (anti-armour) (Galactic Republic) | 14.3 | 21.5 | 28.6 | 35.8 | 42.9 |
+| DP-23 phase-pulse blaster (Galactic Republic) | 12.7 | 19 | 25.4 | 31.8 | 38.1 |
+| Z-6 rotary blaster (Galactic Republic) | 19 | 28.5 | 38 | 47.5 | 57 |
+| RPS-6 rocket launcher (Galactic Republic) | 17.3 | 26 | 34.6 | 43.2 | 51.9 |
+| M134 minigun (Anchorage) | 26.9 | 40.3 | 53.8 | 67.2 | 80.7 |
+| 20mm autocannon (Anchorage) | 33.6 | 50.4 | 67.2 | 84 | 100.8 |
+| MAAWS recoilless rifle (Anchorage) | 24.3 | 36.5 | 48.6 | 60.8 | 72.9 |
+| CS/LM5 rotary gun (Hankou) | 21.1 | 31.7 | 42.2 | 52.8 | 63.3 |
+| Dual DZJ-08 recoilless (Hankou) | 19.4 | 29.1 | 38.8 | 48.5 | 58.2 |
+| E-5 blaster rifle (Separatist Alliance) | 8.3 | 12.5 | 16.6 | 20.8 | 24.9 |
+| E-5C heavy blaster rifle (Separatist Alliance) | 13.4 | 20.1 | 26.8 | 33.5 | 40.2 |
+| E-5s sniper rifle (Separatist Alliance) | 12.6 | 18.9 | 25.2 | 31.5 | 37.8 |
+| E-60R missile launcher (Separatist Alliance) | 17.3 | 26 | 34.6 | 43.2 | 51.9 |
+| Wrist blasters (Separatist Alliance) | 13.2 | 19.8 | 26.4 | 33 | 39.6 |
+| ACM heavy blaster (Separatist Alliance) | 21.1 | 31.7 | 42.2 | 52.8 | 63.3 |
+| Wrist rocket launcher (Separatist Alliance) | 16.8 | 25.2 | 33.6 | 42 | 50.4 |
+| Twin blaster cannons (Separatist Alliance) | 21.1 | 31.7 | 42.2 | 52.8 | 63.3 |
+| Heavy blaster cannon (Separatist Alliance) | 16.9 | 25.3 | 33.8 | 42.2 | 50.7 |
+| DT-12 heavy blaster pistol (Separatist Alliance) | 7.3 | 10.9 | 14.6 | 18.2 | 21.9 |
 <!-- /table -->
 
-A weapon's base value is the average wound row it deals on a hit against Armour 0, 1 and 2. That is then adjusted for range, Auto N (each target after the first counts 0.6), Explosion (X), and keywords: Handy and Suppressing add to it, while Cumbersome and One per round take away. A launcher with a choice of rounds uses its best round, plus 10% for the choice.
+A weapon's base value starts from the average wound row it deals on a hit against Armour 0, 1 and 2. A fight is won by the hit that puts a model Down, so harder hits are worth more than their row: the row is raised to the power 1.5, scaled so a 2d8, AP 0 weapon keeps its row, then doubled. A heavy, armour-piercing weapon costs more than its row alone would say, and a light one less. Melee weapons use the same curve at three-quarters weight. The base value is then adjusted for range, Auto N (each target after the first counts 0.6), Explosion (X), and keywords: Handy and Suppressing add to it, while Cumbersome and One per round take away. A launcher with a choice of rounds uses its best round, plus 10% for the choice.
 
 ### Melee weapons
 
@@ -105,12 +105,12 @@ A weapon's base value is the average wound row it deals on a hit against Armour 
 | Melee weapon | Fight 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
 | Unarmed / weapon butt | 1 | 1.5 | 2 | 2.5 | 3 |
-| Knife or bayonet | 2.1 | 3.2 | 4.2 | 5.2 | 6.3 |
-| Breaching tool or heavy blade | 2.6 | 3.9 | 5.2 | 6.5 | 7.8 |
-| Boarding axe or combat blade | 2.9 | 4.3 | 5.8 | 7.2 | 8.7 |
-| Lightsaber | 3.5 | 5.2 | 7 | 8.8 | 10.5 |
-| Electrostaff | 2.9 | 4.3 | 5.8 | 7.2 | 8.7 |
-| Vibrosword | 2.9 | 4.3 | 5.8 | 7.2 | 8.7 |
+| Knife or bayonet | 3.1 | 4.7 | 6.2 | 7.8 | 9.3 |
+| Breaching tool or heavy blade | 4.3 | 6.4 | 8.6 | 10.8 | 12.9 |
+| Boarding axe or combat blade | 5.2 | 7.8 | 10.4 | 13 | 15.6 |
+| Lightsaber | 6.8 | 10.2 | 13.6 | 17 | 20.4 |
+| Electrostaff | 5.2 | 7.8 | 10.4 | 13 | 15.6 |
+| Vibrosword | 5.2 | 7.8 | 10.4 | 13 | 15.6 |
 <!-- /table -->
 
 ### Gear, grenades and skills
@@ -189,10 +189,10 @@ From the average number of hits (2d8, AP 0) it takes to put the model Down, comp
 
 A Task Force Boone VAT Assaulter has Shoot 2, Fight 2, Physique 1, Nerve 1, Tech 0, Move 6", Wounds 1, void plate (Armour 2), a carbine, a knife, a flashbang and a frag grenade, a jump pack and low-light optics, and Void-trained.
 
-- Baseline **10**; Physique 1 and Nerve 1: **+4**; Move 6": **+2**.
-- Carbine at Shoot 2: **+8.2**. Knife at Fight 2: **+4.2**.
+- Baseline **10**; Physique 1 and Nerve 1: **+5**; Move 6": **+2**.
+- Carbine at Shoot 2: **+16.6**. Knife at Fight 2: **+6.2**.
 - Flashbang and frag at Physique 1: **+4.5**; jump pack **+3**; low-light optics **+1**; Void-trained **+1**.
-- Total 37.9, times 1.40 (Armour 2, Wounds 1): **TV 53**, **Requisition 6**.
+- Total 49.3, times 1.40 (Armour 2, Wounds 1): **TV 69**, **Requisition 6**.
 
 ## Building troops, kit and factions
 
@@ -268,16 +268,16 @@ Every profile in chapter 9, with its default loadout.
 <!-- table:values.tv_generic -->
 | Troop | TV | Requisition |
 |---|---|---|
-| **Hostage** | 11 | 2 |
-| **Officer** | 47 | 5 |
-| **Line Trooper** | 33 | 4 |
-| **Support Gunner** | 45 | 5 |
-| **Anti-armour Trooper** | 40 | 4 |
-| **Specialist** | 32 | 4 |
-| **Marksman** | 45 | 5 |
-| **Assault Trooper** | 59 | 6 |
-| **Heavy Infantry Sergeant** | 131 | 14 |
-| **Heavy Infantry** | 116 | 12 |
+| **Hostage** | 11 | 1 |
+| **Officer** | 59 | 5 |
+| **Line Trooper** | 42 | 4 |
+| **Support Gunner** | 64 | 5 |
+| **Anti-armour Trooper** | 58 | 5 |
+| **Specialist** | 41 | 4 |
+| **Marksman** | 62 | 5 |
+| **Assault Trooper** | 82 | 7 |
+| **Heavy Infantry Sergeant** | 174 | 14 |
+| **Heavy Infantry** | 159 | 13 |
 <!-- /table -->
 
 ### Task Force Boone
@@ -285,14 +285,14 @@ Every profile in chapter 9, with its default loadout.
 <!-- table:values.tv_tfb -->
 | Troop | TV | Requisition |
 |---|---|---|
-| **VAT Team Leader** | 68 | 7 |
-| **VAT Assaulter** | 54 | 6 |
-| **VAT Gunner** | 73 | 8 |
-| **Data Specialist** | 61 | 7 |
-| **Pathfinder Team Leader** | 54 | 6 |
-| **Pathfinder** | 43 | 5 |
-| **Pathfinder SAW Gunner** | 56 | 6 |
-| **Control Team Marksman** | 50 | 5 |
+| **VAT Team Leader** | 83 | 7 |
+| **VAT Assaulter** | 69 | 6 |
+| **VAT Gunner** | 104 | 8 |
+| **Data Specialist** | 75 | 6 |
+| **Pathfinder Team Leader** | 68 | 6 |
+| **Pathfinder** | 58 | 5 |
+| **Pathfinder SAW Gunner** | 82 | 7 |
+| **Control Team Marksman** | 71 | 6 |
 <!-- /table -->
 
 ### Galactic Republic
@@ -300,19 +300,19 @@ Every profile in chapter 9, with its default loadout.
 <!-- table:values.tv_republic -->
 | Troop | TV | Requisition |
 |---|---|---|
-| **Clone Sergeant** | 50 | 5 |
-| **Clone Trooper** | 41 | 5 |
-| **Clone Heavy Trooper** | 48 | 5 |
-| **Clone Trooper Marksman** | 49 | 5 |
-| **ARC Trooper Leader** | 68 | 7 |
-| **ARC Trooper** | 55 | 6 |
-| **ARF Trooper** | 45 | 5 |
-| **Clone Commando Leader** | 93 | 10 |
-| **Clone Commando** | 83 | 9 |
-| **Commander Cody** | 66 | 7 |
-| **Obi-Wan Kenobi** | 114 | 12 |
-| **Ahsoka Tano** | 84 | 9 |
-| **Jedi Guardian** | 70 | 7 |
+| **Clone Sergeant** | 62 | 5 |
+| **Clone Trooper** | 52 | 4 |
+| **Clone Heavy Trooper** | 71 | 6 |
+| **Clone Trooper Marksman** | 71 | 6 |
+| **ARC Trooper Leader** | 78 | 6 |
+| **ARC Trooper** | 64 | 5 |
+| **ARF Trooper** | 56 | 5 |
+| **Clone Commando Leader** | 114 | 9 |
+| **Clone Commando** | 105 | 9 |
+| **Commander Cody** | 81 | 7 |
+| **Obi-Wan Kenobi** | 125 | 10 |
+| **Ahsoka Tano** | 92 | 8 |
+| **Jedi Guardian** | 78 | 6 |
 <!-- /table -->
 
 ### Anchorage
@@ -320,11 +320,11 @@ Every profile in chapter 9, with its default loadout.
 <!-- table:values.tv_anchorage -->
 | Troop | TV | Requisition |
 |---|---|---|
-| **Prime** | 83 | 9 |
-| **Scout** | 68 | 7 |
-| **Grenadier** | 63 | 7 |
-| **Systems Operator** | 57 | 6 |
-| **Hound CCT** | 144 | 15 |
+| **Prime** | 109 | 9 |
+| **Scout** | 90 | 7 |
+| **Grenadier** | 84 | 7 |
+| **Systems Operator** | 71 | 6 |
+| **Hound CCT** | 228 | 18 |
 <!-- /table -->
 
 ### Hankou
@@ -332,11 +332,11 @@ Every profile in chapter 9, with its default loadout.
 <!-- table:values.tv_hankou -->
 | Troop | TV | Requisition |
 |---|---|---|
-| **Team Leader** | 81 | 9 |
-| **Rifleman** | 64 | 7 |
-| **Automatic Rifleman** | 72 | 8 |
-| **Pioneer** | 72 | 8 |
-| **ZQ44 CCT** | 84 | 9 |
+| **Team Leader** | 102 | 8 |
+| **Rifleman** | 78 | 6 |
+| **Automatic Rifleman** | 103 | 8 |
+| **Pioneer** | 99 | 8 |
+| **ZQ44 CCT** | 127 | 10 |
 <!-- /table -->
 
 ### Freespace Solutions
@@ -344,16 +344,16 @@ Every profile in chapter 9, with its default loadout.
 <!-- table:values.tv_freespace -->
 | Troop | TV | Requisition |
 |---|---|---|
-| **Salvage Hand** | 19 | 2 |
-| **Asset Security Officer** | 33 | 4 |
-| **Asset Security Gunner** | 40 | 4 |
-| **Collections Enforcer** | 37 | 4 |
-| **Repossession Breacher** | 65 | 7 |
-| **Liquidator** | 62 | 7 |
-| **Salvage Tech** | 30 | 3 |
-| **Recovery Captain** | 63 | 7 |
-| **Sentry Turret** | 29 | 3 |
-| **Security Drone** | 37 | 4 |
+| **Salvage Hand** | 21 | 2 |
+| **Asset Security Officer** | 42 | 4 |
+| **Asset Security Gunner** | 59 | 5 |
+| **Collections Enforcer** | 46 | 4 |
+| **Repossession Breacher** | 88 | 7 |
+| **Liquidator** | 81 | 7 |
+| **Salvage Tech** | 33 | 3 |
+| **Recovery Captain** | 82 | 7 |
+| **Sentry Turret** | 58 | 5 |
+| **Security Drone** | 50 | 4 |
 <!-- /table -->
 
 ### Contractors
@@ -361,24 +361,24 @@ Every profile in chapter 9, with its default loadout.
 <!-- table:values.tv_contractor -->
 | Troop | TV | Requisition |
 |---|---|---|
-| **Contract Boarder** | 66 | 7 |
-| **Contract Heavy** | 116 | 12 |
-| **Reaction Force Operator** | 52 | 6 |
-| **Reaction Force Gunner** | 69 | 7 |
-| **Hired Marksman** | 58 | 6 |
-| **Hired Heavy Gunner** | 79 | 8 |
-| **Borz Bratva Trooper** | 62 | 7 |
-| **Borz Bratva HMG Gunner** | 74 | 8 |
-| **Borz Cyka Powered Trooper** | 121 | 13 |
-| **Borz Cyka Bravo Breacher** | 121 | 13 |
-| **Ubiytsa Controller** | 62 | 7 |
-| **Ubiytsa Shock Trooper** | 59 | 6 |
-| **Reaction Force Controller** | 72 | 8 |
-| **Reaction Force Grenadier** | 60 | 6 |
-| **Reaction Force Engineer** | 58 | 6 |
-| **Harlow Veteran** | 56 | 6 |
-| **Springbok AI** | 70 | 7 |
-| **Cricket Drone** | 23 | 3 |
+| **Contract Boarder** | 81 | 7 |
+| **Contract Heavy** | 165 | 13 |
+| **Reaction Force Operator** | 65 | 5 |
+| **Reaction Force Gunner** | 101 | 8 |
+| **Hired Marksman** | 83 | 7 |
+| **Hired Heavy Gunner** | 115 | 9 |
+| **Borz Bratva Trooper** | 77 | 6 |
+| **Borz Bratva HMG Gunner** | 124 | 10 |
+| **Borz Cyka Powered Trooper** | 170 | 14 |
+| **Borz Cyka Bravo Breacher** | 155 | 12 |
+| **Ubiytsa Controller** | 84 | 7 |
+| **Ubiytsa Shock Trooper** | 82 | 7 |
+| **Reaction Force Controller** | 86 | 7 |
+| **Reaction Force Grenadier** | 74 | 6 |
+| **Reaction Force Engineer** | 72 | 6 |
+| **Harlow Veteran** | 73 | 6 |
+| **Springbok AI** | 105 | 9 |
+| **Cricket Drone** | 23 | 2 |
 <!-- /table -->
 
 ### UN Force Command
@@ -386,17 +386,17 @@ Every profile in chapter 9, with its default loadout.
 <!-- table:values.tv_un -->
 | Troop | TV | Requisition |
 |---|---|---|
-| **Battalion Controller** | 66 | 7 |
-| **3rd Battalion Rifleman** | 52 | 6 |
-| **3rd Battalion Data Specialist** | 64 | 7 |
-| **3rd Battalion AT Specialist** | 62 | 7 |
-| **Pointman** | 61 | 7 |
-| **Pointman SAW** | 88 | 9 |
-| **UTG Mother** | 120 | 12 |
-| **UTG Assaulter** | 87 | 9 |
-| **UTG Grenadier** | 97 | 10 |
-| **UTG Marksman** | 98 | 10 |
-| **Golem** | 64 | 7 |
+| **Battalion Controller** | 79 | 7 |
+| **3rd Battalion Rifleman** | 66 | 6 |
+| **3rd Battalion Data Specialist** | 78 | 6 |
+| **3rd Battalion AT Specialist** | 90 | 7 |
+| **Pointman** | 78 | 6 |
+| **Pointman SAW** | 131 | 11 |
+| **UTG Mother** | 154 | 12 |
+| **UTG Assaulter** | 105 | 9 |
+| **UTG Grenadier** | 116 | 9 |
+| **UTG Marksman** | 137 | 11 |
+| **Golem** | 92 | 8 |
 <!-- /table -->
 
 ### Meridian Directorate
@@ -404,8 +404,8 @@ Every profile in chapter 9, with its default loadout.
 <!-- table:values.tv_directorate -->
 | Troop | TV | Requisition |
 |---|---|---|
-| **Directorate Handler** | 106 | 11 |
-| **Directorate Deniable Operator** | 70 | 7 |
+| **Directorate Handler** | 127 | 10 |
+| **Directorate Deniable Operator** | 93 | 8 |
 <!-- /table -->
 
 ### Separatist Alliance
@@ -413,17 +413,17 @@ Every profile in chapter 9, with its default loadout.
 <!-- table:values.tv_separatist -->
 | Troop | TV | Requisition |
 |---|---|---|
-| **B1 Battle Droid** | 22 | 3 |
-| **B1 Heavy Weapons Droid** | 26 | 3 |
-| **B2 Super Battle Droid** | 46 | 5 |
-| **B2 Heavy Weapons Droid** | 57 | 6 |
-| **Droideka** | 68 | 7 |
-| **BX Commando Droid** | 57 | 6 |
-| **IG-100 MagnaGuard** | 52 | 6 |
-| **T-series Tactical Droid** | 35 | 4 |
-| **Kraken** | 63 | 7 |
-| **General Grievous** | 147 | 15 |
-| **DSD1 Dwarf Spider Droid** | 90 | 9 |
+| **B1 Battle Droid** | 28 | 3 |
+| **B1 Heavy Weapons Droid** | 34 | 3 |
+| **B2 Super Battle Droid** | 64 | 5 |
+| **B2 Heavy Weapons Droid** | 86 | 7 |
+| **Droideka** | 104 | 8 |
+| **BX Commando Droid** | 76 | 6 |
+| **IG-100 MagnaGuard** | 64 | 5 |
+| **T-series Tactical Droid** | 38 | 3 |
+| **Kraken** | 68 | 6 |
+| **General Grievous** | 174 | 14 |
+| **DSD1 Dwarf Spider Droid** | 138 | 11 |
 <!-- /table -->
 
 The ranking was checked against the simulator's duel scores (`docs/analysis/troop-value-calibration.md`): rank correlation 0.87 across the 73 profiles in the simulator report. The largest differences are where the duel can't see a troop's worth: Leaders (command), gunners and launchers (several targets), and pistol-armed troops, who are weak at duel range by design.

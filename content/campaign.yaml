@@ -259,7 +259,7 @@ bases:
     - "Marginal: retaken, but it loses one more facility level. Threat track to 1."
     - "Failure: the base is lost: -1 Standing. Command assigns a new base of the same kind with every facility at level 0 (an outpost on any taken node, or the map's starting point; a replacement ship). Threat track to 0."
 
-# Requisition costs: a soldier's Requisition is its TV / 10, rounded up (chapter 15).
+# Requisition costs: a soldier's Requisition is its TV / 13, rounded up (chapter 15).
 costs:
   - { item: "Replacement soldier (0 XP): by fireteam, a troop that fills an empty slot in its fireteam; by soldier, any troop the force fields", cost: "Its Requisition (chapter 15)" }
   - { item: "New fireteam (a standard fireteam, or one built to its type, chapter 9), at least half its slots and its Leader", cost: "Its soldiers' Requisition" }

@@ -1,4 +1,6 @@
-# Unit builder calibration (stage B0, decision 6.19)
+# Unit builder calibration (stage B0, decisions 6.19 and 6.20)
+
+**Adopted 2026-12-02 (RJ, decision 6.20):** the last row of the table below: lethality to the power 1.5 (normalised to 2d8, AP 0), weapon scale 2, melee scale 0.75. Custom troops now rank 0.80 and core troops 0.87. Troop Values rose by a median of 28%; the game sizes became 475 and 800 TV and Requisition TV ÷ 13 to match.
 
 Run 2026-12-02. Do custom troops built within chapter 15's standard limits get Troop Values that rank them the way the simulator does?
 
@@ -38,4 +40,4 @@ Two changes, tested on both sets:
 | p 1.5, scale 1.5 | 0.77 | 0.86 | +12% |
 | p 1.5, scale 2, melee scale 0.75 | 0.80 | 0.87 | +28% |
 
-Reaching 0.8 means weapons carry more of every troop's value. That improves core ranking too, but raises core Troop Values by about a quarter: the game sizes (350, 600), the troop value tables and the campaign's Requisition would all move with it. **That is RJ's decision (open question on decision 6.19).** Until then the formula is unchanged, and the building rules stay Proposed.
+Reaching 0.8 means weapons carry more of every troop's value. That improves core ranking too, but raises core Troop Values by about a quarter: the game sizes (350, 600), the troop value tables and the campaign's Requisition all move with it. **RJ chose it (decision 6.20).**

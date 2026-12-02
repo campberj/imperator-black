@@ -406,41 +406,41 @@
       "error_subjects": [],
       "troops": {
         "corsair_captain": {
-          "tv": 74,
-          "requisition": 8
+          "tv": 86,
+          "requisition": 7
         },
         "corsair": {
-          "tv": 35,
+          "tv": 45,
           "requisition": 4
         },
         "corsair_boarder": {
-          "tv": 56,
+          "tv": 76,
           "requisition": 6
         },
         "corsair_gunner": {
-          "tv": 60,
-          "requisition": 6
+          "tv": 89,
+          "requisition": 7
         },
         "corsair_rigger": {
-          "tv": 39,
+          "tv": 43,
           "requisition": 4
         },
         "corsair_breacher": {
-          "tv": 67,
-          "requisition": 7
+          "tv": 105,
+          "requisition": 9
         },
         "corsair_longshot": {
-          "tv": 62,
+          "tv": 91,
           "requisition": 7
         }
       },
       "weapon_base": {
-        "needler": 2.2,
-        "scattergun": 4.3,
-        "slug_rifle": 4.2,
-        "rail_rifle": 6.4,
-        "rotary": 10.6,
-        "hull_cracker": 8.6
+        "needler": 3.8,
+        "scattergun": 10.3,
+        "slug_rifle": 8.3,
+        "rail_rifle": 15.1,
+        "rotary": 21.1,
+        "hull_cracker": 19.4
       }
     },
     "broken_pack": {
@@ -655,7 +655,7 @@
         "fireteam too_many_specialists: 1 trooper(s), but a line fireteam takes 2 to 5",
         "fireteam too_many_specialists: 2 specialist(s), but a line fireteam takes 0 to 1",
         "force too_big: lone_gunner is not a character",
-        "force too_big: 369 TV, above the patrol limit of 350",
+        "force too_big: 549 TV, above the patrol limit of 475",
         "force wrong_size: size must be one of patrol, strike"
       ],
       "error_subjects": [
@@ -675,16 +675,16 @@
       ],
       "troops": {
         "lone_gunner": {
-          "tv": 41,
+          "tv": 61,
           "requisition": 5
         }
       },
       "weapon_base": {
-        "big_pistol": 4.3,
-        "no_class_gun": 4.2,
-        "auto_marksman": 9.1,
-        "light_support": 11.4,
-        "rifle": 4.2
+        "big_pistol": 10.3,
+        "no_class_gun": 8.3,
+        "auto_marksman": 20.2,
+        "light_support": 25.3,
+        "rifle": 8.3
       }
     },
     "open_heroes": {
@@ -818,20 +818,24 @@
           }
         ]
       },
-      "errors": [],
-      "error_subjects": [],
+      "errors": [
+        "force open_band: 1087 TV, above the strike force limit of 800"
+      ],
+      "error_subjects": [
+        "force open_band"
+      ],
       "troops": {
         "open_titan": {
-          "tv": 505,
-          "requisition": 51
+          "tv": 1003,
+          "requisition": 78
         },
         "open_squire": {
-          "tv": 33,
+          "tv": 42,
           "requisition": 4
         }
       },
       "weapon_base": {
-        "storm_cannon": 24.8
+        "storm_cannon": 64.3
       }
     }
   },

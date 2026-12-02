@@ -13,7 +13,7 @@ public class ForceCheckTests
         [new("rep_clone_sergeant", leader), new("rep_clone_trooper", troopers), new("rep_clone_heavy", heavy)]);
 
     private static ForcePlan Plan(List<ForceTeam>? teams = null, List<ForceCharacter>? characters = null,
-        int? tvLimit = 350, int? modelLimit = 8, string setting = "fireteam", List<ForceSoldier>? soldiers = null) =>
+        int? tvLimit = 475, int? modelLimit = 8, string setting = "fireteam", List<ForceSoldier>? soldiers = null) =>
         new("Gym 2", "republic", setting, "custom", null, tvLimit, modelLimit,
             teams ?? [], characters ?? [], soldiers ?? []);
 
@@ -21,14 +21,14 @@ public class ForceCheckTests
         Assert.Contains(_check.Check(plan).Findings, f => f.Code == code);
 
     [Fact]
-    public void GymTwoCloneSquadAndAhsokaAtThreeHundredFifty()
+    public void GymTwoCloneSquadAndAhsokaWithinAPatrol()
     {
         var plan = Plan([Clone()], [new ForceCharacter("rep_ahsoka", "clone-1")]);
         var result = _check.Check(plan);
-        Assert.Equal(50 + 3 * 41 + 48 + 84, result.Tv);
+        Assert.Equal(62 + 3 * 52 + 71 + 92, result.Tv);
         Assert.Equal(6, result.Models);
         Assert.Empty(result.Findings);
-        Has("over_tv", plan with { TvLimit = 300 });
+        Has("over_tv", plan with { TvLimit = 350 });
     }
 
     [Fact]

@@ -16,7 +16,7 @@ tier: 2
 opposition: separatist
 size: small
 force_limit:
-  tv: 300
+  tv: 400
   models: 7
 clock:
   die: d4
@@ -292,24 +292,24 @@ next:
 - grade: Decisive
   to: '3'
   effects:
-    force_tv: 50
+    force_tv: 65
     initiative: player
   report: SITREP. Pilot recovered unhurt. Gunship Two-Nine available for insertion.
-  text: 'Mission 3, The Foundry Ship. The pilot flies the surviving gunship: mission 3''s force limit is 50 TV higher, and
+  text: 'Mission 3, The Foundry Ship. The pilot flies the surviving gunship: mission 3''s force limit is 65 TV higher, and
     the Republic wins initiative in round 1.'
 - grade: Marginal
   to: '3'
   effects:
-    force_tv: 50
+    force_tv: 65
   report: SITREP. Pilot recovered. Gunship Two-Nine available for insertion.
-  text: 'Mission 3, The Foundry Ship. The pilot flies the surviving gunship: mission 3''s force limit is 50 TV higher.'
+  text: 'Mission 3, The Foundry Ship. The pilot flies the surviving gunship: mission 3''s force limit is 65 TV higher.'
 - grade: Failure
   to: '3'
   effects:
-    force_tv: -50
+    force_tv: -65
     alert_start: 1
   report: SITREP. Pilot lost. No gunship support. Ground approach only.
-  text: 'Mission 3, The Foundry Ship. No gunship and no pilot: mission 3''s force limit is 50 TV lower, and its alert track
+  text: 'Mission 3, The Foundry Ship. No gunship and no pilot: mission 3''s force limit is 65 TV lower, and its alert track
     starts 1 higher.'
 special_rules:
 - title: The pilot
@@ -345,4 +345,4 @@ briefing:
   text: 'Out by the Republic''s own edge. Enemy entry and exit: the north-west corner. Small mission: 20 minutes, clock die
     d4. Check-ins every 5 minutes from minute 10. Alert track starts at 0.'
 - heading: Force
-  text: 'Republic: up to 300 TV and 7 models from the soldiers fit for duty (chapter 14, short arcs).'
+  text: 'Republic: up to 400 TV and 7 models from the soldiers fit for duty (chapter 14, short arcs).'

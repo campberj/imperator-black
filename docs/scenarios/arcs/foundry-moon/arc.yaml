@@ -19,10 +19,10 @@ summary: >
   its Jedi commander have one window before the next shipment leaves: blind the moon's defence grid, break the
   droids' command, and stop the ship.
 missions:
-  - { label: "1", file: 1-lights-out.yaml, board: "Industrial table, 36\" × 36\" (generated layout)", force: "250 TV, 6 models" }
-  - { label: "2A", file: 2a-krakens-convoy.yaml, board: "Desert table, 35\" × 43\" (Gym 2)", force: "300 TV, 7 models" }
-  - { label: "2B", file: 2b-bring-them-home.yaml, board: "Desert table, 35\" × 43\" (Gym 2)", force: "300 TV, 7 models" }
-  - { label: "3", file: 3-the-foundry-ship.yaml, board: "Frigate command deck, 30\" × 18\" (corvette layout, deck 8)", force: "350 TV, 8 models (400 or 300 after 2B)" }
+  - { label: "1", file: 1-lights-out.yaml, board: "Industrial table, 36\" × 36\" (generated layout)", force: "325 TV, 6 models" }
+  - { label: "2A", file: 2a-krakens-convoy.yaml, board: "Desert table, 35\" × 43\" (Gym 2)", force: "400 TV, 7 models" }
+  - { label: "2B", file: 2b-bring-them-home.yaml, board: "Desert table, 35\" × 43\" (Gym 2)", force: "400 TV, 7 models" }
+  - { label: "3", file: 3-the-foundry-ship.yaml, board: "Frigate command deck, 30\" × 18\" (corvette layout, deck 8)", force: "450 TV, 8 models (515 or 385 after 2B)" }
 results:
   - { grade: Decisive, text: "The foundry's shipment never leaves Ordo Kessa, and the moon's droid army is blind and leaderless. The company is mentioned in dispatches." }
   - { grade: Marginal, text: "The shipment is delayed by weeks, at a price. The foundry will have to be finished by a bigger force." }
