@@ -19,7 +19,7 @@ public class ContentLoadingTests
         Assert.Equal(93, Set.Troops.Troops.Count);
         Assert.Equal(37, Set.Factions.Elements.Count);
         Assert.Equal(18, Set.Rosters.Teams.Count);
-        Assert.Equal(16, Set.Gear.Gear.Count);
+        Assert.Equal(21, Set.Gear.Gear.Count);
         Assert.Equal(10, Set.Behaviors.Behaviors.Count);
         Assert.Equal(4, Set.Layouts.Vessels.Count);
     }
