@@ -124,6 +124,11 @@ Gear marked **Proposed** adds a rule that is new in this version; it is in play 
 | Flux warhead | Once per mission, as an action: an electromagnetic burst. Every Automated model within 6", friend or foe and including the carrier, takes a hit of 2d10 damage, AP 3. | **Proposed** |
 | Cooperative engagement package | Shares targeting data: once per round, a friendly model within 12" of the carrier gets +1 on one Shoot test against an enemy the carrier can see. | **Proposed** |
 | Deflector shield | A droideka's shield generator. While the carrier has not Moved or rolled this round, it counts as in Heavy cover against every shot. Suppressive Fire ignores it, as it ignores cover. | **Proposed** |
+| Grapple line | Climbing a sheer face, a ladder or through a window costs only the distance climbed: no obstacle cost and no doubling. | **Proposed** |
+| Camouflage cloak | While the carrier is in cover and has not Moved this round, a shot at it from beyond the firer's short range takes a further -1. Suppressive Fire ignores it, as it ignores cover. | **Proposed** |
+| Stim injector | One use. As an action, the carrier, or a friendly model in base contact that is not Down, removes one Wounded marker. | **Proposed** |
+| Command uplink | For Rally, a friendly model within 6" of the carrier counts as within 6" and in line of sight of any friendly Leader within 12" of the carrier. | **Proposed** |
+| Motion scanner | At the start of each round, the carrier may reveal one enemy blind (chapter 16) or contact (chapter 10) within 12", in line of sight or not. | **Proposed** |
 <!-- /table -->
 
 ## Skills

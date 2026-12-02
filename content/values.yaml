@@ -67,6 +67,11 @@ gear:
   flux_warhead:     { cost: 4 }
   coop_engagement:  { cost: 5 }
   deflector_shield: { cost: 4 }
+  grapple_line:     { cost: 1 }       # initial builder list (decision 6.19), proposed
+  camo_cloak:       { cost: 3 }
+  stim_injector:    { cost: 2 }
+  command_uplink:   { cost: 2 }
+  motion_scanner:   { cost: 3 }
 grenades:
   frag:              { cost: 1.5, per: physique }
   flashbang:         { cost: 1.5, per: physique }

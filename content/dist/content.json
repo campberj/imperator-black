@@ -460,6 +460,330 @@
       }
     ]
   },
+  "building": {
+    "version": "0.5.0",
+    "modes": [
+      {
+        "id": "standard",
+        "name": "Standard",
+        "text": "Every limit in this chapter applies. Standard troops may play in any game."
+      },
+      {
+        "id": "open",
+        "name": "Open",
+        "text": "Only the open bounds apply. Open troops are priced the same way and marked Open on their cards and rosters; they play in two-player games only by agreement, and the price may be less accurate outside the standard limits."
+      }
+    ],
+    "damage_steps": [
+      "2d4",
+      "2d6",
+      "d6+d8",
+      "2d8",
+      "d8+d10",
+      "2d10",
+      "d10+d12",
+      "2d12"
+    ],
+    "tiers": [
+      {
+        "tier": 0,
+        "name": "Irregulars and conscripts"
+      },
+      {
+        "tier": 1,
+        "name": "Trained military"
+      },
+      {
+        "tier": 2,
+        "name": "Professionals"
+      },
+      {
+        "tier": 3,
+        "name": "Elite units"
+      },
+      {
+        "tier": 4,
+        "name": "Legendary heroes"
+      }
+    ],
+    "troop_limits": {
+      "shoot": [
+        0,
+        4
+      ],
+      "fight": [
+        0,
+        4
+      ],
+      "above_tier": 1,
+      "physique_max": 3,
+      "tech_max": 3,
+      "move": [
+        5,
+        7
+      ],
+      "move_fast": 8,
+      "move_heavy_max": 6,
+      "move_automated": [
+        0,
+        8
+      ],
+      "wounds": [
+        {
+          "wounds": 3,
+          "text": "Legendary heroes (tier 4), and Automated models of Size 3."
+        },
+        {
+          "wounds": 2,
+          "text": "Elite troops (tier 3), Physique 2 or more, Augmented, and Automated models of Size 2."
+        },
+        {
+          "wounds": 1,
+          "text": "Everyone else."
+        }
+      ],
+      "size": {
+        "human": 2,
+        "automated": [
+          1,
+          3
+        ]
+      },
+      "rules": [
+        "Rank (chapter 1) follows the tier and experience. It is a label and costs nothing.",
+        "Automated models have no Nerve or Tech (dashes) and have the Automated skill.",
+        "Kit: any core armour, weapon, gear and grenade; a faction's own kit only for that faction's troops; any kit the pack builds.",
+        "Skills: any from the skills list. One Leader per fireteam."
+      ]
+    },
+    "weapon_classes": [
+      {
+        "id": "sidearm",
+        "name": "Sidearm",
+        "damage_max": "2d6",
+        "short_range": [
+          6,
+          12
+        ],
+        "ap_max": 0,
+        "auto_max": 2,
+        "keywords": [
+          "handy",
+          "auto"
+        ],
+        "requires_any": [
+          "handy"
+        ],
+        "text": "Pistols and machine pistols. Always Handy."
+      },
+      {
+        "id": "carbine",
+        "name": "Carbine",
+        "damage_max": "2d8",
+        "short_range": [
+          8,
+          24
+        ],
+        "ap_max": 0,
+        "auto_max": 2,
+        "keywords": [
+          "handy",
+          "auto"
+        ],
+        "close": {
+          "short_range_max": 10,
+          "damage_max": "2d12"
+        },
+        "text": "Carbines, submachine guns, heavy pistols and shotguns. With a short range of 10\" or less (a shotgun), damage up to 2d12."
+      },
+      {
+        "id": "rifle",
+        "name": "Rifle",
+        "damage_max": "2d10",
+        "short_range": [
+          18,
+          48
+        ],
+        "ap_max": 1,
+        "auto_max": 2,
+        "keywords": [
+          "auto"
+        ],
+        "heavier": {
+          "damage_over": "2d8",
+          "ap_over": 0,
+          "then": {
+            "auto_max": 0
+          }
+        },
+        "text": "Rifles, automatic rifles and marksman rifles. Above 2d8 damage or with AP 1, no Auto."
+      },
+      {
+        "id": "support",
+        "name": "Support weapon",
+        "damage_max": "2d10",
+        "short_range": [
+          18,
+          30
+        ],
+        "ap_max": 1,
+        "auto": [
+          2,
+          4
+        ],
+        "keywords": [
+          "handy",
+          "auto",
+          "suppressing",
+          "cumbersome"
+        ],
+        "requires_any": [
+          "auto"
+        ],
+        "heavier": {
+          "damage_over": "2d8",
+          "ap_over": 0,
+          "then": {
+            "requires_any": [
+              "cumbersome"
+            ]
+          }
+        },
+        "text": "Light and heavy machine guns. Always Auto 2 to 4. Above 2d8 damage or with AP 1, Cumbersome."
+      },
+      {
+        "id": "heavy",
+        "name": "Heavy weapon",
+        "damage_max": "2d12",
+        "short_range": [
+          24,
+          48
+        ],
+        "ap_max": 2,
+        "auto_max": 2,
+        "keywords": [
+          "auto",
+          "one_per_round",
+          "cumbersome",
+          "breach"
+        ],
+        "requires_any": [
+          "cumbersome",
+          "one_per_round"
+        ],
+        "text": "Anti-tank launchers, anti-materiel rifles and autocannons. Cumbersome or One per round."
+      },
+      {
+        "id": "launcher",
+        "name": "Launcher",
+        "damage_max": "2d12",
+        "short_range": [
+          12,
+          36
+        ],
+        "ap_max": 1,
+        "auto_max": 0,
+        "explosion": [
+          1,
+          3
+        ],
+        "keywords": [
+          "one_per_round",
+          "cumbersome",
+          "breach"
+        ],
+        "requires_any": [
+          "one_per_round",
+          "cumbersome"
+        ],
+        "text": "Rocket and grenade launchers firing explosive rounds: Explosion 1 to 3, and Cumbersome or One per round."
+      }
+    ],
+    "melee_class": {
+      "damage_max": "2d10",
+      "ap_max": 1,
+      "legendary": {
+        "damage_max": "2d12",
+        "ap_max": 2
+      },
+      "text": "Knives, blades, clubs and tools: up to 2d10, AP 1. A weapon only a legendary hero (tier 4) carries may reach 2d12, AP 2."
+    },
+    "armour": {
+      "value": [
+        0,
+        3
+      ],
+      "keywords": [
+        "sealed",
+        "heavy"
+      ],
+      "heavy_at": 3,
+      "text": "Armour 0 to 3 with the Sealed and Heavy keywords as they fit. Armour 3 is Heavy. The survival multiplier prices it; Sealed and Heavy cost nothing."
+    },
+    "copies": {
+      "text": "Gear and grenades are built as renamed copies of core items: a new name and description, the same rules and the same cost. A Separatist hacking rig can be a slicer kit.",
+      "kinds": [
+        "gear",
+        "grenades"
+      ]
+    },
+    "faction": {
+      "sides": [
+        "player",
+        "enemy",
+        "either"
+      ],
+      "rules": [
+        "A pack is one faction: its name, side, kit, troops, fireteams and forces.",
+        "The faction's own kit (built or copied) is for its own troops only.",
+        "At least one fireteam, built to a core fireteam type (chapter 9).",
+        "As an enemy in solo play, a pack faction needs behaviour cards and contact tables: not yet (a later stage)."
+      ]
+    },
+    "open_bounds": {
+      "attributes": [
+        0,
+        5
+      ],
+      "move": [
+        1,
+        12
+      ],
+      "wounds": [
+        1,
+        4
+      ],
+      "size": [
+        1,
+        3
+      ],
+      "short_range": [
+        1,
+        60
+      ],
+      "ap": [
+        0,
+        4
+      ],
+      "auto": [
+        0,
+        6
+      ],
+      "explosion": [
+        0,
+        6
+      ],
+      "armour": [
+        0,
+        4
+      ]
+    },
+    "pack": {
+      "format": 1,
+      "id_pattern": "^[a-z][a-z0-9_]*$",
+      "text": "Pack ids are lower-case words joined by underscores, and must not repeat a core id."
+    }
+  },
   "campaign": {
     "version": "0.5.0",
     "start": {
@@ -2421,6 +2745,41 @@
         "id": "deflector_shield",
         "name": "Deflector shield",
         "text": "A droideka's shield generator. While the carrier has not Moved or rolled this round, it counts as in Heavy cover against every shot. Suppressive Fire ignores it, as it ignores cover.",
+        "grants_skills": {},
+        "status": "proposed"
+      },
+      {
+        "id": "grapple_line",
+        "name": "Grapple line",
+        "text": "Climbing a sheer face, a ladder or through a window costs only the distance climbed: no obstacle cost and no doubling.",
+        "grants_skills": {},
+        "status": "proposed"
+      },
+      {
+        "id": "camo_cloak",
+        "name": "Camouflage cloak",
+        "text": "While the carrier is in cover and has not Moved this round, a shot at it from beyond the firer's short range takes a further -1. Suppressive Fire ignores it, as it ignores cover.",
+        "grants_skills": {},
+        "status": "proposed"
+      },
+      {
+        "id": "stim_injector",
+        "name": "Stim injector",
+        "text": "One use. As an action, the carrier, or a friendly model in base contact that is not Down, removes one Wounded marker.",
+        "grants_skills": {},
+        "status": "proposed"
+      },
+      {
+        "id": "command_uplink",
+        "name": "Command uplink",
+        "text": "For Rally, a friendly model within 6\" of the carrier counts as within 6\" and in line of sight of any friendly Leader within 12\" of the carrier.",
+        "grants_skills": {},
+        "status": "proposed"
+      },
+      {
+        "id": "motion_scanner",
+        "name": "Motion scanner",
+        "text": "At the start of each round, the carrier may reveal one enemy blind (chapter 16) or contact (chapter 10) within 12\", in line of sight or not.",
         "grants_skills": {},
         "status": "proposed"
       }
@@ -8299,6 +8658,21 @@
       },
       "deflector_shield": {
         "cost": 4
+      },
+      "grapple_line": {
+        "cost": 1
+      },
+      "camo_cloak": {
+        "cost": 3
+      },
+      "stim_injector": {
+        "cost": 2
+      },
+      "command_uplink": {
+        "cost": 2
+      },
+      "motion_scanner": {
+        "cost": 3
       }
     },
     "grenades": {

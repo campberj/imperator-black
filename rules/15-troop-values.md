@@ -134,6 +134,11 @@ A weapon's base value is the average wound row it deals on a hit against Armour 
 | Flux warhead | 4 |
 | Cooperative engagement package | 5 |
 | Deflector shield | 4 |
+| Grapple line | 1 |
+| Camouflage cloak | 3 |
+| Stim injector | 2 |
+| Command uplink | 2 |
+| Motion scanner | 3 |
 <!-- /table -->
 
 <!-- table:values.grenades -->
@@ -189,18 +194,68 @@ A Task Force Boone VAT Assaulter has Shoot 2, Fight 2, Physique 1, Nerve 1, Tech
 - Flashbang and frag at Physique 1: **+4.5**; jump pack **+3**; low-light optics **+1**; Void-trained **+1**.
 - Total 37.9, times 1.40 (Armour 2, Wounds 1): **TV 53**, **Requisition 6**.
 
-## Building a troop
+## Building troops, kit and factions
 
-A custom troop is built from the baseline, within these limits, then priced as above.
+Players build their own troops, kit and factions with the rules below, and price them with the formulas above. A faction's custom content is a **pack**: its name and side, its kit, its troops, its fireteams and its forces. The unit builder checks a pack and prints its cards.
 
-1. **Class sets Shoot** (the Shoot scale, chapter 1): irregulars and conscripts 0, trained military 1, professionals 2, elite units 3, legendary heroes 4 or more.
-2. **Other attributes:** Fight, Physique, Nerve and Tech may each be at most the class's Shoot + 1, and never above 4 (Physique and Tech at most 3, unless the troop is Augmented or Automated).
-3. **Move:** 5" to 7" for humans; up to 8" for the Augmented or very lightly equipped; Automated models by their chassis.
-4. **Wounds:** 1 for humans. Legendary heroes and Augmented elites may have 2. Automated models: 1 for Size 1, 2 for Size 2, 3 for Size 3.
-5. **Rank** follows the class and experience (chapter 1). It is a label; it costs nothing.
-6. **Kit:** any armour, weapons, gear and grenades from the core lists. A faction's own kit (marked with its faction in chapter 9) only for troops of that faction.
-7. **Skills:** any from the list. One Leader per team.
-8. **Automated** models have no Nerve or Tech (dashes) and the Automated skill.
+There are two modes. In **standard** mode every limit below applies, and the troops may play in any game. In **open** mode only wide bounds apply (attributes 0–5, Move up to 12", Wounds up to 4, AP up to 4, Auto up to 6, Explosion up to 6, armour up to 4). Open troops are priced the same way and marked **Open** on their cards and rosters. They play in two-player games only by agreement, and their price may be less accurate outside the standard limits.
+
+### Building a troop
+
+A custom troop is built from the baseline, then priced as above. Its **tier** is the higher of its Shoot and its Fight: Shoot follows the Shoot scale (chapter 1), and a close-combat specialist's quality shows in Fight.
+
+<!-- table:building.tiers -->
+| Tier | Troops |
+|---|---|
+| 0 | Irregulars and conscripts |
+| 1 | Trained military |
+| 2 | Professionals |
+| 3 | Elite units |
+| 4 | Legendary heroes |
+<!-- /table -->
+
+1. **Shoot and Fight:** 0 to 4.
+2. **Fight, Physique and Nerve:** at most the tier + 1, and never above 4. Physique at most 3 unless the troop is Augmented or Automated (an Automated chassis's Physique may be 4 at any tier).
+3. **Tech:** at most 3, at any tier: a technician's skill is the job, not the soldier's quality.
+4. **Move:** 5" to 7". Up to 8" for the Augmented, or with no armour at tier 3 or more. At most 6" in armour with the Heavy keyword. Automated models 0" (a fixed turret) to 8", by their chassis.
+5. **Wounds:** 1. Up to 2 at tier 3, with Physique 2 or more, or Augmented. Up to 3 at tier 4. Automated models up to their Size.
+6. **Size:** 2. Automated models 1 to 3.
+7. **Rank** (chapter 1) follows the tier and experience. It is a label; it costs nothing.
+8. **Kit:** any core armour, weapon, gear and grenade, any kit the pack builds, and a faction's own kit only for that faction's troops.
+9. **Skills:** any from the list. One Leader per fireteam. New skills and new keywords can't be built: they are rules, and are added to the core lists.
+10. **Automated** models have no Nerve or Tech (dashes) and the Automated skill.
+
+### Building a weapon
+
+A built ranged weapon chooses a **class**. Its damage, short range, AP, Auto and Explosion stay within the class, and its keywords come from the class's list. The weapon formula prices it like any core weapon. Every core weapon fits a class except three mounted on Automated chassis (the AC-20, the droideka's cannons and the spider droid's cannon), which only open mode can build.
+
+<!-- table:building.weapon_classes -->
+| Class | Damage | Short range | AP | Auto | Explosion | Keywords allowed | Notes |
+|---|---|---|---|---|---|---|---|
+| Sidearm | up to 2d6 | 6"–12" | up to 0 | up to 2 | — | Handy, Auto | Pistols and machine pistols. Always Handy. |
+| Carbine | up to 2d8 | 8"–24" | up to 0 | up to 2 | — | Handy, Auto | Carbines, submachine guns, heavy pistols and shotguns. With a short range of 10" or less (a shotgun), damage up to 2d12. |
+| Rifle | up to 2d10 | 18"–48" | up to 1 | up to 2 | — | Auto | Rifles, automatic rifles and marksman rifles. Above 2d8 damage or with AP 1, no Auto. |
+| Support weapon | up to 2d10 | 18"–30" | up to 1 | 2–4 | — | Handy, Auto, Suppressing, Cumbersome | Light and heavy machine guns. Always Auto 2 to 4. Above 2d8 damage or with AP 1, Cumbersome. |
+| Heavy weapon | up to 2d12 | 24"–48" | up to 2 | up to 2 | — | Auto, One per round, Cumbersome, Breach | Anti-tank launchers, anti-materiel rifles and autocannons. Cumbersome or One per round. |
+| Launcher | up to 2d12 | 12"–36" | up to 1 | — | 1–3 | One per round, Cumbersome, Breach | Rocket and grenade launchers firing explosive rounds: Explosion 1 to 3, and Cumbersome or One per round. |
+<!-- /table -->
+
+Damage may be any step up to the cap: 2d4, 2d6, d6+d8, 2d8, d8+d10, 2d10, d10+d12, 2d12 (decision 6.14). A built weapon can't have the Silenced keyword: fit a silencer.
+
+**Melee weapons** go up to 2d10, AP 1. A weapon carried only by a legendary hero (tier 4) may reach 2d12, AP 2.
+
+### Building armour, gear and grenades
+
+- **Armour:** a value of 0 to 3, with the Sealed and Heavy keywords as they fit. Armour 3 is Heavy. The survival multiplier prices it; the keywords cost nothing.
+- **Gear and grenades** are built as **renamed copies** of core items: a new name and description, the same rules and the same cost. A Separatist hacking rig can be a slicer kit.
+
+### Building a faction
+
+1. A pack is one faction: its name, its side (player, enemy or either), its kit, troops, fireteams and forces.
+2. The faction's own kit, built or copied, is for its own troops only.
+3. It has at least one fireteam, built to a core fireteam type (chapter 9).
+4. Its forces are built to a game size (chapter 16).
+5. A pack faction can't yet be the enemy in solo play: that needs behaviour cards and contact tables for it.
 
 **Extending it.** Robots and drones on the table are Automated troops and are priced like any other troop. Vehicles and walkers will add their own survival table (hull, facings) when the vehicle rules are written, and use the same weapon costs through their crew's Shoot. Off-table assets (strikes, surveillance, air defence) are priced as campaign support, not TV (see `docs/design/air-and-void.md`).
 

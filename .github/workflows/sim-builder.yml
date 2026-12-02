@@ -1,0 +1,34 @@
+# Temporary: troop value duels for generated standard-mode troops (decision 6.19, stage B0).
+# Commits the report to this branch. Removed before merging.
+name: Sim builder calibration
+on:
+  push:
+    branches: [builder-b0-calibration]
+permissions:
+  contents: write
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Generated troops into content.json
+        run: |
+          python3 tools/packs.py --variant docs/analysis/variants/builder-sample.json --n 60 --seed 1
+          cp docs/analysis/variants/builder-sample.json content/dist/content.json
+      - name: Duels
+        run: dotnet run -c Release --project app/src/Imperator.Sim -- --values docs/analysis/builder-calibration-duels.md
+      - name: Commit the report
+        run: |
+          git checkout content/dist/content.json
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add docs/analysis
+          git commit -m "Builder calibration duels" || exit 0
+          git push origin HEAD:builder-b0-calibration

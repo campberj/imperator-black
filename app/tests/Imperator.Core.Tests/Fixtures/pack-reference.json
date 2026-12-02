@@ -1,0 +1,228 @@
+{
+  "content_version": "0.5.0",
+  "packs": {
+    "void_corsairs": {
+      "file": "docs/packs/void_corsairs.yaml",
+      "errors": [],
+      "troops": {
+        "corsair_captain": {
+          "tv": 74,
+          "requisition": 8
+        },
+        "corsair": {
+          "tv": 35,
+          "requisition": 4
+        },
+        "corsair_boarder": {
+          "tv": 56,
+          "requisition": 6
+        },
+        "corsair_gunner": {
+          "tv": 60,
+          "requisition": 6
+        },
+        "corsair_rigger": {
+          "tv": 39,
+          "requisition": 4
+        },
+        "corsair_breacher": {
+          "tv": 67,
+          "requisition": 7
+        },
+        "corsair_longshot": {
+          "tv": 62,
+          "requisition": 7
+        }
+      },
+      "weapon_base": {
+        "needler": 2.2,
+        "scattergun": 4.3,
+        "slug_rifle": 4.2,
+        "rail_rifle": 6.4,
+        "rotary": 10.6,
+        "hull_cracker": 8.6
+      }
+    },
+    "broken_pack": {
+      "file": "app/tests/Imperator.Core.Tests/Fixtures/packs/broken_pack.yaml",
+      "errors": [
+        "pack: faction side must be one of player, enemy, either",
+        "weapon rifle: id repeats a core id",
+        "weapon big_pistol: damage above 2d6 for a sidearm",
+        "weapon big_pistol: AP above 0 for a sidearm",
+        "weapon big_pistol: a sidearm cannot have suppressing",
+        "weapon big_pistol: needs one of handy",
+        "weapon no_class_gun: class must be one of sidearm, carbine, rifle, support, heavy, launcher",
+        "weapon auto_marksman: no Auto here",
+        "weapon light_support: needs one of cumbersome",
+        "melee weapon great_axe: above 2d12, AP 2",
+        "armour tin_can: armour 3 has the Heavy keyword",
+        "gear magic_box: copy_of must name a core gear item",
+        "troop overbuilt: unknown skill telepathy",
+        "troop overbuilt: Tech above 3",
+        "troop overbuilt: Move 8\" outside 5\"-7\"",
+        "troop overbuilt: melee weapon great_axe: above 2d12, AP 2",
+        "fireteam too_many_specialists: 1 trooper(s), but a line fireteam takes 2 to 5",
+        "fireteam too_many_specialists: 2 specialist(s), but a line fireteam takes 0 to 1",
+        "force too_big: lone_gunner is not a character",
+        "force too_big: 369 TV, above the patrol limit of 350",
+        "force wrong_size: size must be one of patrol, strike"
+      ],
+      "troops": {
+        "lone_gunner": {
+          "tv": 41,
+          "requisition": 5
+        }
+      },
+      "weapon_base": {
+        "big_pistol": 4.3,
+        "no_class_gun": 4.2,
+        "auto_marksman": 9.1,
+        "light_support": 11.4,
+        "rifle": 4.2
+      }
+    },
+    "open_heroes": {
+      "file": "app/tests/Imperator.Core.Tests/Fixtures/packs/open_heroes.yaml",
+      "errors": [],
+      "troops": {
+        "open_titan": {
+          "tv": 505,
+          "requisition": 51
+        },
+        "open_squire": {
+          "tv": 33,
+          "requisition": 4
+        }
+      },
+      "weapon_base": {
+        "storm_cannon": 24.8
+      }
+    }
+  },
+  "core": {
+    "troop_errors": [],
+    "weapon_classes": {
+      "sidearm": [
+        "sidearm",
+        "carbine"
+      ],
+      "smg": [
+        "carbine"
+      ],
+      "carbine": [
+        "carbine"
+      ],
+      "shotgun": [
+        "carbine"
+      ],
+      "rifle": [
+        "rifle"
+      ],
+      "heavy_rifle": [
+        "rifle"
+      ],
+      "lmg": [
+        "support"
+      ],
+      "compact_lmg": [
+        "support"
+      ],
+      "dmr": [
+        "rifle"
+      ],
+      "at_launcher": [
+        "heavy"
+      ],
+      "auto_rifle": [
+        "carbine",
+        "rifle",
+        "support"
+      ],
+      "hmg": [
+        "support"
+      ],
+      "amr": [
+        "heavy"
+      ],
+      "dc17": [
+        "sidearm",
+        "carbine"
+      ],
+      "dc17_pair": [
+        "sidearm",
+        "carbine"
+      ],
+      "dc15s": [
+        "carbine"
+      ],
+      "dc15a": [
+        "rifle"
+      ],
+      "dc15x": [
+        "rifle"
+      ],
+      "dc17m": [
+        "carbine"
+      ],
+      "dc17m_sniper": [
+        "rifle"
+      ],
+      "dc17m_at": [
+        "heavy"
+      ],
+      "dp23": [
+        "carbine"
+      ],
+      "z6": [
+        "support"
+      ],
+      "rps6": [
+        "heavy"
+      ],
+      "m134": [
+        "support"
+      ],
+      "ac20": [],
+      "maaws": [
+        "heavy"
+      ],
+      "cs_lm5": [
+        "support"
+      ],
+      "dzj08": [
+        "heavy"
+      ],
+      "e5": [
+        "carbine",
+        "rifle"
+      ],
+      "e5c": [
+        "carbine",
+        "rifle",
+        "support"
+      ],
+      "e5s": [
+        "rifle"
+      ],
+      "e60r": [
+        "heavy"
+      ],
+      "b2_blasters": [
+        "carbine",
+        "support"
+      ],
+      "acm_blaster": [
+        "support"
+      ],
+      "b2_rocket": [
+        "launcher"
+      ],
+      "droideka_cannons": [],
+      "dsd1_cannon": [],
+      "dt12": [
+        "carbine"
+      ]
+    }
+  }
+}
