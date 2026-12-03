@@ -25,7 +25,13 @@ beforeEach(() => {
     const fixture = latest.id === 'broken_pack' ? fixtures.broken_pack : fixtures.void_corsairs
     const result: PackResult = {
       errors: fixture.errors, troops: Object.fromEntries((latest.troops ?? []).filter(t => t.id in fixture.troops).map(t => [t.id, { ...fixture.troops[t.id], breakdown: { baseline: 10 } }])),
-      weapon_base: fixture.weapon_base, forces: {},
+      weapon_base: fixture.weapon_base, forces: { corsair_patrol: 401 },
+      force_details: { corsair_patrol: { tv: 401, limit: 475, models: 6, findings: [], roster: [
+        { troop: 'corsair_captain', count: 1, tv: 86, total_tv: 86, requisition: 7 },
+        { troop: 'corsair', count: 3, tv: 45, total_tv: 135, requisition: 4 },
+        { troop: 'corsair_gunner', count: 1, tv: 89, total_tv: 89, requisition: 7 },
+        { troop: 'corsair_longshot', count: 1, tv: 91, total_tv: 91, requisition: 7 },
+      ] } },
       kit: Object.fromEntries(Object.entries(fixture.weapon_base).map(([id, cost]) => [id, { cost }])),
       ranged_choices: Object.fromEntries((latest.weapons?.ranged ?? []).map(w => [w.id, {
         damage: content.building.damage_steps, short_range: Array.from({ length: 60 }, (_, i) => i + 1),
@@ -133,4 +139,58 @@ test('imports broken pack, displays each checker message and survives disabled b
   const messages = await screen.findByRole('list', { name: 'Pack rule messages' })
   for (const subject of reference.packs.broken_pack.error_subjects)
     expect(messages.textContent).toContain(subject + ':')
+})
+
+test('builds Corsair fireteams and the patrol force through the screens', async () => {
+  render(<Builder content={content} />)
+  await importPack({ ...sample, fireteams: [], forces: [] })
+  button('Fireteams')
+  for (const team of sample.fireteams!) {
+    button('Add fireteam')
+    const scope = section('Fireteam')
+    field(scope, 'ID', team.id); field(scope, 'Name', team.name); field(scope, 'Fireteam type', team.type!)
+    field(scope, 'Summary', team.summary!)
+    for (const [i, slot] of team.slots!.entries()) {
+      button('Add slot')
+      field(scope, `Slot ${i + 1} troop`, slot.troop); field(scope, `Slot ${i + 1} count`, slot.count)
+    }
+  }
+  button('Forces'); button('Add force')
+  const scope = section('Force')
+  const force = sample.forces![0]
+  field(scope, 'ID', force.id); field(scope, 'Name', force.name); field(scope, 'Game size', force.size!)
+  button('Add fireteam'); field(scope, 'Fireteam 1', force.fireteams![0])
+  button('Add character'); field(scope, 'Character 1', force.characters![0])
+  await within(scope).findByText('401 TV / 475 TV · 6 models')
+  button('Packs'); button('Export void_corsairs.ibpack.json')
+  expect(JSON.parse(await readBlob(exported!))).toEqual(sample)
+})
+test('shows broken team findings beside its slots', async () => {
+  render(<Builder content={content} />)
+  await importPack(reference.packs.broken_pack.pack as Pack)
+  button('Fireteams')
+  const messages = await screen.findByRole('list', { name: 'fireteam too_many_specialists errors' })
+  expect(messages.textContent).toContain('specialist')
+})
+test('prints pack and force cards, exact names and roster, Open marking', async () => {
+  const original = document.title
+  render(<Builder content={content} />)
+  await importPack({ ...sample, mode: 'open' })
+  button('Print')
+  await screen.findByText('Troop Value (TV): 86')
+  expect(document.title).toBe('ImperatorBlack_void_corsairs-cards')
+  expect(screen.getByRole('region', { name: 'Card page 1' }).querySelectorAll('article')).toHaveLength(4)
+  expect(screen.getByRole('region', { name: 'Card page 2' }).querySelectorAll('article')).toHaveLength(3)
+  expect(screen.getAllByText('Open', { exact: true })).toHaveLength(7)
+  field(document.body, 'Print selection', 'corsair_patrol')
+  expect(screen.getByRole('region', { name: 'Card page 1' }).querySelectorAll('article')).toHaveLength(4)
+  expect(screen.queryByRole('region', { name: 'Card page 2' })).toBeNull()
+  button('Roster')
+  expect(document.title).toBe('ImperatorBlack_void_corsairs-roster')
+  const roster = screen.getByRole('region', { name: 'Roster sheet' })
+  expect(within(roster).getByText('401 TV / 475 TV')).toBeTruthy()
+  expect(within(roster).getByRole('rowheader', { name: 'Corsair' }).parentElement?.textContent).toContain('135')
+  expect(within(roster).getAllByText('Open', { exact: true })).toHaveLength(4)
+  button('Packs')
+  expect(document.title).toBe(original)
 })
