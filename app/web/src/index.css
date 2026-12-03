@@ -825,3 +825,44 @@ table.boxes td.limit {
 .builder-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .builder-price { font-weight: 700; color: var(--accent); margin: 4px 0; }
 .builder-errors { color: var(--accent); margin: 4px 0; padding-left: 20px; }
+
+/* Physical cards: identical letter geometry to tools/print_sheets.py. */
+.print-document { overflow-x: auto; }
+.print-page {
+  width: 8.5in; height: 11in; position: relative; box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(2, 3.5in); grid-template-rows: repeat(2, 5in);
+  place-content: center; background: white; color: #1d1f23; margin: 0 auto 16px;
+  --surface: white; --text: #1d1f23; --muted: #5d636e; --border: #999;
+  break-after: page;
+}
+.print-page:last-child { break-after: auto; }
+.print-page .card { width: 3.5in; height: 5in; box-sizing: border-box; border-radius: 0; border: .5pt solid #5d636e; font-size: 7.5pt; line-height: 1.25; }
+.print-page .card-band { padding: .1in .14in; min-height: .48in; box-sizing: border-box; }
+.print-page .card-band h3 { font-size: 12pt; }
+.print-page .card-band p, .print-page .card-class { font-size: 7pt; }
+.print-page .card-body { padding: .06in .14in; }
+.print-page .card-body p { margin: 0 0 2pt; }
+.print-page .card-body h4 { font-size: 7.5pt; margin: 3pt 0 1pt; }
+.print-page .card th, .print-page .card td { font-size: 7pt; padding: 2pt; white-space: normal; }
+.print-page .card-foot, .print-page .card .small { font-size: 6.5pt; }
+.print-page .card-foot { padding: .06in .14in; }
+.cut-v, .cut-h { position: absolute; pointer-events: none; }
+.cut-v { top: .1in; bottom: .1in; }
+.cut-v::before, .cut-v::after { content: ''; height: .32in; border-left: .3pt solid #777; position: absolute; }
+.cut-v::before { top: 0; } .cut-v::after { bottom: 0; }
+.cut-h { left: .1in; right: .1in; }
+.cut-h::before, .cut-h::after { content: ''; width: .57in; border-top: .3pt solid #777; position: absolute; }
+.cut-h::before { left: 0; } .cut-h::after { right: 0; }
+.print-roster { background: white; color: #1d1f23; padding: .5in; --surface: white; --text: #1d1f23; --muted: #5d636e; --border: #999; }
+.print-roster h2 { margin: 0 0 8px; }
+@media print {
+  @page builder-sheet { size: letter; margin: 0; }
+  .pack-print { page: builder-sheet; }
+  body:has(.pack-print) { background: white; color: black; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body:has(.pack-print) main { max-width: none; margin: 0; padding: 0; }
+  body:has(.pack-print) main > .top, .builder:has(.pack-print) > :not(.pack-print), .print-controls { display: none !important; }
+  .print-document { overflow: visible; }
+  .print-page { margin: 0; break-inside: avoid; }
+  .print-roster { padding: .5in; }
+  .print-roster tr { break-inside: avoid; }
+}

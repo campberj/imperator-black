@@ -5,6 +5,7 @@ import {
   type Draft, type Pack, type PackResult, type PackTroop, type PackRanged, type PackCopy,
 } from '../pack'
 import { useHashParams } from '../routes'
+import { PackPrint } from './PackPrint'
 import { UnitCard } from '../components/UnitCard'
 
 type Props = { pack: Pack; content: Content; result?: PackResult; onChange: (p: Pack) => void }
@@ -168,6 +169,54 @@ function Troops({ pack, content, result, onChange }: Props) {
     }} render={(item, edit) => <TroopEditor item={item} edit={edit} pack={pack} content={content} result={result} />} />
   </>
 }
+function Fireteams({ pack, content, result, onChange }: Props) {
+  const types = content.rosters.fireteam_types ?? []
+  const troops = pack.troops ?? []
+  return <><h2>Fireteams</h2><Collection title="Fireteam" items={pack.fireteams ?? []} onChange={fireteams => onChange({ ...pack, fireteams })}
+    create={() => ({ id: '', name: '', type: types[0]?.id, summary: '', slots: [] })} render={(team, edit) => {
+      const type = types.find(t => t.id === team.type)
+      const slots = team.slots ?? []
+      return <>
+        <Identity item={team} onChange={edit} />
+        <Select label="Fireteam type" value={team.type} options={types} onChange={v => edit({ ...team, type: v })} />
+        <Text label="Summary" value={team.summary} onChange={summary => edit({ ...team, summary })} />
+        {type && <p>{type.summary} · Leader {type.leader.join('–')} · Troopers {type.troopers.join('–')} · Specialists {type.specialists.join('–')} · Maximum {type.max_models} models</p>}
+        <fieldset><legend>Slots</legend>
+          {slots.map((slot, i) => <div className="builder-toolbar" key={i}>
+            <Select label={`Slot ${i + 1} troop`} value={slot.troop} options={troops.map(t => ({ id: t.id, name: t.name + ' · ' + t.class }))} onChange={troop => edit({ ...team, slots: replace(slots, i, { ...slot, troop }) })} />
+            <NumberField label={`Slot ${i + 1} count`} value={slot.count} min={1} max={type?.max_models} onChange={v => edit({ ...team, slots: replace(slots, i, { ...slot, count: v ?? 1 }) })} />
+            <button type="button" onClick={() => edit({ ...team, slots: remove(slots, i) })}>Remove slot {i + 1}</button>
+          </div>)}
+          <button type="button" disabled={!troops.length} onClick={() => edit({ ...team, slots: [...slots, { troop: troops[0].id, count: 1 }] })}>Add slot</button>
+          <Messages result={result} subject={'fireteam ' + team.id} />
+        </fieldset>
+      </>
+    }} /></>
+}
+function Forces({ pack, content, result, onChange }: Props) {
+  const sizes = content.versus?.sizes ?? []
+  const teams = pack.fireteams ?? []
+  const characters = (pack.troops ?? []).filter(t => t.class === 'character')
+  return <><h2>Forces</h2><Collection title="Force" items={pack.forces ?? []} onChange={forces => onChange({ ...pack, forces })}
+    create={() => ({ id: '', name: '', size: sizes[0]?.id, fireteams: [], characters: [] })} render={(force, edit) => {
+      const detail = result?.force_details?.[force.id], size = sizes.find(s => s.id === force.size)
+      const members = (key: 'fireteams' | 'characters', options: Choice[], title: string) => <fieldset><legend>{title}</legend>
+        {(force[key] ?? []).map((id, i) => <div className="builder-toolbar" key={i}>
+          <Select label={title + ' ' + (i + 1)} value={id} options={options} onChange={v => edit({ ...force, [key]: replace(force[key] ?? [], i, v) })} />
+          <button type="button" onClick={() => edit({ ...force, [key]: remove(force[key] ?? [], i) })}>Remove {title.toLowerCase()} {i + 1}</button>
+        </div>)}
+        <button type="button" disabled={!options.length} onClick={() => edit({ ...force, [key]: [...(force[key] ?? []), options[0].id] })}>Add {title.toLowerCase()}</button>
+      </fieldset>
+      return <>
+        <Identity item={force} onChange={edit} />
+        <Select label="Game size" value={force.size} options={sizes} onChange={v => edit({ ...force, size: v })} />
+        {members('fireteams', teams, 'Fireteam')}{members('characters', characters, 'Character')}
+        <p className="builder-price">{detail ? `${detail.tv} TV / ${detail.limit} TV · ${detail.models} models` : size ? `Limit: ${size.tv} TV · awaiting price` : 'Choose a game size'}</p>
+        <Messages result={result} subject={'force ' + force.id} />
+        {detail && detail.findings.length > 0 && <ul className="builder-errors">{detail.findings.map((f, i) => <li key={i}>{f.message}</li>)}</ul>}
+      </>
+    }} /></>
+}
 function VersionWarning({ pack, content, result, previous, onChange }: Props & { previous?: PackResult }) {
   if (pack.content_version === content.core.version) return null
   const changes = result && previous ? Object.entries(result.troops).filter(([id, p]) => p.tv !== previous.troops[id]?.tv || p.requisition !== previous.troops[id]?.requisition) : []
@@ -183,7 +232,7 @@ function VersionWarning({ pack, content, result, previous, onChange }: Props & {
 export function Builder({ content, active = true, onPack }: { content: Content; active?: boolean; onPack?: (pack: Pack | undefined, result?: PackResult) => void }) {
   const [drafts, setDrafts] = useState<Draft[]>(readDrafts)
   const [selected, setSelected] = useState(0)
-  const [tab, setTab] = useState<'Packs' | 'Kit' | 'Troop'>('Packs')
+  const [tab, setTab] = useState<'Packs' | 'Kit' | 'Troop' | 'Fireteams' | 'Forces' | 'Print'>('Packs')
   const [checked, setChecked] = useState<{ pack: Pack; result: PackResult }>()
   const [error, setError] = useState('')
   const [shared, setShared] = useState('')
@@ -234,7 +283,7 @@ export function Builder({ content, active = true, onPack }: { content: Content; 
     </div>
     {error && <p role="alert" className="error">{error}</p>}
     {props && pack && <>
-      <div className="builder-toolbar" role="group" aria-label="Builder screens">{(['Packs', 'Kit', 'Troop'] as const).map(t => <button key={t} type="button" aria-pressed={t === tab} onClick={() => setTab(t)}>{t}</button>)}</div>
+      <div className="builder-toolbar" role="group" aria-label="Builder screens">{(['Packs', 'Kit', 'Troop', 'Fireteams', 'Forces', 'Print'] as const).map(t => <button key={t} type="button" aria-pressed={t === tab} onClick={() => setTab(t)}>{t}</button>)}</div>
       <VersionWarning {...props} previous={draft.previous} />
       {tab === 'Packs' && <><h2>Packs</h2><div className="builder-form builder-section">
         <Identity item={pack} onChange={onChange} />
@@ -254,6 +303,9 @@ export function Builder({ content, active = true, onPack }: { content: Content; 
       </div></>}
       {tab === 'Kit' && <Kit {...props} />}
       {tab === 'Troop' && <Troops {...props} />}
+      {tab === 'Fireteams' && <Fireteams {...props} />}
+      {tab === 'Forces' && <Forces {...props} />}
+      {tab === 'Print' && <PackPrint {...props} />}
     </>}
   </section>
 }

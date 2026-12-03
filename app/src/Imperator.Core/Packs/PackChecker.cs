@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Imperator.Core.Values;
+using Imperator.Core.Forces;
 
 namespace Imperator.Core.Packs;
 
@@ -7,7 +8,11 @@ public sealed record PackCheckResult(IReadOnlyList<string> Errors,
     IReadOnlyDictionary<string, TroopValueBreakdown> Troops,
     IReadOnlyDictionary<string, double> WeaponBase, IReadOnlyDictionary<string, int> Forces,
     IReadOnlyDictionary<string, KitPrice> Kit, IReadOnlyDictionary<string, RangedChoices> RangedChoices,
-    IReadOnlyDictionary<string, Dictionary<string, List<string>>> TroopFields);
+    IReadOnlyDictionary<string, Dictionary<string, List<string>>> TroopFields,
+    IReadOnlyDictionary<string, PackForceSummary> ForceDetails);
+public sealed record PackRosterRow(string Troop, int Count, int Tv, int TotalTv, int Requisition);
+public sealed record PackForceSummary(int Tv, int Limit, int Models, IReadOnlyList<PackRosterRow> Roster,
+    IReadOnlyList<ForceFinding> Findings);
 public sealed record KitPrice(double Cost, string? Per = null);
 public sealed record RangedChoices(List<string> Damage, List<int> ShortRange, List<int> Ap,
     List<int> Auto, List<int> Explosion, List<string> Keywords);
@@ -243,11 +248,12 @@ public sealed class PackChecker(ContentSet content)
         var kitPrices = new Dictionary<string, KitPrice>();
         var choices = new Dictionary<string, RangedChoices>();
         var fields = new Dictionary<string, Dictionary<string, List<string>>>();
+        var details = new Dictionary<string, PackForceSummary>();
         if (p.Kind != "pack" || p.Format != B.Pack.Format) e.Add($"pack: kind pack, format {B.Pack.Format}");
         if (!B.Modes.Any(m => m.Id == p.Mode))
         {
             e.Add("pack: mode must be standard or open");
-            return new(e, prices, bases, forces, kitPrices, choices, fields);
+            return new(e, prices, bases, forces, kitPrices, choices, fields, details);
         }
         if (!B.Faction.Sides.Contains(p.Faction?.Side ?? "")) e.Add("pack: unknown faction side");
         var ranged = p.Weapons?.Ranged ?? [];
@@ -334,9 +340,23 @@ public sealed class PackChecker(ContentSet content)
             if (slots.Any(s => !prices.ContainsKey(s.Troop))) continue;
             int total = slots.Sum(s => prices[s.Troop].Tv * s.Count);
             forces[f.Id] = total;
+            // Use the same planner checks as Task 20 for the detailed force view. Keep the
+            // pack checker’s original error subjects and TV contract (Python reference).
+            var plan = new ForcePlan(f.Name, p.Id, "fireteam", "versus", null, size.Tv, null,
+                teams.Select((id, index) => new ForceTeam($"{id}-{index}", fts[id].Name,
+                    fts[id].Type ?? "", null, (fts[id].Slots ?? []).Select(s => new ForceSlot(s.Troop, s.Count)).ToList())).ToList(),
+                chars.Select(id => new ForceCharacter(id)).ToList(), []);
+            var checkedForce = new ForceCheck(kit).Check(plan);
+            var roster = slots.GroupBy(s => s.Troop).Select(group =>
+            {
+                int count = group.Sum(s => s.Count);
+                var price = prices[group.Key];
+                return new PackRosterRow(group.Key, count, price.Tv, price.Tv * count, price.Requisition);
+            }).ToList();
+            details[f.Id] = new(total, size.Tv, checkedForce.Models, roster, checkedForce.Findings);
             if (total > size.Tv) Error($"{total} TV, above the {size.Name} limit of {size.Tv}");
         }
-        return new(e, prices, bases, forces, kitPrices, choices, fields);
+        return new(e, prices, bases, forces, kitPrices, choices, fields, details);
     }
 
     public CorePackCheck CheckCore()

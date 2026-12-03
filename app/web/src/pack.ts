@@ -16,9 +16,11 @@ export interface Pack {
 }
 export type Price = { tv: number; requisition: number; breakdown: Record<string, number> }
 export type RangedChoices = { damage: string[]; short_range: number[]; ap: number[]; auto: number[]; explosion: number[]; keywords: string[] }
+export type PackRosterRow = { troop: string; count: number; tv: number; total_tv: number; requisition: number }
+export type PackForceSummary = { tv: number; limit: number; models: number; roster: PackRosterRow[]; findings: { code: string; subject?: string; message: string }[] }
 export type PackResult = {
   errors: string[]; troops: Record<string, Price>; weapon_base: Record<string, number>; forces: Record<string, number>
-  kit: Record<string, { cost: number; per?: string }>; ranged_choices: Record<string, RangedChoices>; troop_fields?: Record<string, Record<string, string[]>>
+  kit: Record<string, { cost: number; per?: string }>; ranged_choices: Record<string, RangedChoices>; troop_fields?: Record<string, Record<string, string[]>>; force_details?: Record<string, PackForceSummary>
 }
 export type Building = {
   pack: { format: number }; modes: { id: string; name: string; text: string }[]

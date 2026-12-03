@@ -35,6 +35,22 @@ jobs:
           npm --prefix app/web install --no-save --package-lock=false playwright
           CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)" node app/web/scripts/check-static-browser.mjs
           CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)" CAPTURE_DIR=/tmp/builder-screenshots node app/web/scripts/check-builder-browser.mjs
+          command -v pdfinfo >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          pdfinfo /tmp/builder-screenshots/ImperatorBlack_void_corsairs-cards.pdf | grep -E 'Pages: +2$'
+          pdfinfo /tmp/builder-screenshots/ImperatorBlack_void_corsairs-cards.pdf | grep -E 'Page size: +612 x 792 pts'
+          pdftoppm -f 1 -l 1 -r 100 -png /tmp/builder-screenshots/ImperatorBlack_void_corsairs-cards.pdf /tmp/builder-cards
+          pdftoppm -f 1 -l 1 -r 100 -png docs/print/ImperatorBlack_unit-cards.pdf /tmp/reference-cards
+          python3 -m venv /tmp/print-venv
+          /tmp/print-venv/bin/pip install --quiet pillow
+          /tmp/print-venv/bin/python - <<'PY'
+          from PIL import Image
+          a = Image.open('/tmp/builder-cards-1.png').convert('RGB')
+          import glob
+          b = Image.open(glob.glob('/tmp/reference-cards-*.png')[0]).convert('RGB')
+          out = Image.new('RGB', (a.width+b.width, max(a.height,b.height)), 'white')
+          out.paste(a, (0,0)); out.paste(b, (a.width,0))
+          out.save('/tmp/builder-screenshots/card-comparison.png')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: unit-builder-screens

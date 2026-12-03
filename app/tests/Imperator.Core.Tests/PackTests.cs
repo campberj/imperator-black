@@ -35,7 +35,16 @@ public sealed class PackTests
             Assert.Equal(fixture.GetProperty("weapon_base").EnumerateObject().Select(x => x.Name).Order(), result.WeaponBase.Keys.Order());
             foreach (var weapon in fixture.GetProperty("weapon_base").EnumerateObject())
                 Assert.Equal(weapon.Value.GetDouble(), result.WeaponBase[weapon.Name]);
-            if (entry.Name == "void_corsairs") Assert.Equal(401, result.Forces["corsair_patrol"]);
+            if (entry.Name == "void_corsairs")
+            {
+                Assert.Equal(401, result.Forces["corsair_patrol"]);
+                var force = result.ForceDetails["corsair_patrol"];
+                Assert.Equal(401, force.Tv);
+                Assert.Equal(475, force.Limit);
+                Assert.Equal(6, force.Models);
+                Assert.Equal(401, force.Roster.Sum(row => row.TotalTv));
+                Assert.Empty(force.Findings);
+            }
         }
         Assert.Equal(baseline, new TroopValueCalculator(Content).AllTroops());
     }

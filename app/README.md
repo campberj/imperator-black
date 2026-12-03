@@ -34,7 +34,7 @@ Last updated: 2026-11-09, rules v0.5 (chapters 10–16: solo opponent, ship layo
 
 These are foundations that don't depend on unfinished rules. Each should leave CI green.
 
-**Open tasks, suggested order: the unit builder 31, then the campaign game 26, 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
+**Open tasks, suggested order: the campaign game 26, 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
 
 ### 1. Move tests to xUnit ✅ done (2026-10-20)
 
@@ -360,7 +360,7 @@ Screens 1 to 3 of the plan (*Packs*, *Kit*, *Troop*). Needs task 29. Every limit
   - the screens work in both the static and the local build;
   - lint, tests and build pass, and the PR has screen captures of the three screens.
 
-### 31. Unit builder B4: fireteams, forces and printing — *chatgpt authorized*
+### 31. Unit builder B4: fireteams, forces and printing ✅ done (2026-12-03)
 
 Screens 4 to 6 of the plan. Needs task 30.
 
