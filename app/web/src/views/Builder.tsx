@@ -24,7 +24,7 @@ function NumberField({ label, value, onChange, min, max }: { label: string; valu
 }
 function Select({ label, value, options, onChange, empty }: { label: string; value?: string | null; options: Choice[]; onChange: (v: string) => void; empty?: string }) {
   const v = value ?? ''
-  return <label>{label}<select value={v} onChange={e => onChange(e.target.value)}>
+  return <label>{label}<select aria-label={label} value={v} onChange={e => onChange(e.target.value)}>
     {empty !== undefined && <option value="">{empty}</option>}
     {v && !options.some(x => x.id === v) && <option value={v} disabled>{v} (current)</option>}
     {!v && empty === undefined && <option value="" disabled>Choose…</option>}
@@ -32,7 +32,7 @@ function Select({ label, value, options, onChange, empty }: { label: string; val
   </select></label>
 }
 function Multi({ label, value, options, onChange }: { label: string; value: string[]; options: Choice[]; onChange: (v: string[]) => void }) {
-  return <label>{label}<select multiple size={Math.min(5, Math.max(2, options.length))} value={value} onChange={e => { const selected = [...e.target.selectedOptions].map(o => o.value); onChange([...value.filter(v => selected.includes(v)), ...selected.filter(v => !value.includes(v))]) }}>
+  return <label>{label}<select aria-label={label} multiple size={Math.min(5, Math.max(2, options.length))} value={value} onChange={e => { const selected = [...e.target.selectedOptions].map(o => o.value); onChange([...value.filter(v => selected.includes(v)), ...selected.filter(v => !value.includes(v))]) }}>
     {options.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}
     {value.filter(id => !options.some(x => x.id === id)).map(id => <option key={id} value={id}>{id} (current)</option>)}
   </select></label>
