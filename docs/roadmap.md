@@ -197,7 +197,7 @@ The app runs the campaign like a video game: story text, decisions, the outpost 
 2. Screens: the hub (roster, outpost, ship, messages), the situation (arc or sector map with story text), decisions with their costs, deployment (force planner), debrief (after-action entry and post-battle resolution with the same tables), events with choices, next tasking.
 3. Bespoke campaigns (Foundry Moon first) and procedural adventure campaigns (chapter 14 arcs with generated story text).
 4. Campaign history feed from the event log.
-5. **Custom troop and unit builder:** build and cost custom troop types and units with the Phase 7 values; print their cards.
+5. **Custom troop and unit builder:** build and cost custom troop types and units with the Phase 7 values; print their cards. Planned as a public web page with custom kit and factions ([plan](design/unit-builder.md), decision 6.19).
 
 **Exit:** The whole campaign loop runs in the app for one player.
 

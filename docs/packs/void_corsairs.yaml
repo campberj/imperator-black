@@ -1,0 +1,154 @@
+# Sample pack (decision 6.19): a custom faction built with chapter 15's building rules, in standard mode.
+# Check and price it: python3 tools/packs.py docs/packs/void_corsairs.yaml
+# The unit builder exports the same structure as JSON (<id>.ibpack.json).
+kind: pack
+format: 1
+id: void_corsairs
+name: Void Corsairs
+author: Imperator Black (sample)
+pack_version: 1
+content_version: 0.5.0
+mode: standard
+
+faction:
+  name: Void Corsairs
+  side: either
+  summary: "Salvage crews turned pirates: they board drifting hulks and slow freighters with cutting gear, scatterguns and nerve."
+
+weapons:
+  ranged:
+    - { id: needler, name: Needle pistol, class: sidearm, damage: 2d6, short_range: 8, ap: 0, keywords: [handy] }
+    - { id: scattergun, name: Scattergun, class: carbine, damage: 2d12, short_range: 8, ap: 0, keywords: [handy] }
+    - { id: slug_rifle, name: Slug rifle, class: rifle, damage: 2d8, short_range: 24, ap: 0, keywords: [] }
+    - { id: rail_rifle, name: Rail rifle, class: rifle, damage: 2d10, short_range: 40, ap: 1, keywords: [] }
+    - { id: rotary, name: Rotary gun, class: support, damage: 2d8, short_range: 24, ap: 0, keywords: [auto, suppressing], auto: 3 }
+    - { id: hull_cracker, name: Hull cracker, class: launcher, damage: d8+d10, short_range: 18, ap: 1, keywords: [one_per_round, breach], explosion: 2 }
+  melee:
+    - { id: boarding_cutlass, name: Boarding cutlass, damage: 2d10, ap: 0 }
+
+armour:
+  - { id: rig_plate, name: Rig plate, value: 1, keywords: [sealed] }
+  - { id: salvage_hardsuit, name: Salvage hardsuit, value: 2, keywords: [sealed] }
+
+gear:
+  - { id: plasma_cutter, name: Plasma cutter, copy_of: breaching_charge, text: "Cuts a hole the size of a door." }
+  - { id: slicer_deck, name: Slicer deck, copy_of: hacking_rig }
+
+grenades:
+  - { id: shrapnel_charge, name: Shrapnel charge, copy_of: frag }
+
+troops:
+  - id: corsair_captain
+    name: Corsair Captain
+    role: Leader
+    class: leader
+    rank: veteran
+    stats: { move: 6, shoot: 2, fight: 3, physique: 1, nerve: 3, tech: 1, wounds: 2, size: 2 }
+    armour: salvage_hardsuit
+    weapon: needler
+    weapon_options: [scattergun]
+    melee: boarding_cutlass
+    grenades: [shrapnel_charge]
+    gear: [motion_scanner]
+    skills: { leader: 1, void_trained: 1 }
+    miniatures: "Any pirate or salvager captain"
+  - id: corsair
+    name: Corsair
+    role: Rifleman
+    class: trooper
+    rank: regular
+    stats: { move: 6, shoot: 1, fight: 1, physique: 1, nerve: 1, tech: 0, wounds: 1, size: 2 }
+    armour: rig_plate
+    weapon: slug_rifle
+    weapon_options: [scattergun]
+    melee: boarding_cutlass
+    grenades: [shrapnel_charge]
+    gear: []
+    skills: { void_trained: 1 }
+  - id: corsair_boarder
+    name: Boarder
+    role: Assaulter
+    class: trooper
+    rank: regular
+    stats: { move: 6, shoot: 1, fight: 2, physique: 2, nerve: 1, tech: 0, wounds: 2, size: 2 }
+    armour: salvage_hardsuit
+    weapon: scattergun
+    melee: boarding_cutlass
+    grenades: [shrapnel_charge]
+    gear: [grapple_line]
+    skills: { void_trained: 1 }
+  - id: corsair_gunner
+    name: Corsair Gunner
+    role: Gunner
+    class: specialist
+    rank: regular
+    stats: { move: 5, shoot: 1, fight: 1, physique: 2, nerve: 1, tech: 0, wounds: 2, size: 2 }
+    armour: salvage_hardsuit
+    weapon: rotary
+    melee: boarding_cutlass
+    grenades: []
+    gear: []
+    skills: { void_trained: 1 }
+  - id: corsair_rigger
+    name: Rigger
+    role: Data specialist
+    class: specialist
+    rank: regular
+    stats: { move: 6, shoot: 1, fight: 0, physique: 1, nerve: 1, tech: 3, wounds: 1, size: 2 }
+    armour: rig_plate
+    weapon: needler
+    melee: knife
+    grenades: []
+    gear: [slicer_deck, plasma_cutter]
+    skills: { void_trained: 1 }
+  - id: corsair_breacher
+    name: Breacher
+    role: Anti-armour
+    class: specialist
+    rank: regular
+    stats: { move: 5, shoot: 2, fight: 1, physique: 2, nerve: 2, tech: 0, wounds: 2, size: 2 }
+    armour: salvage_hardsuit
+    weapon: hull_cracker
+    melee: boarding_cutlass
+    grenades: []
+    gear: []
+    skills: { void_trained: 1 }
+  - id: corsair_longshot
+    name: Longshot
+    role: Marksman
+    class: character
+    rank: veteran
+    stats: { move: 6, shoot: 3, fight: 1, physique: 1, nerve: 2, tech: 1, wounds: 2, size: 2 }
+    armour: rig_plate
+    weapon: rail_rifle
+    melee: knife
+    grenades: []
+    gear: [camo_cloak]
+    skills: { marksman: 1, void_trained: 1 }
+
+fireteams:
+  - id: corsair_crew
+    name: Boarding crew
+    type: line
+    summary: "Captain, riflemen and a rotary gunner."
+    slots:
+      - { troop: corsair_captain, count: 1 }
+      - { troop: corsair, count: 3 }
+      - { troop: corsair_gunner, count: 1 }
+  - id: corsair_boarders
+    name: Boarders
+    type: assault
+    summary: "Scatterguns and cutlasses, with a rigger to open the way."
+    slots:
+      - { troop: corsair_boarder, count: 3 }
+      - { troop: corsair_rigger, count: 1 }
+  - id: corsair_breach_team
+    name: Breach team
+    type: support
+    summary: "A hull cracker and its loader."
+    slots:
+      - { troop: corsair_breacher, count: 1 }
+      - { troop: corsair_gunner, count: 1 }
+
+forces:
+  - { id: corsair_patrol, name: Corsair boarding party, size: patrol, fireteams: [corsair_crew], characters: [corsair_longshot] }

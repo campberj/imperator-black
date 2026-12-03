@@ -1,0 +1,60 @@
+# Test pack: standard mode with one error of each kind. tools/packs.py lists them in the fixture;
+# the C# checker must report the same subjects (the text before the first colon).
+kind: pack
+format: 1
+id: broken_pack
+name: Broken pack
+author: tests
+pack_version: 1
+content_version: 0.5.0
+mode: standard
+faction: { name: Broken, side: neutral, summary: "Every check fails once." }
+weapons:
+  ranged:
+    - { id: big_pistol, name: Big pistol, class: sidearm, damage: 2d10, short_range: 8, ap: 1, keywords: [suppressing] }
+    - { id: no_class_gun, name: No class gun, damage: 2d8, short_range: 24, ap: 0, keywords: [] }
+    - { id: auto_marksman, name: Auto marksman rifle, class: rifle, damage: 2d10, short_range: 40, ap: 0, keywords: [auto], auto: 2 }
+    - { id: light_support, name: Light support, class: support, damage: 2d10, short_range: 24, ap: 0, keywords: [auto], auto: 3 }
+    - { id: rifle, name: Duplicate core id, class: rifle, damage: 2d8, short_range: 24, ap: 0, keywords: [] }
+  melee:
+    - { id: great_axe, name: Great axe, damage: 2d12, ap: 3 }
+armour:
+  - { id: tin_can, name: Tin can, value: 3, keywords: [sealed] }
+gear:
+  - { id: magic_box, name: Box, copy_of: no_such_gear }
+troops:
+  - id: overbuilt
+    name: Overbuilt
+    role: Rifleman
+    class: trooper
+    rank: regular
+    stats: { move: 8, shoot: 1, fight: 4, physique: 3, nerve: 1, tech: 4, wounds: 2, size: 2 }
+    armour: tin_can
+    weapon: big_pistol
+    melee: great_axe
+    grenades: []
+    gear: []
+    skills: { telepathy: 1 }
+  - id: lone_gunner
+    name: Lone gunner
+    role: Gunner
+    class: specialist
+    rank: regular
+    stats: { move: 6, shoot: 1, fight: 1, physique: 1, nerve: 1, tech: 0, wounds: 1, size: 2 }
+    armour: flak
+    weapon: lmg
+    melee: knife
+    grenades: []
+    gear: []
+    skills: {}
+fireteams:
+  - id: too_many_specialists
+    name: Too many specialists
+    type: line
+    summary: "Two specialists in a line fireteam."
+    slots:
+      - { troop: lone_gunner, count: 2 }
+      - { troop: overbuilt, count: 1 }
+forces:
+  - { id: too_big, name: Too big, size: patrol, characters: [lone_gunner, lone_gunner, lone_gunner, lone_gunner, lone_gunner, lone_gunner, lone_gunner, lone_gunner, lone_gunner] }
+  - { id: wrong_size, name: Wrong size, size: skirmish, fireteams: [too_many_specialists] }

@@ -5,8 +5,8 @@ version: 0.5.0
 
 # --------------------------------------------------------------- game size
 sizes:
-  - { id: patrol, name: Patrol, tv: 350, models: "About 5 to 8 a side", board: "A 36\" × 36\" land table, or a deck (chapter 11)", clock: small }
-  - { id: strike, name: Strike force, tv: 600, models: "About 9 to 14 a side", board: "A 48\" × 48\" land table", clock: large }
+  - { id: patrol, name: Patrol, tv: 475, models: "About 5 to 8 a side", board: "A 36\" × 36\" land table, or a deck (chapter 11)", clock: small }
+  - { id: strike, name: Strike force, tv: 800, models: "About 9 to 14 a side", board: "A 48\" × 48\" land table", clock: large }
 
 forces:
   - "Agree the game size. Each side builds a force of fireteams (standard fireteams, or ones built to their type: chapter 9) and characters, with a total Troop Value no higher than the size's limit (chapter 15)."

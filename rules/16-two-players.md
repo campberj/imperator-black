@@ -22,8 +22,8 @@ More than two players split into two sides; each player runs their own models, a
 <!-- table:versus.sizes -->
 | Size | Troop Value | Models | Board | Mission clock |
 |---|---|---|---|---|
-| **Patrol** | 350 | About 5 to 8 a side | A 36" × 36" land table, or a deck (chapter 11) | 20 minutes, d4 |
-| **Strike force** | 600 | About 9 to 14 a side | A 48" × 48" land table | 30 minutes, d6 |
+| **Patrol** | 475 | About 5 to 8 a side | A 36" × 36" land table, or a deck (chapter 11) | 20 minutes, d4 |
+| **Strike force** | 800 | About 9 to 14 a side | A 48" × 48" land table | 30 minutes, d6 |
 <!-- /table -->
 
 <!-- table:versus.forces -->
@@ -34,7 +34,7 @@ More than two players split into two sides; each player runs their own models, a
 - Either player may field any faction, including the same one; Automated models count as normal models for everything here.
 <!-- /table -->
 
-A Task Force Boone boarding element (a VAT fireteam and a Pathfinder) is 345 TV: a patrol. A generic line squad with its support team is 329.
+A Task Force Boone boarding element (a VAT fireteam and a Pathfinder) is 458 TV: a patrol. A generic line squad with its support team is 452.
 
 ## Choosing a mission
 

@@ -13,7 +13,7 @@ tier: 1
 opposition: separatist
 size: small
 force_limit:
-  tv: 250
+  tv: 325
   models: 6
 clock:
   die: d4
@@ -48,7 +48,7 @@ briefing:
   text: 'Out by the Republic''s own edge. Enemy entry and exit: middle of the far edge. Small mission: 20 minutes, clock die
     d4. Check-ins every 5 minutes from minute 10. Alert track starts at 0.'
 - heading: Force
-  text: 'Republic: up to 250 TV and 6 models from the roster (chapter 14, short arcs).'
+  text: 'Republic: up to 325 TV and 6 models from the roster (chapter 14, short arcs).'
 board:
   width: 36
   height: 36

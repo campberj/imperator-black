@@ -19,7 +19,7 @@ public class ContentLoadingTests
         Assert.Equal(93, Set.Troops.Troops.Count);
         Assert.Equal(37, Set.Factions.Elements.Count);
         Assert.Equal(18, Set.Rosters.Teams.Count);
-        Assert.Equal(16, Set.Gear.Gear.Count);
+        Assert.Equal(21, Set.Gear.Gear.Count);
         Assert.Equal(10, Set.Behaviors.Behaviors.Count);
         Assert.Equal(4, Set.Layouts.Vessels.Count);
     }
@@ -126,7 +126,7 @@ public class ContentLoadingTests
         Assert.Equal(["medical", "armoury", "intelligence", "workshop", "barracks", "defences"], Set.Campaign.Bases.Facilities.Select(x => x.Id));
         Assert.Equal(4, Set.Campaign.Bases.Threat.AttackAt);
         Assert.Equal(["patrol", "strike"], Set.Versus.Sizes.Select(x => x.Id));
-        Assert.Equal(350, Set.Versus.Sizes.Single(x => x.Id == "patrol").Tv);
+        Assert.Equal(475, Set.Versus.Sizes.Single(x => x.Id == "patrol").Tv);
         Assert.Equal(6, Set.Versus.Missions.Count);
     }
 
