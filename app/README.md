@@ -34,7 +34,7 @@ Last updated: 2026-11-09, rules v0.5 (chapters 10–16: solo opponent, ship layo
 
 These are foundations that don't depend on unfinished rules. Each should leave CI green.
 
-**Open tasks, suggested order: the campaign game 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
+**Open tasks, suggested order: 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
 
 ### 1. Move tests to xUnit ✅ done (2026-10-20)
 
@@ -309,7 +309,7 @@ Rules: chapter 14 *Short arcs*, *After-action* (casualties, injuries and their m
 - **API (Development only, as task 23):** `POST /campaigns/{id}/start` (definition id, force selection), then one endpoint per command (`/brief`, `/deploy`, `/report`, `/replace`), each returning the new projection; `GET /campaigns/{id}/roster`.
 - **Done when:** a Core test plays Foundry Moon from start to `ArcEnded` along both branches (1 Decisive → 2A → 3; 1 Failure → 2B → 3) with fixed seeds, and the roster, carried effects and arc result match a worked example written into the test from chapter 14's tables; replay after an API restart gives the same projection; lint, tests and build pass.
 
-### 27. Campaign game screens for Foundry Moon (S2) — *chatgpt authorized*
+### 27. Campaign game screens for Foundry Moon (S2) ✅ done (2026-12-03)
 
 Authorized 2026-11-09 (RJ, decision 7.17): the paper playthrough gate is waived, and RJ reviews the screens in the pull request instead of beforehand. Build it after task 26, on its endpoints and projections. The design is [`docs/design/campaign-game.md`](../docs/design/campaign-game.md) (*The loop, as a player sees it*). Chapter 14 has not been played yet, so **read every table, limit and text from the API**: nothing from chapter 14 is typed into the web app.
 

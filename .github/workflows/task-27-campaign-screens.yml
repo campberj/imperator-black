@@ -1,0 +1,56 @@
+name: Task 27 campaign screen captures
+on:
+  pull_request:
+    paths:
+      - 'app/web/**'
+      - '.github/workflows/task-27-campaign-screens.yml'
+jobs:
+  capture:
+    if: startsWith(github.head_ref, 'task-27-')
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: imperator
+          POSTGRES_USER: imperator
+          POSTGRES_PASSWORD: imperator
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U imperator -d imperator"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/web/package-lock.json
+      - name: Start the development API and Vite with PostgreSQL
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+        run: |
+          dotnet tool restore
+          dotnet ef database update --project app/src/Imperator.Api
+          dotnet run --project app/src/Imperator.Api --no-launch-profile --urls http://localhost:5080 >/tmp/campaign-api.log 2>&1 &
+          curl -fsS --retry 60 --retry-delay 2 --retry-connrefused http://localhost:5080/health
+          npm --prefix app/web ci
+          npm --prefix app/web run dev -- --host 127.0.0.1 >/tmp/campaign-vite.log 2>&1 &
+          curl -fsS --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:5173/
+      - name: Play a real saved campaign and capture all four screens
+        run: |
+          npm --prefix app/web install --no-save --package-lock=false playwright
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)" CAPTURE_DIR="$RUNNER_TEMP/campaign-screens" node app/web/scripts/check-campaign-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundry-moon-campaign-screens
+          path: ${{ runner.temp }}/campaign-screens/
+      - name: Print server logs on failure
+        if: failure()
+        run: |
+          tail -n 100 /tmp/campaign-api.log /tmp/campaign-vite.log || true

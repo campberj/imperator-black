@@ -95,7 +95,7 @@ export function Missions({ content, lookup }: { content: Content; lookup: Lookup
 const dashboardParams = (asked: Record<string, string>, seed: number) =>
   Object.fromEntries([...Object.entries(asked).filter(([, v]) => v), ['seed', seed]]) as Record<string, string | number>
 
-function MissionSheet({ mission: m, content, lookup }: { mission: Mission; content: Content; lookup: Lookup }) {
+export function MissionSheet({ mission: m, content, lookup }: { mission: Mission; content: Content; lookup: Lookup }) {
   const type = content.missions.missions.find((x) => x.id === m.mission)
   const brief = new Map((m.briefing ?? []).map((b) => [b.heading, b.text]))
   const para = (heading: string) =>

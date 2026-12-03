@@ -866,3 +866,31 @@ table.boxes td.limit {
   .print-roster { padding: .5in; }
   .print-roster tr { break-inside: avoid; }
 }
+
+/* Campaign UI, scoped to the development-server view. */
+.campaign-game { max-width: 960px; }
+.campaign-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.campaign-title { font-size: 1.65rem; margin-top: 12px; }
+.campaign-game h3 { margin: 22px 0 8px; font-size: 1.12rem; }
+.arc-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 16px 0 26px; }
+.arc-flow div { display: flex; flex-direction: column; gap: 5px; padding: 12px; border: 1px solid var(--border); background: var(--surface); border-radius: 4px; }
+.arc-flow .arc-active { border: 2px solid var(--accent); }
+.arc-flow .arc-done { border-left: 4px solid var(--accent); }
+.arc-flow small, .campaign-effects dt { color: var(--muted); }
+.campaign-panel { background: var(--surface); border: 1px solid var(--border); padding: 16px; margin: 16px 0; border-radius: 6px; }
+.campaign-panel h3, .campaign-panel h2 { margin-top: 0; }
+.campaign-effects { display: flex; flex-wrap: wrap; gap: 16px; }
+.campaign-effects dd { margin: 0; font-weight: bold; }
+.campaign-check { display: inline-flex; gap: 8px; align-items: center; margin: 6px 18px 6px 0; }
+.campaign-game details { padding: 10px 0; }
+.campaign-game summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.campaign-result { border-left: 5px solid var(--accent); }
+.campaign-result h2 { font-size: 2rem; color: var(--accent); margin: 4px 0; }
+.campaign-game input:not([type=checkbox]), .campaign-game select { max-width: 100%; }
+.campaign-print-button { margin: 12px 0; }
+@media print {
+  body[data-campaign-print="mission"] .campaign-game > :not(.campaign-mission),
+  body[data-campaign-print="cards"] .campaign-game > :not(.campaign-cards),
+  body[data-campaign-print] .top { display: none; }
+  .campaign-game summary, .campaign-print-button { display: none; }
+}

@@ -13,6 +13,7 @@ const ALL_ROUTES = [
   { id: 'land', label: 'Land tables' },
   { id: 'missions', label: 'Missions' },
   { id: 'arcs', label: 'Short arcs' },
+  { id: 'campaigns', label: 'Campaigns' },
   { id: 'planner', label: 'Force planner' },
   { id: 'dashboard', label: 'Dashboard' },
 ] as const
@@ -23,7 +24,10 @@ export const ROUTES = STATIC_BUILD ? ALL_ROUTES.filter(r => STATIC_ROUTES.includ
 
 function parse(): { route: Route; params: URLSearchParams } {
   const [path, query = ''] = window.location.hash.slice(1).split('?', 2)
-  return { route: ROUTES.find((r) => r.id === path)?.id ?? 'units', params: new URLSearchParams(query) }
+  const params = new URLSearchParams(query)
+  const [section, id] = path.split('/')
+  if (section === 'campaigns' && id) params.set('id', id)
+  return { route: ROUTES.find((r) => r.id === section)?.id ?? 'units', params }
 }
 
 function useHash() {
