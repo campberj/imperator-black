@@ -45,6 +45,8 @@ jobs:
               err = mod.probe(mod.API, method, path, shape)
               assert err is None, f"{method} {path}: {err}"
           PY
+      - name: Build and price a pack through the screens against the real API
+        run: VITE_TEST_PACK_API=http://localhost:5080 npm --prefix app/web test -- --run src/views/Builder.test.tsx
       - name: Check Vite dev proxy
         run: |
           npm --prefix app/web run dev -- --host 127.0.0.1 > /tmp/imperator-vite.log 2>&1 &

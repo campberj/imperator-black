@@ -5,6 +5,7 @@ import { STATIC_BUILD } from './transport'
 // so links and reloads work without a router.
 const ALL_ROUTES = [
   { id: 'units', label: 'Units' },
+  { id: 'builder', label: 'Unit builder' },
   { id: 'fireteams', label: 'Fireteams' },
   { id: 'reference', label: 'Reference' },
   { id: 'behaviors', label: 'Behavior cards' },
@@ -17,7 +18,7 @@ const ALL_ROUTES = [
 ] as const
 
 export type Route = (typeof ALL_ROUTES)[number]['id']
-const STATIC_ROUTES: Route[] = ['units', 'fireteams', 'reference', 'behaviors', 'planner']
+const STATIC_ROUTES: Route[] = ['units', 'builder', 'fireteams', 'reference', 'behaviors', 'planner']
 export const ROUTES = STATIC_BUILD ? ALL_ROUTES.filter(r => STATIC_ROUTES.includes(r.id)) : ALL_ROUTES
 
 function parse(): { route: Route; params: URLSearchParams } {

@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => ({
   server: {
     proxy: apiProxy,
     // The mission view reads the example missions from docs/scenarios/missions (outside app/web).
-    fs: { allow: [searchForWorkspaceRoot(process.cwd()), '../../docs/scenarios/missions', '../../docs/scenarios/arcs'] },
+    fs: { allow: [searchForWorkspaceRoot(process.cwd()), '../../docs/scenarios/missions', '../../docs/scenarios/arcs', '../../docs/packs', '../tests/Imperator.Core.Tests/Fixtures'] },
   },
   preview: { proxy: apiProxy },
   test: {

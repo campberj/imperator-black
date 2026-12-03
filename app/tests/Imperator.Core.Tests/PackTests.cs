@@ -41,6 +41,29 @@ public sealed class PackTests
     }
 
     [Fact]
+    public void EditorChoicesAndPricesUseCore()
+    {
+        var checker = new PackChecker(Content);
+        var result = checker.Check(Pack.Parse(Reference().GetProperty("packs").GetProperty("void_corsairs").GetProperty("pack").GetRawText()));
+        var pistol = result.RangedChoices["needler"];
+        Assert.Equal(new[] { "2d4", "2d6" }, pistol.Damage);
+        Assert.Equal(new[] { 0 }, pistol.Ap);
+        Assert.Contains("handy", pistol.Keywords);
+        Assert.DoesNotContain("suppressing", pistol.Keywords);
+        Assert.Contains("2d12", result.RangedChoices["scattergun"].Damage);
+        Assert.Equal(new[] { 0 }, result.RangedChoices["rail_rifle"].Auto);
+        Assert.DoesNotContain("auto", result.RangedChoices["rail_rifle"].Keywords);
+        Assert.Equal(3.8, result.Kit["needler"].Cost);
+        var calc = new TroopValueCalculator(Content);
+        Assert.Equal(calc.Survival(1, Content.Values.Baseline.Wounds), result.Kit["rig_plate"].Cost);
+        Assert.Equal(Content.Values.Gear["hacking_rig"].Cost, result.Kit["slicer_deck"].Cost);
+        Assert.Equal(Content.Values.Grenades["frag"].Cost, result.Kit["shrapnel_charge"].Cost);
+        var broken = checker.Check(Pack.Parse(Reference().GetProperty("packs").GetProperty("broken_pack").GetProperty("pack").GetRawText()));
+        Assert.Contains(broken.TroopFields["overbuilt"]["skills"], e => e.Contains("telepathy"));
+        Assert.Contains(broken.TroopFields["overbuilt"]["stats"], e => e.Contains("Move"));
+    }
+
+    [Fact]
     public void CoreCheckMatchesPython()
     {
         var result = new PackChecker(Content).CheckCore();

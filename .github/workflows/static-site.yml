@@ -34,6 +34,11 @@ jobs:
           curl -fsS --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:4173/imperator-black/ >/dev/null
           npm --prefix app/web install --no-save --package-lock=false playwright
           CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)" node app/web/scripts/check-static-browser.mjs
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)" CAPTURE_DIR=/tmp/builder-screenshots node app/web/scripts/check-builder-browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unit-builder-screens
+          path: /tmp/builder-screenshots
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

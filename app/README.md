@@ -34,7 +34,7 @@ Last updated: 2026-11-09, rules v0.5 (chapters 10–16: solo opponent, ship layo
 
 These are foundations that don't depend on unfinished rules. Each should leave CI green.
 
-**Open tasks, suggested order: the unit builder 30, 31, then the campaign game 26, 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
+**Open tasks, suggested order: the unit builder 31, then the campaign game 26, 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
 
 ### 1. Move tests to xUnit ✅ done (2026-10-20)
 
@@ -345,7 +345,7 @@ The builder must work from a link with no server (RJ, 2026-12-02), and rules mat
 - **Measure first:** the compressed download size and the time to the first price on a mid-range laptop. Put both in the PR. If the download is over 10 MB compressed or the first price takes over 5 seconds, stop and report before task 30.
 - **Done when:** the site is live with the unit database, the reference and the force planner, priced through WebAssembly; the fixture tests pass through WebAssembly; size and timing are in the PR; CI is green.
 
-### 30. Unit builder B3: kit and troop screens — *chatgpt authorized*
+### 30. Unit builder B3: kit and troop screens ✅ done (2026-12-03)
 
 Screens 1 to 3 of the plan (*Packs*, *Kit*, *Troop*). Needs task 29. Every limit, message and price comes from Core; nothing from chapter 15 is typed into the web app.
 
