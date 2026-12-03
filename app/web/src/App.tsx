@@ -1,14 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
+import { STATIC_BUILD } from './transport'
+import { ServerViews } from './ServerViews'
 import { fetchContent, indexContent, type LoadedContent } from './content'
 import { ROUTES, useRoute } from './routes'
 import { Behaviors } from './views/Behaviors'
-import { Dashboard } from './views/Dashboard'
-import { Decks } from './views/Decks'
-import { Land } from './views/Land'
-import { Missions } from './views/Missions'
 import { Reference } from './views/Reference'
 import { Units } from './views/Units'
-import { Arcs } from './views/Arcs'
 import { Planner } from './views/Planner'
 import { FireteamsView } from './views/Fireteams'
 
@@ -36,7 +33,7 @@ export default function App() {
       <header className="top">
         <div>
           <h1>Imperator Black</h1>
-          <p className="meta">{loaded ? `Content v${loaded.version}, live from /content` : error ? '' : 'Loading content…'}</p>
+          <p className="meta">{loaded ? `Content v${loaded.version}, ${STATIC_BUILD ? 'offline Core (WebAssembly)' : 'live from /content'}` : error ? '' : 'Loading content…'}</p>
         </div>
         <nav aria-label="Sections">
           {ROUTES.map((r) => (
@@ -48,7 +45,7 @@ export default function App() {
       </header>
       {error && (
         <p className="error" role="alert">
-          Couldn't load content. Is the API running? ({error})
+          Couldn't load content. {STATIC_BUILD ? 'Could not start WebAssembly.' : 'Is the API running?'} ({error})
         </p>
       )}
       {loaded && lookup && (
@@ -57,12 +54,8 @@ export default function App() {
           {route === 'fireteams' && <FireteamsView content={loaded.content} lookup={lookup} />}
           {route === 'reference' && <Reference content={loaded.content} lookup={lookup} />}
           {route === 'behaviors' && <Behaviors content={loaded.content} lookup={lookup} />}
-          {route === 'decks' && <Decks content={loaded.content} />}
-          {route === 'land' && <Land content={loaded.content} />}
-          {route === 'missions' && <Missions content={loaded.content} lookup={lookup} />}
-          {route === 'arcs' && <Arcs content={loaded.content} />}
           {route === 'planner' && <Planner content={loaded.content} />}
-          {route === 'dashboard' && <Dashboard content={loaded.content} />}
+          {!STATIC_BUILD && <ServerViews route={route} content={loaded.content} lookup={lookup} />}
         </>
       )}
     </main>

@@ -48,3 +48,28 @@ now share the same API proxy; restart the process after pulling the fix.
 `src/components/BoardMap.tsx` draws any board in the scenario format (`src/board.ts`): a deck, a land table or a mission. Every part but the board size is optional: tiles, doors and the airlock; the 6" land grid, 12" sectors named from A1 at the player's bottom left, terrain coloured by type (light, heavy, hill, area, ditch, water, wire); deployment; numbered objectives, guard models, contact chips (`?n`) and the enemy entry (`EE`). `BoardLegend` lists what a board shows, with the printed sheets' names. Colours are in `src/boardStyle.ts`.
 
 Tests read the example missions straight from `docs/scenarios/missions/*.yaml` (`src/test-missions.ts`). `src/fixtures/deck-freighter-7.json` is `GET /decks/freighter?seed=7`, saved for the deck map tests (it has open, closed and locked doors and an objective). Refresh it with `curl -s 'localhost:5080/decks/freighter?seed=7' | python3 -m json.tool --indent 2 > app/web/src/fixtures/deck-freighter-7.json` if the deck format changes.
+
+## Public static builder (Task 29)
+
+Install the .NET 10 SDK and its browser workload once:
+
+```sh
+dotnet workload install wasm-tools
+npm --prefix app/web ci
+npm --prefix app/web run build:static
+npm --prefix app/web run test:wasm
+node app/src/Imperator.Wasm/benchmark.mjs
+```
+
+The static build emits `app/web/dist` for the GitHub Pages project URL
+`https://campberj.github.io/imperator-black/`. It bundles the validated
+content JSON in the WebAssembly assembly, and serves the units, fireteams,
+reference, behavior cards and force planner without ASP.NET or PostgreSQL.
+The normal build and API proxy are unchanged. To enable deployment, the
+repository's Settings → Pages source must be GitHub Actions.
+
+The benchmark reports compressed startup assets (English locale including
+symbols) and all alternative assets, and runs a cold Node WASM process with
+a simulated 50 Mbps shared transfer and 40 ms RTT. It is a reproducible proxy,
+not a physical laptop/browser measurement. The fixture test checks prices,
+validation and force checks through the exported browser runtime.

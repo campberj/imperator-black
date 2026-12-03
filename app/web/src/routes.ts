@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { STATIC_BUILD } from './transport'
 
 // Views are addressed by the URL hash (#units, #reference, #behaviors, #decks?vessel=corvette&seed=5, #land?…),
 // so links and reloads work without a router.
-export const ROUTES = [
+const ALL_ROUTES = [
   { id: 'units', label: 'Units' },
   { id: 'fireteams', label: 'Fireteams' },
   { id: 'reference', label: 'Reference' },
@@ -15,7 +16,9 @@ export const ROUTES = [
   { id: 'dashboard', label: 'Dashboard' },
 ] as const
 
-export type Route = (typeof ROUTES)[number]['id']
+export type Route = (typeof ALL_ROUTES)[number]['id']
+const STATIC_ROUTES: Route[] = ['units', 'fireteams', 'reference', 'behaviors', 'planner']
+export const ROUTES = STATIC_BUILD ? ALL_ROUTES.filter(r => STATIC_ROUTES.includes(r.id)) : ALL_ROUTES
 
 function parse(): { route: Route; params: URLSearchParams } {
   const [path, query = ''] = window.location.hash.slice(1).split('?', 2)

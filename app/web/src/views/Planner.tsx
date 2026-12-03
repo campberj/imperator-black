@@ -1,6 +1,7 @@
+import { apiFetch, STATIC_BUILD } from '../transport'
 import { useEffect, useState } from 'react'
 import type { Content, Troop } from '../content'
-import { loadExample, EXAMPLES } from '../mission'
+import { loadExample, EXAMPLES } from '../plannerArcOptions'
 import { Table } from '../components/Table'
 import { useHashParams } from '../routes'
 
@@ -31,7 +32,7 @@ export function Planner({ content }: { content: Content }) {
   useEffect(() => {
     const abort = new AbortController()
     const timer = window.setTimeout(() => {
-      fetch('/forces/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(plan), signal: abort.signal })
+      apiFetch('/forces/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(plan), signal: abort.signal })
         .then(async r => { if (!r.ok) throw new Error(`Force check: ${r.status}`); return await r.json() as Result })
         .then(v => { if (!abort.signal.aborted) { setResult(v); setError('') } })
         .catch(e => { if (!abort.signal.aborted) setError(String(e)) })
@@ -45,7 +46,7 @@ export function Planner({ content }: { content: Content }) {
     } else if (source === 'mission') {
       const size = content.missions.clock.sizes.find(s => s.id === sourceId)
       update(p => ({ ...p, source, sourceId: sourceId, modelLimit: size?.id === 'small' ? 8 : 12, tvLimit: undefined }))
-    } else if (source === 'arc') {
+    } else if (!STATIC_BUILD && source === 'arc') {
       const mission = await loadExample(sourceId)
       update(p => ({ ...p, source, sourceId: sourceId, modelLimit: mission.force_limit?.models, tvLimit: mission.force_limit?.tv }))
     } else update(p => ({ ...p, source: 'custom', sourceId: undefined }))
@@ -95,7 +96,7 @@ export function Planner({ content }: { content: Content }) {
         <option value="custom">Custom</option>
         {(content.versus?.sizes ?? []).map(s => <option key={s.id} value={`versus:${s.id}`}>{s.name} (two-player)</option>)}
         {content.missions.clock.sizes.map(s => <option key={s.id} value={`mission:${s.id}`}>{s.name}</option>)}
-        {EXAMPLES.filter(e => e.id.includes('/')).map(e => <option key={e.id} value={`arc:${e.id}`}>{e.id}</option>)}
+        {!STATIC_BUILD && EXAMPLES.filter(e => e.id.includes('/')).map(e => <option key={e.id} value={`arc:${e.id}`}>{e.id}</option>)}
       </select></label>
       <label>TV limit<input type="number" value={plan.tvLimit ?? ''} onChange={e => update(p => ({ ...p, tvLimit: e.target.value ? Number(e.target.value) : undefined }))} /></label>
       <label>Model limit<input type="number" value={plan.modelLimit ?? ''} onChange={e => update(p => ({ ...p, modelLimit: e.target.value ? Number(e.target.value) : undefined }))} /></label>
