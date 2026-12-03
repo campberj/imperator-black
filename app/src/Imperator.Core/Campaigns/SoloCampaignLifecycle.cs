@@ -6,7 +6,7 @@ namespace Imperator.Core.Campaigns;
 /// The minimum persistent solo-campaign state. It deliberately contains no unapproved
 /// Chapter 14 gameplay mechanics; S2 adds approved gameplay events and projections.
 /// </summary>
-public sealed record SoloCampaignState(Guid Id, string Name, string ContentVersion, long Version);
+public sealed record SoloCampaignState(Guid Id, string Name, string ContentVersion, long Version, ShortArcState? Arc = null);
 
 /// <summary>
 /// Database-independent event envelope. Sequence starts at one and is gap-free per campaign.
@@ -25,6 +25,19 @@ public static class SoloCampaignLifecycle
     {
         [Created] = 1,
         [Renamed] = 1,
+        ["CampaignStarted"] = 1,
+        ["SoldierEnlisted"] = 1,
+        ["MissionBriefed"] = 1,
+        ["ForceDeployed"] = 1,
+        ["MissionReported"] = 1,
+        ["InjuriesRolled"] = 1,
+        ["ExperienceAwarded"] = 1,
+        ["AdvanceRolled"] = 1,
+        ["AdvanceChosen"] = 1,
+        ["SoldierReplaced"] = 1,
+        ["ArcEnded"] = 1,
+        ["SoldierRecovered"] = 1,
+
     };
 
     /// <summary>
@@ -81,6 +94,7 @@ public static class SoloCampaignLifecycle
                     Name = ValidName(JsonSerializer.Deserialize<RenamedData>(e.Payload)?.Name),
                     Version = e.Sequence
                 },
+                _ when state is not null => ShortArc.Apply(state, e),
                 _ => throw new InvalidOperationException($"Unsupported lifecycle event '{e.Type}'.")
             };
         }

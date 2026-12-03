@@ -62,6 +62,16 @@ public class SoloCampaignIntegrationTests
             Assert.Equal(HttpStatusCode.OK, renamedResponse.StatusCode);
             Assert.Contains("2", await renamedResponse.Content.ReadAsStringAsync(ct));
 
+            async Task Post(string command, object body)
+            {
+                var response = await first.PostAsJsonAsync($"/campaigns/{id}/{command}", body, ct);
+                Assert.True(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync(ct));
+            }
+            await Post("start", new { definitionId = "foundry-moon", forceSelection = "soldier" });
+            await Post("brief", new { });
+            await Post("deploy", new ArcDeployRequest([new("Cody", "rep_clone_trooper", "1")], []));
+            await Post("report", new ArcReportRequest("Decisive", [new("Cody", Down: true, Medic: true)], "Cody", "Held the line", 1));
+
             var get = await first.GetAsync($"/campaigns/{id}", ct);
             Assert.Equal(HttpStatusCode.OK, get.StatusCode);
             before = await get.Content.ReadAsStringAsync(ct);
@@ -77,10 +87,11 @@ public class SoloCampaignIntegrationTests
 
             var list = await restarted.GetFromJsonAsync<JsonElement>("/campaigns", ct);
             Assert.Contains(list.EnumerateArray(), c => c.GetProperty("id").GetGuid() == id &&
-                c.GetProperty("name").GetString() == renamed && c.GetProperty("version").GetInt64() == 2);
+                c.GetProperty("name").GetString() == renamed && c.GetProperty("version").GetInt64() > 2);
 
             var history = await restarted.GetFromJsonAsync<JsonElement>($"/campaigns/{id}/events", ct);
-            Assert.Equal(2, history.GetArrayLength());
+            Assert.True(history.GetArrayLength() > 2);
+            Assert.Contains(history.EnumerateArray(), e => e.GetProperty("type").GetString() == "InjuriesRolled");
             Assert.All(history.EnumerateArray(), e => Assert.Equal(1, e.GetProperty("schemaVersion").GetInt32()));
             var replay = SoloCampaignLifecycle.Replay(history.EnumerateArray().Select(e =>
                 new SoloCampaignEvent(e.GetProperty("sequence").GetInt64(),
@@ -91,6 +102,11 @@ public class SoloCampaignIntegrationTests
             Assert.Equal(body.RootElement.GetProperty("name").GetString(), replay.Name);
             Assert.Equal(body.RootElement.GetProperty("contentVersion").GetString(), replay.ContentVersion);
             Assert.Equal(body.RootElement.GetProperty("version").GetInt64(), replay.Version);
+            Assert.Equal("2A", replay.Arc!.Next);
+            Assert.Equal("player", replay.Arc.Effects.Initiative);
+            Assert.Equal("severe", replay.Arc.Roster.Single().Injuries.Single().Id);
+            Assert.Equal(2, replay.Arc.Roster.Single().MissionsOut);
+            Assert.Equal(before, await restarted.GetStringAsync($"/campaigns/{id}/roster", ct));
 
             var bad = await restarted.PostAsJsonAsync("/campaigns", new { name = "   " }, ct);
             Assert.Equal(HttpStatusCode.BadRequest, bad.StatusCode);
