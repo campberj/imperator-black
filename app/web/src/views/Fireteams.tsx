@@ -1,3 +1,4 @@
+import { apiFetch } from '../transport'
 import { useEffect, useState } from 'react'
 import type { Content, Lookup } from '../content'
 import { Table } from '../components/Table'
@@ -21,7 +22,7 @@ export function FireteamsView({ content, lookup }: { content: Content; lookup: L
   const [error, setError] = useState('')
   useEffect(() => {
     const controller = new AbortController()
-    fetch('/fireteams', { signal: controller.signal })
+    apiFetch('/fireteams', { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error(`GET /fireteams: ${response.status}`)
         const data = (await response.json()) as { fireteams: Fireteam[] }

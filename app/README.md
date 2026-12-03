@@ -34,7 +34,7 @@ Last updated: 2026-11-09, rules v0.5 (chapters 10–16: solo opponent, ship layo
 
 These are foundations that don't depend on unfinished rules. Each should leave CI green.
 
-**Open tasks, suggested order: the unit builder 29, 30, 31, then the campaign game 26, 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
+**Open tasks, suggested order: the unit builder 30, 31, then the campaign game 26, 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
 
 ### 1. Move tests to xUnit ✅ done (2026-10-20)
 
@@ -334,7 +334,7 @@ Decision 6.19, plan [`docs/design/unit-builder.md`](../docs/design/unit-builder.
 - API (local app): `POST /packs/check` takes a pack and returns its errors, each troop's TV, Requisition and breakdown, and each force's TV.
 - **Done when:** for each fixture pack, the set of error subjects (the text before the first colon) matches, and every TV, Requisition and weapon base matches exactly; the core check matches; CI is green. Messages may be worded differently from the Python, but each names its subject the same way.
 
-### 29. Unit builder B2: Core in the browser and the public site — *chatgpt authorized*
+### 29. Unit builder B2: Core in the browser and the public site ✅ done (2026-12-03)
 
 The builder must work from a link with no server (RJ, 2026-12-02), and rules math stays in Core (ADR-001). Needs task 28.
 

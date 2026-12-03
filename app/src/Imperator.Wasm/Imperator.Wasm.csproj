@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WasmMainJSPath>main.mjs</WasmMainJSPath>
+    <!-- Core uses reflection-based JSON deserialization of the complete content schema. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <WasmBuildNative>false</WasmBuildNative>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Imperator.Core/Imperator.Core.csproj" />
+    <TrimmerRootAssembly Include="Imperator.Core" />
+    <TrimmerRootAssembly Include="Imperator.Wasm" />
+    <TrimmerRootAssembly Include="System.Text.Json" />
+    <EmbeddedResource Include="../../../content/dist/content.json" LogicalName="content.json" />
+  </ItemGroup>
+</Project>

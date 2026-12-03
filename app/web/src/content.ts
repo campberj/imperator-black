@@ -1,3 +1,5 @@
+import { apiFetch } from './transport'
+
 // Types for the parts of content/dist/content.json the web app reads, and the API call that fetches it.
 // Field names match the JSON (snake_case). The full schema is in content/README.md and Imperator.Core/Content.cs.
 
@@ -248,7 +250,7 @@ export interface LoadedContent {
 }
 
 export async function fetchContent(signal?: AbortSignal): Promise<LoadedContent> {
-  const response = await fetch('/content', { signal })
+  const response = await apiFetch('/content', { signal })
   if (!response.ok) throw new Error(`GET /content failed: ${response.status} ${response.statusText}`)
   const content = (await response.json()) as Content
   return { content, version: response.headers.get('Imperator-Content-Version') ?? content.core.version }

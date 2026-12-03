@@ -94,3 +94,11 @@ Hosting is deferred to the multiplayer phase. Everything is containerizable, so 
 **2026-10-22.** Mission view (`app/web`, `#missions`): shows a generated mission or one of the example missions in `docs/scenarios/missions/`. The examples are read from the YAML files themselves (`import.meta.glob`, parsed on demand with the `yaml` package, loaded lazily so the main bundle is unchanged), so the docs stay their one source; the Vite dev server is allowed to serve that folder. Generated missions and the examples share the scenario format, so one view shows both.
 
 **2026-11-09.** Event schema versions (app task 24). Each row of `campaign_events` carries a `schema_version` (int, not null, default 1, so S1's events read back as version 1). The version belongs to the event *type*: every type starts at 1 and bumps it only when its payload shape changes. Core keeps the current version per type (`SoloCampaignLifecycle.SchemaVersions`) and an upgrade step per (type, old version); replay upgrades an older payload step by step before applying it, and rejects a version newer than the build knows or older with no step. Stored rows are never rewritten: upgrades happen on read, so the log stays append-only. The real-PostgreSQL integration test runs in CI on its own `imperator_test` database, leaving `imperator` for the clean migration-apply check.
+
+**2026-12-03 (Task 29).** The public unit-building application has a second,
+static build target, hosted via GitHub Pages. `Imperator.Wasm` embeds compiled
+content and exports Core operations through .NET browser WebAssembly. The
+browser transport selects this implementation only in the static build;
+the local ASP.NET transport remains unchanged. Game rules and pricing
+continue to live in Core. Stateful campaigns and server-side generators
+remain local/API features.

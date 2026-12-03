@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:static": "dotnet publish ../src/Imperator.Wasm -c Release && tsc -b && vite build --mode static && node scripts/copy-wasm.mjs",
+    "test:wasm": "node ../src/Imperator.Wasm/fixture-test.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

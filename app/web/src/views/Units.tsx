@@ -1,3 +1,4 @@
+import { apiFetch } from '../transport'
 import { useEffect, useRef, useState } from 'react'
 import type { Content, Lookup } from '../content'
 import { UnitCard } from '../components/UnitCard'
@@ -17,7 +18,7 @@ export function Units({ content, lookup }: { content: Content; lookup: Lookup })
   const [fireteamError, setFireteamError] = useState('')
   useEffect(() => {
     const controller = new AbortController()
-    fetch('/fireteams', { signal: controller.signal })
+    apiFetch('/fireteams', { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error(`GET /fireteams: ${response.status}`)
         const data = (await response.json()) as FireteamReference
@@ -28,7 +29,7 @@ export function Units({ content, lookup }: { content: Content; lookup: Lookup })
   }, [])
   useEffect(() => {
     const controller = new AbortController()
-    fetch('/values', { signal: controller.signal })
+    apiFetch('/values', { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error(`GET /values: ${response.status}`)
         const rows = (await response.json()) as { troop: string; tv: number; requisition: number }[]
