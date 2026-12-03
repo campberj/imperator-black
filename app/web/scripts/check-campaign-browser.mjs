@@ -5,8 +5,8 @@ import { chromium } from 'playwright'
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) })
 const dir = process.env.CAPTURE_DIR ?? '/tmp/campaign-screens'
 mkdirSync(dir, { recursive: true })
+const page = await browser.newPage({ viewport: { width: 1200, height: 1000 }, colorScheme: 'light' })
 try {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 1000 }, colorScheme: 'light' })
   // Fixed report seed for a repeatable screenshot and the Core injury/advance outcomes.
   await page.addInitScript(() => {
     const next = crypto.getRandomValues.bind(crypto)
@@ -72,4 +72,8 @@ try {
   await capture('04-end')
   await page.reload()
   await heading('Arc complete')
+} catch (error) {
+  await page.screenshot({ path: dir + '/failure.png', fullPage: true }).catch(() => {})
+  console.error(await page.locator('body').innerText().catch(() => 'Page unavailable'))
+  throw error
 } finally { await browser.close() }
