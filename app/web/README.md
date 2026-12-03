@@ -73,3 +73,7 @@ symbols) and all alternative assets, and runs a cold Node WASM process with
 a simulated 50 Mbps shared transfer and 40 ms RTT. It is a reproducible proxy,
 not a physical laptop/browser measurement. The fixture test checks prices,
 validation and force checks through the exported browser runtime.
+
+### Solo campaigns (Foundry Moon)
+
+The **Campaigns** section is available only with the local Development API and its PostgreSQL database (see [native PostgreSQL setup](../docs/native-postgresql-macos.md)). Create a campaign, choose a bespoke short arc and its force-selection setting, then follow the hub, briefing, tabletop mission, debrief and end screens. The URL `#campaigns/<id>` loads the saved projection; the browser does not store campaign rules, XP or rolls. Use the mission sheet and deployed soldier cards for tabletop play. The public static unit-builder site does not include campaigns.

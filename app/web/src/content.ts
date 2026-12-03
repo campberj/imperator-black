@@ -238,7 +238,7 @@ export interface Content {
     contacts: string[]
   }
   versus?: { sizes: { id: string; name: string; tv: number }[] }
-  campaign?: { short_arc?: { missions: number; text: string[] } }
+  campaign?: { force_selection?: { id: string; name: string; default: boolean; deploy: string; replace: string }[]; short_arc?: { missions: number; text: string[] } }
   terrain: {
     types: { id: string; name: string; kind: string }[]
     environments: { id: string; name: string; fill: string }[]

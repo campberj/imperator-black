@@ -1,23 +1,17 @@
-import { apiFetch, STATIC_BUILD } from '../transport'
+import { STATIC_BUILD } from '../transport'
 import { useEffect, useState } from 'react'
 import type { Content, Troop } from '../content'
 import { loadExample, EXAMPLES } from '../plannerArcOptions'
 import { Table } from '../components/Table'
 import { useHashParams } from '../routes'
 
-type Slot = { troop: string; count: number; weapon?: string; armour?: string; gear?: string[] }
-type Team = { id: string; name: string; type: string; standard?: string; slots: Slot[] }
-type Character = { troop: string; joins?: string; weapon?: string; armour?: string; gear?: string[] }
-type Soldier = { troop: string; group: number; weapon?: string; armour?: string; gear?: string[] }
-type Plan = { name: string; faction: string; setting: 'fireteam' | 'soldier'; source: string; sourceId?: string; tvLimit?: number; modelLimit?: number; fireteams: Team[]; characters: Character[]; soldiers: Soldier[] }
-type Result = { tv: number; models: number; fireteams: number; characters: number; findings: { code: string; subject?: string; message: string }[]; team_totals: { id: string; tv: number; models: number }[]; character_totals: { index: number; tv: number }[]; troop_values: Record<string, number> }
+import { useForceCheck, type Slot, type Team, type Character, type Soldier, type Plan } from '../force'
 const example = (): Plan => ({ name: 'My force', faction: 'republic', setting: 'fireteam', source: 'custom', tvLimit: 475, fireteams: [], characters: [], soldiers: [] })
 export function Planner({ content }: { content: Content }) {
   const params = useHashParams()
   const encoded = params.get('plan')
   const [plan, setPlan] = useState<Plan>(() => { try { return encoded ? JSON.parse(encoded) as Plan : example() } catch { return example() } })
-  const [result, setResult] = useState<Result>()
-  const [error, setError] = useState('')
+  const { result, error } = useForceCheck(plan)
   const [newTeam, setNewTeam] = useState('')
   const [newType, setNewType] = useState('line')
   const [newTroop, setNewTroop] = useState('rep_clone_trooper')
@@ -29,16 +23,6 @@ export function Planner({ content }: { content: Content }) {
   const names = (id: string) => troop(id)?.name ?? id
   const update = (f: (p: Plan) => Plan) => setPlan(p => f(p))
   useEffect(() => { window.history.replaceState(null, '', `#planner?plan=${encodeURIComponent(JSON.stringify(plan))}`) }, [plan])
-  useEffect(() => {
-    const abort = new AbortController()
-    const timer = window.setTimeout(() => {
-      apiFetch('/forces/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(plan), signal: abort.signal })
-        .then(async r => { if (!r.ok) throw new Error(`Force check: ${r.status}`); return await r.json() as Result })
-        .then(v => { if (!abort.signal.aborted) { setResult(v); setError('') } })
-        .catch(e => { if (!abort.signal.aborted) setError(String(e)) })
-    }, 180)
-    return () => { window.clearTimeout(timer); abort.abort() }
-  }, [plan])
   const setLimit = async (source: string, sourceId: string) => {
     if (source === 'versus') {
       const size = content.versus?.sizes.find(s => s.id === sourceId)
