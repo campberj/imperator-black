@@ -35,6 +35,7 @@ jobs:
           ASPNETCORE_ENVIRONMENT: Development
         run: |
           dotnet tool restore
+          dotnet build app/src/Imperator.Api
           dotnet ef database update --project app/src/Imperator.Api
           dotnet run --project app/src/Imperator.Api --no-launch-profile --urls http://localhost:5080 >/tmp/campaign-api.log 2>&1 &
           curl -fsS --retry 60 --retry-delay 2 --retry-connrefused http://localhost:5080/health
