@@ -7,6 +7,7 @@ using Imperator.Core.Layouts;
 using Imperator.Core.Missions;
 using Imperator.Core.Values;
 using Imperator.Core.Forces;
+using Imperator.Core.Packs;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Net.Http.Headers;
@@ -62,6 +63,20 @@ app.MapPost("/forces/check", (HttpContext ctx, ForcePlan plan) =>
 {
     ctx.Response.Headers["Imperator-Content-Version"] = content.Version;
     return Results.Json(new ForceCheck(content.Set).Check(plan), deckJson);
+});
+
+app.MapPost("/packs/check", (HttpContext ctx, JsonElement body) =>
+{
+    try
+    {
+        var pack = Pack.Parse(body.GetRawText());
+        ctx.Response.Headers["Imperator-Content-Version"] = content.Version;
+        return Results.Json(new PackChecker(content.Set).Check(pack), deckJson);
+    }
+    catch (JsonException ex)
+    {
+        return Results.BadRequest(new { error = ex.Message });
+    }
 });
 
 app.MapGet("/values", (HttpContext ctx) =>

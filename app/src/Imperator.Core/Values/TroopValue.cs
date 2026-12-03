@@ -19,6 +19,7 @@ public sealed record ValuesContent(
 
 /// <summary>The value of a troop and its default or selected loadout.</summary>
 public sealed record TroopValue(string Troop, int Tv, int Requisition);
+public sealed record TroopValueBreakdown(int Tv, int Requisition, IReadOnlyDictionary<string, double> Breakdown);
 
 /// <summary>
 /// Rules chapter 15. Exact port of tools/troop_values.py; the Python reference fixture verifies each weapon,
@@ -150,24 +151,30 @@ public sealed class TroopValueCalculator(ContentSet content)
     public TroopValue Calculate(string troopId, string? weapon = null, string? melee = null,
         IReadOnlyList<string>? gear = null, string? armour = null, IReadOnlyList<string>? grenades = null)
     {
-        var troop = content.Troop(troopId);
+        var result = CalculateParts(content.Troop(troopId), weapon, melee, gear, armour, grenades);
+        return new TroopValue(troopId, result.Tv, result.Requisition);
+    }
+
+    public TroopValueBreakdown CalculateParts(TroopDef troop, string? weapon = null, string? melee = null,
+        IReadOnlyList<string>? gear = null, string? armour = null, IReadOnlyList<string>? grenades = null)
+    {
         var stats = troop.Stats;
-        double subtotal = _values.Baseline.Tv;
+        var parts = new Dictionary<string, double> { ["baseline"] = _values.Baseline.Tv };
         foreach (var (attribute, cost) in _values.AttributeCosts)
         {
             int? rating = Attribute(stats, attribute);
-            if (rating is not null && rating != 0) subtotal += rating.Value * cost;
+            if (rating is not null && rating != 0) parts[attribute] = rating.Value * cost;
         }
-        subtotal += (stats.Move - _values.Baseline.Move) * _values.MovePerInch;
+        parts["move"] = (stats.Move - _values.Baseline.Move) * _values.MovePerInch;
 
         string? equipped = weapon ?? troop.Weapon;
-        if (equipped is not null) subtotal += Rounded(WeaponBase(equipped) * Multiplier(stats.Shoot), 1);
+        if (equipped is not null) parts["weapon"] = Rounded(WeaponBase(equipped) * Multiplier(stats.Shoot), 1);
 
         var chosenGear = gear ?? troop.Gear;
         string? chosenMelee = melee ?? troop.Melee;
         foreach (var item in chosenGear)
             if (content.GearById(item).Melee is { } grantedMelee) chosenMelee = grantedMelee;
-        if (chosenMelee is not null) subtotal += Rounded(MeleeBase(chosenMelee) * Multiplier(stats.Fight), 1);
+        if (chosenMelee is not null) parts["melee"] = Rounded(MeleeBase(chosenMelee) * Multiplier(stats.Fight), 1);
 
         double kit = 0;
         double Price(string id, IReadOnlyDictionary<string, ValueCost> prices)
@@ -185,13 +192,17 @@ public sealed class TroopValueCalculator(ContentSet content)
                 var cost = _values.Skills[skill];
                 kit += cost.Cost * level * (cost.Per is null ? 1.0 : Multiplier(Attribute(stats, cost.Per)));
             }
-        subtotal += kit;
+        parts["kit and skills"] = kit;
+        double subtotal = 0;
+        foreach (var cost in parts.Values) subtotal += cost;
         int armourRating = content.ArmourById(armour ?? troop.Armour).Value;
         double survival = Survival(armourRating, stats.Wounds);
         double automated = troop.Skills.ContainsKey("automated") ? _values.AutomatedFactor : 1.0;
         int tv = Math.Max(1, (int)Rounded(subtotal * survival * automated, 0));
         int requisition = (int)Math.Ceiling(tv / (double)_values.RequisitionPer);
-        return new TroopValue(troop.Id, tv, requisition);
+        parts["survival x"] = survival;
+        if (automated != 1.0) parts["automated x"] = automated;
+        return new TroopValueBreakdown(tv, requisition, parts);
     }
 
     private static int? Attribute(TroopStats stats, string name) => name switch
