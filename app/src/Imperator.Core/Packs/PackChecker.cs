@@ -5,7 +5,12 @@ namespace Imperator.Core.Packs;
 
 public sealed record PackCheckResult(IReadOnlyList<string> Errors,
     IReadOnlyDictionary<string, TroopValueBreakdown> Troops,
-    IReadOnlyDictionary<string, double> WeaponBase, IReadOnlyDictionary<string, int> Forces);
+    IReadOnlyDictionary<string, double> WeaponBase, IReadOnlyDictionary<string, int> Forces,
+    IReadOnlyDictionary<string, KitPrice> Kit, IReadOnlyDictionary<string, RangedChoices> RangedChoices,
+    IReadOnlyDictionary<string, Dictionary<string, List<string>>> TroopFields);
+public sealed record KitPrice(double Cost, string? Per = null);
+public sealed record RangedChoices(List<string> Damage, List<int> ShortRange, List<int> Ap,
+    List<int> Auto, List<int> Explosion, List<string> Keywords);
 public sealed record CorePackCheck(IReadOnlyList<string> TroopErrors,
     IReadOnlyDictionary<string, List<string>> WeaponClasses);
 
@@ -40,6 +45,21 @@ public sealed class PackChecker(ContentSet content)
         }
         var c = B.WeaponClasses.Find(c => c.Id == w.Class);
         if (c is null) { Error("class must be one of " + string.Join(", ", B.WeaponClasses.Select(c => c.Id))); return e; }
+        var (damageMax, autoBounds, required) = ClassLimits(c, w);
+        if (!Within(w.ShortRange, c.ShortRange)) Error($"short range must be {c.ShortRange[0]}-{c.ShortRange[1]}");
+        if (dmg > damageMax) Error($"damage above {B.DamageSteps[damageMax]} for {c.Name}");
+        if (w.Ap > c.ApMax) Error($"AP above {c.ApMax} for {c.Name}");
+        if (!Within(auto, autoBounds)) Error($"Auto must be {autoBounds[0]}-{autoBounds[1]}");
+        var explosionBounds = c.Explosion ?? [0, 0];
+        if (!Within(explosion, explosionBounds)) Error($"Explosion must be {explosionBounds[0]}-{explosionBounds[1]}");
+        foreach (var k in keys.Where(k => known.Contains(k) && !c.Keywords.Contains(k))) Error($"{c.Name} cannot have {k}");
+        foreach (var group in required.Where(g => !g.Any(keys.Contains))) Error("needs one of " + string.Join(", ", group));
+        return e;
+    }
+
+    private (int DamageMax, List<int> Auto, List<List<string>> Required) ClassLimits(WeaponClass c, PackRanged w)
+    {
+        int dmg = Step(w.Damage);
         int damageMax = Step(c.DamageMax);
         List<int> autoBounds = c.Auto ?? [0, c.AutoMax];
         var required = new List<List<string>>();
@@ -50,15 +70,22 @@ public sealed class PackChecker(ContentSet content)
             if (h.Then.AutoMax is { } max) autoBounds = [0, max];
             if (h.Then.RequiresAny is { Count: > 0 } then) required.Add(then);
         }
-        if (!Within(w.ShortRange, c.ShortRange)) Error($"short range must be {c.ShortRange[0]}-{c.ShortRange[1]}");
-        if (dmg > damageMax) Error($"damage above {B.DamageSteps[damageMax]} for {c.Name}");
-        if (w.Ap > c.ApMax) Error($"AP above {c.ApMax} for {c.Name}");
-        if (!Within(auto, autoBounds)) Error($"Auto must be {autoBounds[0]}-{autoBounds[1]}");
-        var explosionBounds = c.Explosion ?? [0, 0];
-        if (!Within(explosion, explosionBounds)) Error($"Explosion must be {explosionBounds[0]}-{explosionBounds[1]}");
-        foreach (var k in keys.Where(k => known.Contains(k) && !c.Keywords.Contains(k))) Error($"{c.Name} cannot have {k}");
-        foreach (var group in required.Where(g => !g.Any(keys.Contains))) Error("needs one of " + string.Join(", ", group));
-        return e;
+        return (damageMax, autoBounds, required);
+    }
+
+    // The editor uses exactly the same conditional limits as validation. Unknown classes remain
+    // editable, so an invalid imported item can be repaired instead of disappearing.
+    public RangedChoices Choices(PackRanged w, string mode)
+    {
+        var o = B.OpenBounds;
+        var c = mode == "standard" ? B.WeaponClasses.Find(x => x.Id == w.Class) : null;
+        static List<int> Range(List<int> bounds) => Enumerable.Range(bounds[0], bounds[1] - bounds[0] + 1).ToList();
+        if (c is null)
+            return new(B.DamageSteps, Range(o.ShortRange), Range(o.Ap), Range(o.Auto), Range(o.Explosion),
+                content.Keywords.Weapon.Select(k => k.Id).ToList());
+        var (max, auto, _) = ClassLimits(c, w);
+        return new(B.DamageSteps.Take(max + 1).ToList(), Range(c.ShortRange), Range([0, c.ApMax]),
+            Range(auto), Range(c.Explosion ?? [0, 0]), c.Keywords.Where(k => k != "auto" || auto[1] > 0).ToList());
     }
 
     public List<string> CheckMelee(MeleeWeapon w, string mode, bool legendary = false)
@@ -92,53 +119,62 @@ public sealed class PackChecker(ContentSet content)
         return e;
     }
 
-    private List<string> CheckTroop(TroopDef t, string mode, ContentSet kit, HashSet<string> packMelee)
+    private List<string> CheckTroop(TroopDef t, string mode, ContentSet kit, HashSet<string> packMelee, Dictionary<string, List<string>>? fields = null)
     {
         var e = new List<string>();
-        void Error(string message) => e.Add($"troop {t.Id}: {message}");
+        void Error(string message, string field = "profile")
+        {
+            var text = $"troop {t.Id}: {message}";
+            e.Add(text);
+            if (fields is not null)
+            {
+                if (!fields.TryGetValue(field, out var messages)) fields[field] = messages = [];
+                messages.Add(text);
+            }
+        }
         var s = t.Stats;
         bool auto = t.Skills.ContainsKey("automated"), aug = t.Skills.ContainsKey("augmented");
-        foreach (var sk in t.Skills.Keys.Where(k => !content.Skills.Skills.Any(x => x.Id == k))) Error($"unknown skill {sk}");
-        if (!content.Rosters.Classes!.Any(c => c.Id == t.Class)) Error("unknown troop class");
+        foreach (var sk in t.Skills.Keys.Where(k => !content.Skills.Skills.Any(x => x.Id == k))) Error($"unknown skill {sk}", "skills");
+        if (!content.Rosters.Classes!.Any(c => c.Id == t.Class)) Error("unknown troop class", "class");
         void CheckIds(string kind, IEnumerable<string?> ids, IEnumerable<string> allowed)
         {
             var set = allowed.ToHashSet();
-            foreach (var id in ids.Where(id => !string.IsNullOrEmpty(id) && !set.Contains(id))) Error($"unknown {kind} {id}");
+            foreach (var id in ids.Where(id => !string.IsNullOrEmpty(id) && !set.Contains(id))) Error($"unknown {kind} {id}", kind);
         }
         CheckIds("ranged", new[] { t.Weapon }.Concat(t.WeaponOptions ?? []), kit.Weapons.Ranged.Select(w => w.Id));
         CheckIds("melee", [t.Melee], kit.Weapons.Melee.Select(w => w.Id));
         CheckIds("armour", [t.Armour], kit.Armour.Armour.Select(a => a.Id));
         CheckIds("gear", t.Gear, kit.Gear.Gear.Select(g => g.Id));
         CheckIds("thrown", t.Grenades, kit.Weapons.Thrown.Select(g => g.Id));
-        if (auto && (s.Nerve is not null || s.Tech is not null)) Error("Automated models have no Nerve or Tech");
+        if (auto && (s.Nerve is not null || s.Tech is not null)) Error("Automated models have no Nerve or Tech", "stats");
         if (mode == "open")
         {
             var o = B.OpenBounds;
             foreach (var (name, value) in new (string, int?)[] { ("shoot", s.Shoot), ("fight", s.Fight),
                 ("physique", s.Physique), ("nerve", s.Nerve), ("tech", s.Tech) })
-                if (value is int v && !Within(v, o.Attributes)) Error($"{name} outside open bounds");
+                if (value is int v && !Within(v, o.Attributes)) Error($"{name} outside open bounds", "stats");
             foreach (var (name, v, bounds) in new[] { ("move", s.Move, o.Move), ("wounds", s.Wounds, o.Wounds), ("size", s.Size, o.Size) })
-                if (!Within(v, bounds)) Error($"{name} outside open bounds");
+                if (!Within(v, bounds)) Error($"{name} outside open bounds", "stats");
             return e;
         }
         var l = B.TroopLimits;
         int tier = Tier(s), cap = Math.Min(4, tier + l.AboveTier);
-        if (!Within(s.Shoot, l.Shoot)) Error("Shoot outside limits");
-        if (s.Fight is int f && !Within(f, l.Fight)) Error("Fight outside limits");
-        if (s.Fight > cap) Error("Fight above tier limit");
-        if (!auto && s.Physique > cap) Error("Physique above tier limit");
-        if (s.Nerve > cap) Error("Nerve above tier limit");
-        if (s.Physique > (auto || aug ? 4 : l.PhysiqueMax)) Error("Physique needs Augmented or Automated");
-        if (s.Tech > l.TechMax) Error("Tech outside limits");
+        if (!Within(s.Shoot, l.Shoot)) Error("Shoot outside limits", "stats");
+        if (s.Fight is int f && !Within(f, l.Fight)) Error("Fight outside limits", "stats");
+        if (s.Fight > cap) Error("Fight above tier limit", "stats");
+        if (!auto && s.Physique > cap) Error("Physique above tier limit", "stats");
+        if (s.Nerve > cap) Error("Nerve above tier limit", "stats");
+        if (s.Physique > (auto || aug ? 4 : l.PhysiqueMax)) Error("Physique needs Augmented or Automated", "stats");
+        if (s.Tech > l.TechMax) Error("Tech outside limits", "stats");
         var armour = kit.Armour.Armour.Find(a => a.Id == t.Armour);
         var move = auto ? l.MoveAutomated : new List<int> { l.Move[0],
             aug || ((armour?.Value ?? 0) == 0 && tier >= 3) ? l.MoveFast : l.Move[1] };
         if (!auto && armour?.Keywords.Contains("heavy") == true) move[1] = Math.Min(move[1], l.MoveHeavyMax);
-        if (!Within(s.Move, move)) Error($"Move outside {move[0]}-{move[1]}");
-        if (s.Wounds < 1 || s.Wounds > MaxWounds(t)) Error($"Wounds at most {MaxWounds(t)}");
-        if (!Within(s.Size, auto ? l.Size.Automated : [l.Size.Human, l.Size.Human])) Error("Size outside limits");
+        if (!Within(s.Move, move)) Error($"Move outside {move[0]}-{move[1]}", "stats");
+        if (s.Wounds < 1 || s.Wounds > MaxWounds(t)) Error($"Wounds at most {MaxWounds(t)}", "stats");
+        if (!Within(s.Size, auto ? l.Size.Automated : [l.Size.Human, l.Size.Human])) Error("Size outside limits", "stats");
         if (t.Melee is { } m && packMelee.Contains(m))
-            foreach (var err in CheckMelee(kit.Melee(m), mode, tier >= 4)) Error(err);
+            foreach (var err in CheckMelee(kit.Melee(m), mode, tier >= 4)) Error(err, "melee");
         return e;
     }
 
@@ -204,11 +240,14 @@ public sealed class PackChecker(ContentSet content)
         var prices = new Dictionary<string, TroopValueBreakdown>();
         var bases = new Dictionary<string, double>();
         var forces = new Dictionary<string, int>();
+        var kitPrices = new Dictionary<string, KitPrice>();
+        var choices = new Dictionary<string, RangedChoices>();
+        var fields = new Dictionary<string, Dictionary<string, List<string>>>();
         if (p.Kind != "pack" || p.Format != B.Pack.Format) e.Add($"pack: kind pack, format {B.Pack.Format}");
         if (!B.Modes.Any(m => m.Id == p.Mode))
         {
             e.Add("pack: mode must be standard or open");
-            return new(e, prices, bases, forces);
+            return new(e, prices, bases, forces, kitPrices, choices, fields);
         }
         if (!B.Faction.Sides.Contains(p.Faction?.Side ?? "")) e.Add("pack: unknown faction side");
         var ranged = p.Weapons?.Ranged ?? [];
@@ -251,7 +290,7 @@ public sealed class PackChecker(ContentSet content)
         var unpriceableMelee = melee.Where(w => Step(w.Damage) < 0).Select(w => w.Id).ToHashSet();
         foreach (var t in troops.Values)
         {
-            e.AddRange(CheckTroop(t, p.Mode, kit, packMelee));
+            e.AddRange(CheckTroop(t, p.Mode, kit, packMelee, fields[t.Id] = new()));
             if ((t.Weapon is { } weapon && unpriceableRanged.Contains(weapon)) ||
                 (t.Melee is { } blade && unpriceableMelee.Contains(blade))) continue;
             // Values beyond the open wound bound are not resolvable by the rules engine.
@@ -262,7 +301,21 @@ public sealed class PackChecker(ContentSet content)
             catch (ArgumentException) { /* Invalid dice are reported by the weapon checker. */ }
         }
         foreach (var w in ranged)
-            if (!unpriceableRanged.Contains(w.Id)) bases[w.Id] = calc.WeaponBase(w.Id);
+        {
+            choices[w.Id] = Choices(w, p.Mode);
+            if (!unpriceableRanged.Contains(w.Id))
+                kitPrices[w.Id] = new(bases[w.Id] = calc.WeaponBase(w.Id));
+        }
+        foreach (var m in melee.Where(m => !unpriceableMelee.Contains(m.Id)))
+            kitPrices[m.Id] = new(calc.MeleeBase(m.Id));
+        foreach (var a in p.Armour ?? [])
+            kitPrices[a.Id] = new(calc.Survival(a.Value, content.Values.Baseline.Wounds), "survival");
+        foreach (var item in p.Gear ?? [])
+            if (item.CopyOf is { } id && content.Values.Gear.TryGetValue(id, out var gearCost))
+                kitPrices[item.Id] = new(gearCost.Cost, gearCost.Per);
+        foreach (var item in p.Grenades ?? [])
+            if (item.CopyOf is { } id && content.Values.Grenades.TryGetValue(id, out var grenadeCost))
+                kitPrices[item.Id] = new(grenadeCost.Cost, grenadeCost.Per);
         if (p.Fireteams is not { Count: > 0 }) e.Add("pack: at least one fireteam");
         foreach (var ft in p.Fireteams ?? []) CheckFireteam(ft, troops, e);
         var fts = (p.Fireteams ?? []).GroupBy(f => f.Id).ToDictionary(g => g.Key, g => g.Last());
@@ -283,7 +336,7 @@ public sealed class PackChecker(ContentSet content)
             forces[f.Id] = total;
             if (total > size.Tv) Error($"{total} TV, above the {size.Name} limit of {size.Tv}");
         }
-        return new(e, prices, bases, forces);
+        return new(e, prices, bases, forces, kitPrices, choices, fields);
     }
 
     public CorePackCheck CheckCore()

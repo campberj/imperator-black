@@ -1,3 +1,4 @@
+import type { Building } from './pack'
 import { apiFetch } from './transport'
 
 // Types for the parts of content/dist/content.json the web app reads, and the API call that fetches it.
@@ -198,6 +199,8 @@ export interface SecurityLevel {
 }
 
 export interface Content {
+  building: Building
+  values: { baseline: { tv: number; move: number; wounds: number; size: number } }
   core: { version: string; ranks: Rank[]; attributes: Attribute[]; security: { levels: SecurityLevel[] } }
   weapons: { ranged: RangedWeapon[]; melee: MeleeWeapon[]; thrown: ThrownWeapon[] }
   armour: { armour: Armour[] }

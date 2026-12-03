@@ -1,3 +1,4 @@
+import type { Pack, PackResult } from '../pack'
 import { apiFetch } from '../transport'
 import { useEffect, useRef, useState } from 'react'
 import type { Content, Lookup } from '../content'
@@ -11,7 +12,7 @@ type FireteamReference = {
 import { matches, modelsText, troopKeywords, troopSearchText } from '../format'
 
 /** Troop profiles as cards, with the faction's teams (player) or elements (enemy). */
-export function Units({ content, lookup }: { content: Content; lookup: Lookup }) {
+export function Units({ content, lookup, pack, packResult }: { content: Content; lookup: Lookup; pack?: Pack; packResult?: PackResult }) {
   const [values, setValues] = useState<Map<string, { tv: number; requisition: number }>>(new Map())
   const [valueError, setValueError] = useState('')
   const [fireteamReference, setFireteamReference] = useState<FireteamReference>()
@@ -129,7 +130,7 @@ export function Units({ content, lookup }: { content: Content; lookup: Lookup })
       {fireteamError && <p className="error" role="alert">Fireteams unavailable: {fireteamError}</p>}
       <div className="cards">
         {troops.map((t) => (
-          <UnitCard key={t.id} troop={t} content={content} lookup={lookup} value={values.get(t.id)} pinning={pins.get(t.id)} />
+          <UnitCard key={t.id} troop={t} content={content} lookup={lookup} value={t.faction === pack?.id ? packResult?.troops[t.id] : values.get(t.id)} pinning={pins.get(t.id)} open={t.faction === pack?.id && pack?.mode === 'open'} />
         ))}
       </div>
 

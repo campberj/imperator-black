@@ -808,3 +808,20 @@ table.boxes td.limit {
   .planner-print table { font-size: 9pt; }
   .planner-print tr { break-inside: avoid; }
 }
+
+/* Unit builder: editor and preview share the unit database's visual language. */
+.builder-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 12px 0; }
+.builder-toolbar button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.builder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; align-items: start; }
+.builder-section { padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.builder-section h3 { margin-top: 0; }
+.builder-form { display: grid; gap: 10px; min-width: 0; }
+.builder label { display: flex; flex-direction: column; gap: 4px; font-size: .875rem; font-weight: 600; }
+.builder input, .builder select { width: 100%; min-width: 0; box-sizing: border-box; }
+.builder select[multiple] { min-height: 4rem; }
+.builder-troop { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; align-items: start; }
+.builder-preview { position: sticky; top: 12px; min-width: 0; }
+.builder-preview h3 { margin-top: 0; }
+.builder-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.builder-price { font-weight: 700; color: var(--accent); margin: 4px 0; }
+.builder-errors { color: var(--accent); margin: 4px 0; padding-left: 20px; }
