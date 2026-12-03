@@ -22,7 +22,7 @@ public sealed class CampaignDefinitionTests
         Assert.Equal(CampaignDefinitions.Grades, fm.Results!.Select(r => r.Grade));
 
         var two = fm.Mission("2A").Mission!;
-        Assert.Equal(new Missions.MissionForceLimit(300, 7), two.ForceLimit);
+        Assert.Equal(new Missions.MissionForceLimit(400, 7), two.ForceLimit);
         Assert.Equal("foundry-moon", two.Arc!.Id);
         var decisive = two.Next!.Single(n => n.Grade == "Decisive");
         Assert.Equal("3", decisive.To);
@@ -36,7 +36,7 @@ public sealed class CampaignDefinitionTests
         var one = fm.Mission("1").Mission!.Next!;
         Assert.Equal("player", one.Single(n => n.Grade == "Decisive").Effects!.Initiative);
         Assert.Equal("2B", one.Single(n => n.Grade == "Failure").To);
-        Assert.Equal(-50, fm.Mission("2B").Mission!.Next!.Single(n => n.Grade == "Failure").Effects!.ForceTv);
+        Assert.Equal(-65, fm.Mission("2B").Mission!.Next!.Single(n => n.Grade == "Failure").Effects!.ForceTv);
         Assert.All(fm.Mission("3").Mission!.Next!, n => Assert.True(n.Ends));
     }
 

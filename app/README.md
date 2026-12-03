@@ -34,7 +34,7 @@ Last updated: 2026-11-09, rules v0.5 (chapters 10–16: solo opponent, ship layo
 
 These are foundations that don't depend on unfinished rules. Each should leave CI green.
 
-**Open tasks, suggested order: 24 and 25 (in review), then the unit builder 28, 29, 30, 31, then the campaign game 26, 27, then 22.** Tasks 1–21 and 23 are done. Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
+**Open tasks, suggested order: the unit builder 28, 29, 30, 31, then the campaign game 26, 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
 
 ### 1. Move tests to xUnit ✅ done (2026-10-20)
 
@@ -281,7 +281,7 @@ Needs tasks 16 (TV in Core) and 18 (fireteam check in Core) merged first. RJ's b
 
 ---
 
-### 24. S1 follow-ups ✅ done (2026-11-09)
+### 24. S1 follow-ups ✅ done (merged 2026-12-03)
 
 From the architecture review of PR #23. Small, independent fixes; one PR.
 
@@ -290,7 +290,7 @@ From the architecture review of PR #23. Small, independent fixes; one PR.
 - **CI test database:** the integration test runs against its own database (`imperator_test`, created in the CI job before the tests), so the later migration-apply step still proves a clean apply on `imperator`.
 - **Done when:** a local run without the variable shows the test as *skipped*; a test replays a version-1 event and rejects an unknown version; CI creates and uses `imperator_test`; lint, tests, build and migration checks pass.
 
-### 25. Campaign definitions in Core ✅ done (2026-11-09)
+### 25. Campaign definitions in Core ✅ done (merged 2026-12-03)
 
 Decision 7.16, format [`docs/design/campaign-format.md`](../docs/design/campaign-format.md). `tools/build_content.py` now also writes **`content/dist/campaigns.json`**: every campaign definition (`docs/scenarios/arcs/*/arc.yaml`, `docs/scenarios/campaigns/*.yaml`) with each bespoke mission's file embedded under `missions[].mission`. CI fails if it is stale.
 
@@ -400,7 +400,7 @@ For any agent working from this list:
 - **Quote the task's "Done when" in the PR description** and say how each point is met.
 - **When a task merges**, mark it ✅ done (with the date) in this README in the same PR.
 - **Don't change** `content/`, `rules/`, `docs/design/` or `docs/scenarios/` in an app PR. If the app needs something there, say so in the PR and RJ (or the design project) adds it.
-- Rebase on `main` before review; main moves daily.
+- **Rebase on `main` before review; don't merge `main` into the branch.** A merge commit stops GitHub's *Rebase and merge* (PR #24). RJ merges with *Squash and merge*, so keep the branch to the task's own commits.
 
 ## Rules for app code
 
