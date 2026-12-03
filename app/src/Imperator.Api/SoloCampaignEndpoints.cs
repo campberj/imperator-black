@@ -14,6 +14,7 @@ public static class SoloCampaignEndpoints
 {
     public sealed record CreateCampaignRequest(string? Name);
     public sealed record RenameCampaignRequest(string? Name);
+    public sealed record StartArcRequest(string DefinitionId, string? ForceSelection);
     public sealed record CampaignSummary(Guid Id, string Name, long Version, string ContentVersion, DateTimeOffset CreatedAt);
     public sealed record CampaignEventResponse(long Sequence, string Type, string Payload, int SchemaVersion,
         DateTimeOffset CreatedAt);
@@ -29,6 +30,49 @@ public static class SoloCampaignEndpoints
         routes.MapGet("/{id:guid}", Load);
         routes.MapGet("/{id:guid}/events", History);
         routes.MapPatch("/{id:guid}/name", Rename);
+        routes.MapPost("/{id:guid}/start", (Guid id, StartArcRequest r, ImperatorDb db, IConfiguration config, ContentFile content, CancellationToken ct) =>
+            Command(id, db, config, content, ct, (engine, state) => engine.DecideStart(state, r.DefinitionId, r.ForceSelection)));
+        routes.MapPost("/{id:guid}/brief", (Guid id, ImperatorDb db, IConfiguration config, ContentFile content, CancellationToken ct) =>
+            Command(id, db, config, content, ct, (engine, state) => engine.DecideBrief(state)));
+        routes.MapPost("/{id:guid}/deploy", (Guid id, ArcDeployRequest r, ImperatorDb db, IConfiguration config, ContentFile content, CancellationToken ct) =>
+            Command(id, db, config, content, ct, (engine, state) => engine.DecideDeploy(state, r)));
+        routes.MapPost("/{id:guid}/report", (Guid id, ArcReportRequest r, ImperatorDb db, IConfiguration config, ContentFile content, CancellationToken ct) =>
+            Command(id, db, config, content, ct, (engine, state) => engine.DecideReport(state, r)));
+        routes.MapPost("/{id:guid}/replace", (Guid id, ArcReplaceRequest r, ImperatorDb db, IConfiguration config, ContentFile content, CancellationToken ct) =>
+            Command(id, db, config, content, ct, (engine, state) => engine.DecideReplace(state, r)));
+        routes.MapPost("/{id:guid}/advance", (Guid id, ArcAdvanceRequest r, ImperatorDb db, IConfiguration config, ContentFile content, CancellationToken ct) =>
+            Command(id, db, config, content, ct, (engine, state) => engine.DecideAdvance(state, r)));
+        routes.MapGet("/{id:guid}/roster", Load);
+    }
+
+    private static async Task<IResult> Command(Guid id, ImperatorDb db, IConfiguration config, ContentFile content,
+        CancellationToken ct, Func<ShortArc, SoloCampaignState, IReadOnlyList<SoloCampaignEvent>> decide)
+    {
+        if (await Owned(db, config, id, ct) is null) return Results.NotFound();
+        var state = Project(await Events(db, id, ct));
+        IReadOnlyList<SoloCampaignEvent> changes;
+        try
+        {
+            if (state.ContentVersion != content.Version)
+                return Results.Conflict(new { error = "Campaign content version differs from the installed content." });
+            changes = decide(new ShortArc(content.Set, content.Campaigns), state);
+        }
+        catch (ArgumentException e) { return Results.BadRequest(new { error = e.Message }); }
+
+        foreach (var change in changes)
+        {
+            db.CampaignEvents.Add(new CampaignEvent
+            {
+                Id = Guid.NewGuid(), CampaignId = id, Sequence = change.Sequence, Type = change.Type,
+                Payload = change.Payload, SchemaVersion = change.SchemaVersion, CreatedAt = DateTimeOffset.UtcNow,
+                CreatedBy = LocalPlayerId(config)
+            });
+            state = SoloCampaignLifecycle.Apply(state, change);
+        }
+        try { await db.SaveChangesAsync(ct); }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        { return Results.Conflict(new { error = "Campaign changed; reload and retry." }); }
+        return Results.Ok(state);
     }
 
     private static Guid LocalPlayerId(IConfiguration config)

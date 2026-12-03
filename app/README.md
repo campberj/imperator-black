@@ -34,7 +34,7 @@ Last updated: 2026-11-09, rules v0.5 (chapters 10–16: solo opponent, ship layo
 
 These are foundations that don't depend on unfinished rules. Each should leave CI green.
 
-**Open tasks, suggested order: the campaign game 26, 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
+**Open tasks, suggested order: the campaign game 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
 
 ### 1. Move tests to xUnit ✅ done (2026-10-20)
 
@@ -299,7 +299,7 @@ Decision 7.16, format [`docs/design/campaign-format.md`](../docs/design/campaign
 - `GET /campaign-definitions` (list: id, name, source, format, faction, opposition) and `GET /campaign-definitions/{id}` (the whole definition), with the content version.
 - **Done when:** tests load Foundry Moon (4 missions, start "1", 2A Decisive → 3 with `remove_contacts: 2`) and Outer Reach Patrol; the endpoints return both; CI is green.
 
-### 26. Short arc engine in Core (S2, solo) — *chatgpt authorized*
+### 26. Short arc engine in Core (S2, solo) ✅ done (2026-12-03)
 
 Rules: chapter 14 *Short arcs*, *After-action* (casualties, injuries and their modifiers, XP, advances), *Force selection*; chapter 15 (TV). The engine runs a bespoke `short_arc` campaign from its definition; **the player still plays each mission on the tabletop**. Build it on task 23's event log and task 24's schema version.
 
