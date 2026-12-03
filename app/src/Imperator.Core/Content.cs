@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Imperator.Core.Values;
+using Imperator.Core.Packs;
 
 namespace Imperator.Core;
 
@@ -221,7 +222,7 @@ public sealed class ContentException(IReadOnlyList<string> errors)
     public IReadOnlyList<string> Errors { get; } = errors;
 }
 
-public sealed class ContentSet
+public sealed record ContentSet
 {
     public required CoreContent Core { get; init; }
     public required WeaponsContent Weapons { get; init; }
@@ -237,6 +238,7 @@ public sealed class ContentSet
     public required TerrainContent Terrain { get; init; }
     public required MissionsContent Missions { get; init; }
     public required ValuesContent Values { get; init; }
+    public required BuildingContent Building { get; init; }
     public required CampaignContent Campaign { get; init; }
     public required VersusContent Versus { get; init; }
 
@@ -315,6 +317,7 @@ public sealed class ContentSet
             Terrain = Section<TerrainContent>("terrain"),
             Missions = Section<MissionsContent>("missions"),
             Values = Section<ValuesContent>("values"),
+            Building = Section<BuildingContent>("building"),
             Campaign = Section<CampaignContent>("campaign"),
             Versus = Section<VersusContent>("versus"),
         };

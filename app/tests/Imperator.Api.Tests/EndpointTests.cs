@@ -45,6 +45,33 @@ public class EndpointTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task PacksCheckReturnsReferencePricesAndSubjects()
+    {
+        var root = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(ContentPath)))!;
+        using var reference = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "app", "tests",
+            "Imperator.Core.Tests", "Fixtures", "pack-reference.json")));
+        var client = factory.CreateClient();
+        foreach (var entry in reference.RootElement.GetProperty("packs").EnumerateObject())
+        {
+            var fixture = entry.Value;
+            var response = await client.PostAsJsonAsync("/packs/check", fixture.GetProperty("pack"), TestContext.Current.CancellationToken);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+            Assert.Equal(fixture.GetProperty("error_subjects").EnumerateArray().Select(x => x.GetString()).Order(),
+                body.RootElement.GetProperty("errors").EnumerateArray().Select(x => x.GetString()!.Split(':', 2)[0]).Distinct().Order());
+            foreach (var troop in fixture.GetProperty("troops").EnumerateObject())
+            {
+                var price = body.RootElement.GetProperty("troops").GetProperty(troop.Name);
+                Assert.Equal(troop.Value.GetProperty("tv").GetInt32(), price.GetProperty("tv").GetInt32());
+                Assert.Equal(troop.Value.GetProperty("requisition").GetInt32(), price.GetProperty("requisition").GetInt32());
+                Assert.True(price.GetProperty("breakdown").TryGetProperty("baseline", out _));
+            }
+            if (entry.Name == "void_corsairs")
+                Assert.Equal(401, body.RootElement.GetProperty("forces").GetProperty("corsair_patrol").GetInt32());
+        }
+    }
+
+    [Fact]
     public async Task ValuesAreCalculatedByCore()
     {
         var response = await factory.CreateClient().GetAsync("/values", TestContext.Current.CancellationToken);

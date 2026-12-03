@@ -34,7 +34,7 @@ Last updated: 2026-11-09, rules v0.5 (chapters 10–16: solo opponent, ship layo
 
 These are foundations that don't depend on unfinished rules. Each should leave CI green.
 
-**Open tasks, suggested order: the unit builder 28, 29, 30, 31, then the campaign game 26, 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
+**Open tasks, suggested order: the unit builder 29, 30, 31, then the campaign game 26, 27, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
 
 ### 1. Move tests to xUnit ✅ done (2026-10-20)
 
@@ -321,7 +321,7 @@ Authorized 2026-11-09 (RJ, decision 7.17): the paper playthrough gate is waived,
 - **Out of scope:** procedural campaigns, the base and its threat track, events with choices, accounts, and anything during the tabletop game (the paper dashboard covers that).
 - **Done when:** a Vitest run plays Foundry Moon through the screens against mocked task 26 responses along one branch (1 Decisive → 2A → 3) to the end screen; each screen has its own test; the PR description carries a screen capture of each of the four screens (hub, briefing, debrief, end) for RJ's review; lint, tests and build pass.
 
-### 28. Unit builder B1: packs in Core — *chatgpt authorized*
+### 28. Unit builder B1: packs in Core ✅ done (2026-12-03)
 
 Decision 6.19, plan [`docs/design/unit-builder.md`](../docs/design/unit-builder.md). Rules: chapter 15 *Building troops, kit and factions*, limits in `content/building.yaml`. Reference implementation: **`tools/packs.py`**; fixture **`app/tests/Imperator.Core.Tests/Fixtures/pack-reference.json`** (`python3 tools/packs.py --reference`; CI fails if stale). It holds three packs, each with the pack itself as JSON, its errors and the subjects of those errors, and its troops' TV and Requisition and weapons' base values:
 - `void_corsairs`: valid, standard mode (`docs/packs/void_corsairs.yaml`);
