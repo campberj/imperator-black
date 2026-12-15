@@ -34,7 +34,7 @@ Last updated: 2026-11-09, rules v0.5 (chapters 10–16: solo opponent, ship layo
 
 These are foundations that don't depend on unfinished rules. Each should leave CI green.
 
-**Open tasks, suggested order: 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
+**Open tasks, suggested order: 32, then 22.** Tasks 1–21 and 23–25 are done (24 and 25 merged 2026-12-03). Tasks marked *chatgpt authorized* may be picked up by another agent without asking RJ first: they have a reference implementation or a fixed spec, and tests decide when they are done. Unmarked tasks need RJ's say-so (or a design pass in the claude.ai Project) before starting.
 
 ### 1. Move tests to xUnit ✅ done (2026-10-20)
 
@@ -375,6 +375,26 @@ Screens 4 to 6 of the plan. Needs task 30.
   - Vitest covers each screen;
   - the Corsair boarding party totals 401 TV against the patrol limit of 475;
   - the PR shows a printed page of cards beside `docs/print/ImperatorBlack_unit-cards.pdf`;
+  - lint, tests and build pass.
+
+### 32. Help inside the unit builder — *chatgpt authorized*
+
+RJ, 2026-12-14: a friend new to Imperator Black (but not to skirmish games) will stat his own faction in the builder without RJ beside him. Today the builder's only help is one sentence and a link to the guide page ([`app/web/public/guide/`](web/public/guide/index.html), built by `tools/build_guide.py`). Rules: nothing from the rulebook is typed into the web app; every help line comes from content.
+
+- **Help under each field**, in muted text, from content:
+  - `building.field_help`, keyed by field: `id`, `name`, `mode`, `side`, `weapon_class`, `damage`, `short_range`, `ap`, `auto`, `explosion`, `armour_value`, `copy_of`, `start_from`, `troop_class`, `rank`, `wounds`, `size`, `weapon`, `weapon_options`, `melee`, `grenades`, `troop_value`, `fireteam_type`, `force_size`, `characters`;
+  - attributes: `core.attributes[].text`;
+  - the chosen weapon class, fireteam type and troop class: their own `text` or `summary`;
+  - each selected keyword and skill: its `text` in a small list under the picker.
+- **The troop's tier** shown beside Shoot and Fight (the higher of the two, with `building.tiers` name), with `field_help.tier`, so the limits on Fight, Physique and Nerve make sense.
+- **Limits explained:** when a select offers fewer values than the open bounds (standard mode), say why in one line from the same content (for example, Fight "at most tier + 1").
+- **A "How to" link** to `building.guide_url` at the top of every screen, opening in the same tab.
+- Each help line has an `id` and the field references it with `aria-describedby`.
+- **Out of scope:** tooltips, tours and pop-ups; any change to `content/` (if a field needs help text that isn't there, list it in the PR).
+- **Done when:**
+  - every field named above shows its help line in both the static and the local build;
+  - a Vitest per screen finds each help line by its field's accessible description;
+  - the static browser check takes a screenshot of the Troop screen with help showing, and the PR includes it;
   - lint, tests and build pass.
 
 ### 22. Stop and check the roadmap

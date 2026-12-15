@@ -152,3 +152,35 @@ pack:
   format: 1
   id_pattern: "^[a-z][a-z0-9_]*$"
   text: "Pack ids are lower-case words joined by underscores, and must not repeat a core id."
+
+# ---------------------------------------------------------------- help in the unit builder (decision 6.19)
+# One line per builder field, shown under it. Attributes, keywords, skills, classes and fireteam types use their own
+# content text; these cover the rest. The guide page is the longer version (tools/build_guide.py).
+guide_url: "guide/"
+field_help:
+  id: "A short code for this item: lower-case words joined by underscores. Other entries refer to it, so change it before you use it."
+  name: "What players see on cards and rosters."
+  mode: "Standard keeps everything within the limits the game is balanced for. Open allows anything, marked Open, by agreement with your opponent."
+  side: "Player, enemy or either: who fields this faction."
+  weapon_class: "Sets the weapon's limits. Pick the class that matches the model's gun; the fields below only offer what the class allows."
+  damage: "Dice rolled on a hit, onto the wound table. 2d6 is a pistol, 2d8 a rifle, 2d10 a heavy rifle or machine gun, 2d12 an anti-tank weapon."
+  short_range: "The only range: beyond it a shot takes -1, beyond double it -2. There is no maximum."
+  ap: "Armour piercing: cancels that many points of the target's Armour."
+  auto: "Auto N: may use Suppressive Fire, and a shot may engage up to N models within 3\" of the first target."
+  explosion: "Explosion (X): every model within X\" of the point of impact is hit."
+  armour_value: "Steps wound results down: 1 flak or a hardsuit, 2 combat armour, 3 powered or heavy plate (Heavy)."
+  copy_of: "The core item this one copies. It keeps that item's rules and cost; only the name and description change."
+  start_from: "Copy an existing troop as a template, or start from the baseline."
+  troop_class: "Where the troop fits in a fireteam: Leader, Trooper, Specialist or Character."
+  rank: "A label for experience: Green, Regular, Veteran or Elite. It never enters a roll and costs nothing."
+  tier: "The higher of Shoot and Fight. It caps Fight, Physique and Nerve at tier + 1."
+  wounds: "Wounded markers the model can carry before it goes Down. Most soldiers have 1."
+  size: "2 for anyone human-sized. Automated models 1 to 3."
+  weapon: "The ranged weapon the troop carries. Its price depends on the troop's Shoot."
+  weapon_options: "Weapons that may be swapped in when the force is built."
+  melee: "Every troop carries a melee weapon; a knife is the default."
+  grenades: "Each model carries two grenades of each type listed."
+  troop_value: "What the troop is worth. Forces are matched by Troop Value: a patrol is 475 a side."
+  fireteam_type: "Says how many leaders, troopers and specialists the fireteam holds. Characters don't count."
+  force_size: "Patrol or strike force: the Troop Value limit for the game."
+  characters: "Characters join one fireteam (at most one each) or act alone."

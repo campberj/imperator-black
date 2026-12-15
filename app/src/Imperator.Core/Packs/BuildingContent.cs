@@ -25,4 +25,6 @@ public sealed record PackLimits(int Format, string IdPattern, string Text);
 public sealed record BuildingContent(string Version, List<BuildingMode> Modes, List<string> DamageSteps,
     List<BuildingTier> Tiers, TroopLimits TroopLimits, List<WeaponClass> WeaponClasses,
     MeleeClass MeleeClass, ArmourLimits Armour, CopyLimits Copies, FactionLimits Faction,
-    OpenBounds OpenBounds, PackLimits Pack);
+    OpenBounds OpenBounds, PackLimits Pack,
+    // Builder help (app task 32): one line per field, and the guide page's address relative to the site.
+    string? GuideUrl = null, Dictionary<string, string>? FieldHelp = null);
