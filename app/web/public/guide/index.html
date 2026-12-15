@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your faction · Imperator Black</title>
+<meta name="description" content="How to stat your own miniatures for Imperator Black with the unit builder.">
+<style>
+:root {
+  --text: #1d1f23; --muted: #5d636e; --bg: #f6f6f4; --surface: #ffffff; --border: #d9dad6; --accent: #8a1c1c; --accent-bg: #f6e7e4;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --text: #e7e7e4; --muted: #a0a5ad; --bg: #15171a; --surface: #1d2024; --border: #33373d; --accent: #e07a6a; --accent-bg: #2c1f1d;
+  }
+}
+:root[data-theme="dark"] {
+  --text: #e7e7e4; --muted: #a0a5ad; --bg: #15171a; --surface: #1d2024; --border: #33373d; --accent: #e07a6a; --accent-bg: #2c1f1d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header.top { border-bottom: 1px solid var(--border); background: var(--surface); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+header.top .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+header.top a.home { font-weight: 700; letter-spacing: .02em; color: var(--text); text-decoration: none; }
+header.top nav a { margin-left: 16px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 32px 0 8px; }
+h2 { font-size: 1.35rem; margin: 40px 0 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+h3 { font-size: 1.05rem; margin: 24px 0 4px; }
+a { color: var(--accent); }
+.lede { font-size: 1.1rem; color: var(--muted); margin-top: 0; }
+.muted { color: var(--muted); }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0; }
+a.button { display: inline-block; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 6px; text-decoration: none; font-weight: 600; }
+a.button.primary { background: var(--accent); color: var(--surface); }
+.callout { background: var(--accent-bg); border-left: 3px solid var(--accent); padding: 10px 14px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+.scroll { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: .93rem; }
+table.narrow { width: auto; min-width: 50%; }
+table.wide { min-width: 760px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; color: var(--muted); font-size: .85rem; }
+ol.steps li, ul li { margin-bottom: 4px; }
+dl.screens dt { font-weight: 700; margin-top: 12px; }
+dl.screens dd { margin: 2px 0 0 0; }
+footer { margin: 48px 0 32px; color: var(--muted); font-size: .9rem; }
+@media print { header.top nav, .downloads { display: none; } body { background: #fff; color: #000; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="home" href="../">IMPERATOR BLACK</a>
+  <nav aria-label="Site"><a href="../#builder">Unit builder</a><a href="../#reference">Reference</a><a href="../#units">Units</a></nav>
+</div></header>
+<div class="wrap">
+<h1>Build your faction</h1>
+<p class="lede">How to stat your own miniatures for Imperator Black with the unit builder, and bring them to the table.</p>
+<div class="downloads">
+  <a class="button primary" href="../#builder">Open the unit builder</a>
+  <a class="button" href="ImperatorBlack_quick-reference.pdf" download>Quick reference (PDF, print it)</a>
+  <span class="muted">The full rules for players are coming as a PDF; for now they are on <a href="https://github.com/campberj/imperator-black/tree/main/rules">GitHub</a>.</span>
+</div>
+
+<h2 id="game">The game in one minute</h2>
+<p>Imperator Black is a 28mm sci-fi skirmish game of small teams, boarding actions and raids, from about 5 to 14 models a side. If you've played other skirmish games, most of it will feel familiar:</p>
+<ul>
+<li><b>Every roll is 2d6 + an attribute.</b> Shots hit on <b>7+</b>; every other test (getting up, holding your nerve, hacking) succeeds on <b>8+</b>. Each point of an attribute is worth a lot: roughly 14 percentage points.</li>
+<li><b>One model at a time.</b> Sides alternate activating a single model, which takes two actions (Move, Shoot, Aim, Overwatch, Rally and so on). A model that hasn't activated yet can <b>react</b> to an enemy in sight, at the cost of its own activation.</li>
+<li><b>Damage dice, not saves.</b> A hit rolls the weapon's damage dice (2d4 up to 2d12) onto a wound table. Armour steps the result down; armour-piercing (AP) steps it back up. Results run from Suppression through Wounded and Down to Dead.</li>
+<li><b>Suppression matters.</b> Fire that doesn't kill still counts. Every Suppression is −1 to the model's rolls, and at Nerve + 2 the model is Pinned and can only crawl for cover.</li>
+<li><b>Fireteams and Troop Value.</b> Forces are built from fireteams of up to six, plus characters, and balanced by Troop Value (TV). A patrol is 475 TV a side; a strike force, 800.</li>
+</ul>
+<p>The quick reference has every table you need during a game. Print it (five pages) and keep it beside the board.</p>
+
+<h2 id="start">Before you start</h2>
+<ol class="steps">
+<li><b>Line up your miniatures</b> and decide who's who: a leader, the rank and file, a gunner or two, perhaps a medic, a marksman, a robot. Each different loadout is one troop.</li>
+<li><b>Group them into fireteams</b> of up to six (types below). Characters such as named heroes sit outside fireteams.</li>
+<li><b>Stay in standard mode.</b> It keeps every troop within the limits the rest of the game is balanced for. <i>Open</i> mode lets you build anything, but those troops are marked Open, their price is a guess past the limits, and your opponent has to agree to play them.</li>
+</ol>
+
+<h2 id="screens">The builder, screen by screen</h2>
+<p>Everything is saved in your browser as you go, but browsers can lose it: <b>export your pack</b> whenever you finish a session. The file is your real copy.</p>
+<dl class="screens">
+<dt>Packs</dt><dd>Start a new pack (one pack is one faction), or import a file or link someone sent you. Name the faction, pick its side, choose the mode. Export and share links live here too.</dd>
+<dt>Kit</dt><dd>Build your faction's own weapons and armour, and rename core gear and grenades to suit (a "hacking rig" can become a "slicer deck"). Skip anything the core list already has: every troop can use core kit.</dd>
+<dt>Troop</dt><dd>One profile per loadout. Start from the baseline or copy any existing troop as a template. The Troop Value updates as you change it, with a card preview and any rule messages beside the fields.</dd>
+<dt>Fireteams</dt><dd>Pick a type and fill its slots with your troops.</dd>
+<dt>Forces</dt><dd>Pick a game size and add fireteams and characters until you reach the limit.</dd>
+<dt>Print</dt><dd>Cards (3.5" × 5", four to a page) and a roster for the force you'll play. Print at 100% scale.</dd>
+</dl>
+
+<h2 id="troops">Statting a troop</h2>
+<h3>Attributes</h3>
+<div class="scroll"><table class=""><thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><b>Move</b> <span class="muted">MOV</span></td><td>Inches per Move action (usually 5-7). Training, exoskeletons and heavy kit all show here.</td></tr><tr><td><b>Shoot</b> <span class="muted">SHT</span></td><td>Hit rolls, Suppressive Fire and reaction shots.</td></tr><tr><td><b>Fight</b> <span class="muted">FGT</span></td><td>Close combat exchanges.</td></tr><tr><td><b>Physique</b> <span class="muted">PHY</span></td><td>Throwing, forcing doors with a breaching tool, holding on in decompression, getting up when Down.</td></tr><tr><td><b>Nerve</b> <span class="muted">NRV</span></td><td>Breaking tests, Find Cover, and initiative for Leaders.</td></tr><tr><td><b>Tech</b> <span class="muted">TEC</span></td><td>Medic actions, hacking, putting out fires and other technical work.</td></tr><tr><td><b>Wounds</b> <span class="muted">W</span></td><td>Wounded markers a model can carry; one more puts it Down.</td></tr><tr><td><b>Size</b> <span class="muted">SZ</span></td><td>Physical bulk: 1 small drone, 2 human, 3 large (walkers and vehicles are larger). Used by rules for hatches, cover and vehicles.</td></tr></tbody></table></div>
+<h3>Tier: how good is this soldier?</h3>
+<p>Decide where the troop sits on this scale first; it sets every other limit. A troop's tier is the higher of its Shoot and its Fight, so a sword-armed hero with poor aim still counts as elite. Shoot 1 is a trained soldier, Shoot 2 a professional, Shoot 3 an elite operator.</p>
+<div class="scroll"><table class="narrow"><thead><tr><th scope="col">Tier</th><th scope="col">Who</th></tr></thead><tbody><tr><td>0</td><td>Irregulars and conscripts</td></tr><tr><td>1</td><td>Trained military</td></tr><tr><td>2</td><td>Professionals</td></tr><tr><td>3</td><td>Elite units</td></tr><tr><td>4</td><td>Legendary heroes</td></tr></tbody></table></div>
+<h3>The limits (standard mode)</h3>
+<ul>
+<li><b>Shoot and Fight</b> run 0–4. The higher of the two is the troop's <b>tier</b>.</li>
+<li><b>Fight, Physique and Nerve</b> go no higher than tier + 1 (and never above 4). Physique tops out at 3 unless the troop is Augmented or Automated.</li>
+<li><b>Tech</b> goes up to 3 at any tier: a medic or slicer's skill is the job, not the soldier's quality.</li>
+<li><b>Move</b> is 5"–7". Up to 8" for Augmented troops, or unarmoured troops of tier 3 or more. At most 6" in Heavy armour. Robots and drones (Automated) 0"–8".</li>
+<li><b>Wounds</b> is 1. Up to 2 for elite troops (tier 3), Physique 2 or more, Augmented, and Automated models of Size 2. Up to 3 for legendary heroes (tier 4), and Automated models of Size 3.</li>
+<li><b>Size</b> is 2 for anyone human-sized; Automated models 1 to 3.</li>
+</ul>
+<div class="callout"><b>A good default:</b> set Shoot to the tier, then Fight, Physique and Nerve to the tier or one either side, by the model's job. A marksman gets more Shoot; a heavy gunner more Physique and less Move; a medic or slicer, Tech 2 or 3. Most soldiers are Move 6".</div>
+<h3>Class</h3>
+<p>Every troop has a class, which decides where it fits in a fireteam. Your faction decides who counts as a specialist.</p>
+<div class="scroll"><table class=""><thead><tr><th scope="col">Class</th><th scope="col">Who</th></tr></thead><tbody><tr><td><b>Leader</b></td><td>Leads a fireteam: at most one per fireteam.</td></tr><tr><td><b>Trooper</b></td><td>The fireteam&#x27;s core.</td></tr><tr><td><b>Specialist</b></td><td>A fireteam member with a job: gunners, medics, data specialists, engineers, drone operators, marksmen, anti-armour, robots and drones. Each army decides who counts.</td></tr><tr><td><b>Character</b></td><td>Joins one fireteam for the mission (at most one per fireteam) or acts alone. Named characters, Jedi, commanders and hired guns.</td></tr></tbody></table></div>
+<h3>Skills</h3>
+<p>Pick from the core list (Leader, Medic, Marksman, Void-trained, Scout and the rest). Their rules are on the <a href="../#reference">Reference</a> page. New skills can't be built: they're rules, added to the game itself, so ask if your miniatures need one.</p>
+
+<h2 id="kit">Weapons, armour and gear</h2>
+<p>Check the <a href="../#reference">Reference</a> page first: the core list has rifles, carbines, machine guns, launchers, blades and more, and any troop can carry them. Build your own only when nothing fits.</p>
+<h3>Ranged weapons: pick a class</h3>
+<p>A built weapon chooses a class, and stays within it. Damage can be any step up to the cap: 2d4, 2d6, d6+d8, 2d8, d8+d10, 2d10, d10+d12, 2d12.</p>
+<div class="scroll"><table class="wide"><thead><tr><th scope="col">Class</th><th scope="col">Damage up to</th><th scope="col">Short range</th><th scope="col">AP</th><th scope="col">Auto</th><th scope="col">Explosion</th><th scope="col">Keywords allowed</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><b>Sidearm</b></td><td>2d6</td><td>6"–12"</td><td>0</td><td>up to 2</td><td>—</td><td>Handy, Auto</td><td>Pistols and machine pistols. Always Handy.</td></tr><tr><td><b>Carbine</b></td><td>2d8</td><td>8"–24"</td><td>0</td><td>up to 2</td><td>—</td><td>Handy, Auto</td><td>Carbines, submachine guns, heavy pistols and shotguns. With a short range of 10&quot; or less (a shotgun), damage up to 2d12.</td></tr><tr><td><b>Rifle</b></td><td>2d10</td><td>18"–48"</td><td>up to 1</td><td>up to 2</td><td>—</td><td>Auto</td><td>Rifles, automatic rifles and marksman rifles. Above 2d8 damage or with AP 1, no Auto.</td></tr><tr><td><b>Support weapon</b></td><td>2d10</td><td>18"–30"</td><td>up to 1</td><td>2–4</td><td>—</td><td>Handy, Auto, Suppressing, Cumbersome</td><td>Light and heavy machine guns. Always Auto 2 to 4. Above 2d8 damage or with AP 1, Cumbersome.</td></tr><tr><td><b>Heavy weapon</b></td><td>2d12</td><td>24"–48"</td><td>up to 2</td><td>up to 2</td><td>—</td><td>Auto, One per round, Cumbersome, Breach</td><td>Anti-tank launchers, anti-materiel rifles and autocannons. Cumbersome or One per round.</td></tr><tr><td><b>Launcher</b></td><td>2d12</td><td>12"–36"</td><td>up to 1</td><td>—</td><td>1–3</td><td>One per round, Cumbersome, Breach</td><td>Rocket and grenade launchers firing explosive rounds: Explosion 1 to 3, and Cumbersome or One per round.</td></tr></tbody></table></div>
+<p>Short range is the only range: there is no maximum. Beyond short range a shot takes −1, beyond double short range −2. Keyword rules are on the quick reference.</p>
+<h3>Melee weapons</h3>
+<p>Knives, blades, clubs and tools: up to 2d10, AP 1. A weapon only a legendary hero (tier 4) carries may reach 2d12, AP 2.</p>
+<h3>Armour</h3>
+<p>Armour 0 to 3 with the Sealed and Heavy keywords as they fit. Armour 3 is Heavy. The survival multiplier prices it; Sealed and Heavy cost nothing. Armour 1 is flak or a hardsuit; 2 is combat armour; 3 is powered or heavy plate.</p>
+<h3>Gear and grenades</h3>
+<p>Gear and grenades are built as renamed copies of core items: a new name and description, the same rules and the same cost. A Separatist hacking rig can be a slicer kit. The core list includes grapple lines, camouflage cloaks, stim injectors, command uplinks, motion scanners, trauma kits, breaching charges and more.</p>
+
+<h2 id="fireteams">Fireteams and forces</h2>
+<p>A fireteam's type says how many of each class it holds. Characters don't count toward these numbers. A fireteam may leave slots empty, but it must field at least half of them, and its Leader if it has one.</p>
+<div class="scroll"><table class=""><thead><tr><th scope="col">Type</th><th scope="col">Leader</th><th scope="col">Troopers</th><th scope="col">Specialists</th><th scope="col">Most models</th><th scope="col">For</th></tr></thead><tbody><tr><td><b>Line</b></td><td>0–1</td><td>2–5</td><td>0–1</td><td>6</td><td>The core of a force: riflemen with a Leader and one specialist.</td></tr><tr><td><b>Assault</b></td><td>0–1</td><td>1–3</td><td>0–2</td><td>5</td><td>Smaller, better-equipped teams: boarding, commando and assault teams.</td></tr><tr><td><b>Support</b></td><td>0–1</td><td>0–1</td><td>1–3</td><td>3</td><td>Specialists working together: marksmen, gun and launcher teams, technicians, robots and drones.</td></tr></tbody></table></div>
+<p>Characters either join one fireteam (at most one each) or act alone. Then build a force to the game size:</p>
+<div class="scroll"><table class=""><thead><tr><th scope="col">Game</th><th scope="col">Troop Value</th><th scope="col">Models</th><th scope="col">Table</th></tr></thead><tbody><tr><td><b>Patrol</b></td><td>475</td><td>About 5 to 8 a side</td><td>A 36&quot; × 36&quot; land table, or a deck (chapter 11)</td></tr><tr><td><b>Strike force</b></td><td>800</td><td>About 9 to 14 a side</td><td>A 48&quot; × 48&quot; land table</td></tr></tbody></table></div>
+
+<h2 id="example">Worked example: a Void Corsair</h2>
+<p>The sample faction is the <b>Void Corsairs</b>, salvage crews turned boarding pirates. Here is their basic rifleman, built step by step.</p>
+<ol class="steps">
+<li><b>Who is he?</b> A trained crewman, steady under fire but nothing special: tier 1. Shoot 1, Fight 1, and Physique and Nerve 1.</li>
+<li><b>What does he carry?</b> A slug rifle, built in the Kit screen as a <i>rifle</i>: 2d8 damage, 24" short range, AP 0. A boarding cutlass and a shrapnel charge (a renamed frag grenade). Rig plate armour: Armour 1, Sealed, so vacuum doesn't kill him.</li>
+<li><b>Skills:</b> Void-trained, because Corsairs live in zero-g.</li>
+<li><b>Class:</b> Trooper: the core of a fireteam.</li>
+</ol>
+<div class="scroll"><table class=""><thead><tr><th scope="col">MOV</th><th scope="col">SHT</th><th scope="col">FGT</th><th scope="col">PHY</th><th scope="col">NRV</th><th scope="col">TEC</th><th scope="col">W</th><th scope="col">SZ</th></tr></thead><tbody><tr><td>6"</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>2</td></tr></tbody></table></div>
+<p>The builder prices him as you go. His 45 Troop Value adds up like this (Shoot has no line of its own: it sets the weapon's price):</p>
+<div class="scroll"><table class="narrow"><thead><tr><th scope="col">Part</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Baseline</td><td>10</td></tr><tr><td>Physique</td><td>+2</td></tr><tr><td>Nerve</td><td>+3</td></tr><tr><td>Move</td><td>+2</td></tr><tr><td>Weapon (Slug rifle, priced at Shoot 1)</td><td>+12.5</td></tr><tr><td>Melee weapon (boarding cutlass)</td><td>+6.4</td></tr><tr><td>Grenades, gear and skills</td><td>+3.25</td></tr><tr><td>× survival (Armour 1, 1 Wound)</td><td>× 1.14</td></tr><tr><td><b>Troop Value</b></td><td><b>45</b></td></tr></tbody></table></div>
+<p>Weapons are priced by how well the troop uses them: the same rifle costs more in the hands of a Shoot 3 veteran. Armour and Wounds multiply everything, because a model that survives keeps using all its other points.</p>
+<p>The Corsairs' boarding party is their crew fireteam (a captain, three riflemen and a rotary gunner) plus a marksman character: <b>401 TV</b>, under the patrol limit of 475.</p>
+<p>You can open the whole Corsair faction in the builder: <a href="void_corsairs.ibpack.json" download>download the sample pack</a>, then use <i>Import pack</i> on the Packs screen, and look around before you start your own.</p>
+
+<h2 id="limits">What the builder can't do (yet)</h2>
+<ul>
+<li><b>New skills or keywords.</b> They are rules, so they're added to the game, not built. Ask.</li>
+<li><b>Vehicles and walkers.</b> Robots and drones are fine (make them Automated); vehicles wait for the vehicle rules.</li>
+<li><b>A solo opponent.</b> Your faction plays against another player. Running it as the game's automated enemy needs behaviour cards, which come later.</li>
+</ul>
+
+<h2 id="share">Bringing it to the table</h2>
+<ol class="steps">
+<li><b>Export the pack</b> (Packs screen) and send the file to your opponent, or copy a share link. They can import it and look over your troops before the game.</li>
+<li><b>Build the force</b> for the agreed size and <b>print</b> its cards and roster.</li>
+<li><b>Bring the quick reference.</b> Custom troops play by exactly the same rules as everyone else.</li>
+<li><b>After the game,</b> note anything that felt too strong or too weak. Prices are a first estimate for custom kit; feedback is how they improve.</li>
+</ol>
+
+<footer>Rules version 0.5.0. This page is built from the game's content files, so its numbers always match the builder and the rulebook.</footer>
+</div>
+</body>
+</html>

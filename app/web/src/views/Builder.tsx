@@ -270,7 +270,7 @@ export function Builder({ content, active = true, onPack }: { content: Content; 
   const props = pack ? { pack, content, result, onChange } : undefined
   if (!active) return null
   return <section className="builder">
-    <h2>Unit builder</h2><p>Build a faction from core kit and your own profiles. Export a pack file for a durable copy.</p>
+    <h2>Unit builder</h2><p>Build a faction from core kit and your own profiles. Export a pack file for a durable copy. New to this? Read <a href="guide/">Build your faction</a>.</p>
     <div className="builder-toolbar"><button type="button" onClick={() => importDraft(newPack(content))}>New pack</button>
       <label>Import pack<input type="file" accept=".json,application/json" onChange={async e => {
         const file = e.target.files?.[0]; if (!file) return

@@ -45,6 +45,9 @@ jobs:
       - name: Pack fixture is current and core content within the standard limits
         run: python3 tools/packs.py --check && python3 tools/packs.py --check-core > /dev/null
 
+      - name: Faction guide page is current
+        run: python3 tools/build_guide.py --check
+
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"

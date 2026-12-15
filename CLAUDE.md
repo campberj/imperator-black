@@ -32,6 +32,8 @@ python3 tools/print_campaign.py              # campaign sheets (chapter 14): sta
 python3 tools/print_campaign.py --arc docs/scenarios/arcs/<arc>/arc.yaml   # short arc sheet; print its missions with print_scenario.py
 python3 tools/troop_values.py [--calibrate]   # troop values (chapter 15); --reference after editing values or troops (C# fixture)
 python3 tools/print_builder.py               # troop builder worksheet and cost tables
+python3 tools/packs.py docs/packs/<pack>.yaml   # check and price a pack; --reference after editing building.yaml, values or sample packs
+python3 tools/build_guide.py                 # "Build your faction" page (app/web/public/guide): after content, sample pack or quick reference changes
 python3 tools/layout_reference.py            # after editing layouts.yaml: reference stats for the C# deck generator's tests
 dotnet build app/Imperator.slnx
 dotnet test app/Imperator.slnx                                         # xUnit; must pass
