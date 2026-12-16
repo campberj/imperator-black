@@ -78,11 +78,14 @@ gear:
   stim_injector:    { cost: 2 }
   command_uplink:   { cost: 2 }
   motion_scanner:   { cost: 3 }
+  s78_granatwerfer: { cost: 3.5, per: shoot }   # a grenade launcher that also fires smoke and flares
+  s78_sprengladung: { cost: 4 }       # a breaching charge that also breaks bunker walls
 grenades:
   frag:              { cost: 1.5, per: physique }
   flashbang:         { cost: 1.5, per: physique }
   smoke:             { cost: 1 }
   thermal_detonator: { cost: 3, per: physique }
+  s78_leuchtgranate: { cost: 1 }
 
 # Skills: cost per level; "per" scales by an attribute's multiplier. Skills granted by gear are paid by the gear.
 skills:

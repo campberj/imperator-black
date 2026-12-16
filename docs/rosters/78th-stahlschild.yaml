@@ -1,0 +1,123 @@
+# Named-soldier roster (chapter 14) for the 78th Sturm Battalion's Squad 2 "Stahlschild".
+# Converted from the Feuertaufe campaign (Five Parsecs: Tactics with Independent Action house rules), current through Mission 5.
+# Profiles are the 78th troops in content/troops.yaml; each soldier's own differences are advances.
+# Checked by tools/validate_content.py; printed by: python3 tools/print_campaign.py --roster docs/rosters/78th-stahlschild.yaml
+kind: roster
+id: 78th-stahlschild
+name: Squad 2 "Stahlschild"
+faction: sturm78
+unit: 1st Company "Eisenklinge", 78th Sturm Battalion
+campaign: Feuertaufe, Bargos (Kastor Fringe)
+as_of: "After Mission 5 \"Funkstille\" (2426.04.13). Mission 6 \"Stille Post\" is issued; its result is not recorded here."
+conversion:
+  - "Upgrades bought with Five Parsecs XP are advances: Combat +2 is +1 Shoot, Toughness 4 is +1 Physique, Speed 5\" is +1\" Move."
+  - "XP is 5 for each advance already taken, plus the XP each soldier had banked. A soldier whose XP has passed a multiple of 5 without the advance has one due: roll it on the chapter 14 advance table before the next mission."
+  - "The Valor Cross 2nd Class is a citation (chapter 14), and its honour token an Ehrenmarke (doctrine). Wound badges and combat clasps stay on the coat, not the card."
+  - "No one is out: Lask returns from the aid station for Mission 6, and the equipment damaged at Funkstille is repaired."
+
+fireteams:
+  - name: Squad 2 "Stahlschild"
+    team: s78_grenadier_squad
+    soldiers:
+      - name: Uffz. Werner Lask
+        troop: s78_unteroffizier
+        rank: regular
+        xp: 8
+        advances: []
+        advances_due: 1
+        citations: 0
+        ehrenmarken: 0
+        injuries: "Down twice (Missions 1 and 4); none lasting"
+        out: 0
+        notes: "Squad leader, promoted eight months ago. Missed Funkstille in the aid station; back for Mission 6. Plasmapistole, Grabenkeule."
+      - name: Gefr. Emil Hartung
+        troop: s78_mg_gunner
+        rank: regular
+        xp: 6
+        advances: ["+1 Shoot (2)"]
+        advances_due: 0
+        citations: 0
+        ehrenmarken: 0
+        injuries: ""
+        out: 0
+        notes: "Laser-MG M.40. From Heavy Weapon Section Alpha. Led the squad at Funkstille: second in command."
+      - name: Gren. Karl Brandt
+        troop: s78_grenadier
+        rank: regular
+        xp: 9
+        advances: ["+1 Physique (2)"]
+        advances_due: 0
+        citations: 0
+        ehrenmarken: 0
+        injuries: "Down at Nachtwache and Funkstille; none lasting"
+        out: 0
+        notes: "Lasgewehr. At every engagement; gets back up."
+      - name: Gren. Anton Weiss
+        troop: s78_grenadier
+        rank: regular
+        xp: 5
+        advances: []
+        advances_due: 1
+        citations: 0
+        ehrenmarken: 0
+        injuries: "Crippled at First Watch (recovered); Down at Funkstille"
+        out: 0
+        notes: "Lasgewehr. Works as a pair with Hartung."
+      - name: "Gren. Felix Roth, \"Laternenmann\""
+        troop: s78_werfer
+        rank: regular
+        xp: 13
+        advances: ["+1 Shoot (2)"]
+        advances_due: 1
+        citations: 1
+        ehrenmarken: 1
+        injuries: "Down at Nachtwache and Funkstille; none lasting"
+        out: 0
+        notes: "Granatwerfer. Valor Cross 2nd Class (Nachtwache)."
+      - name: Gren. Dieter Vogel
+        troop: s78_grenadier
+        weapon: s78_schrotflinte
+        rank: regular
+        xp: 15
+        advances: ["+1\" Move (7\")", "+1 Physique (2)"]
+        advances_due: 1
+        citations: 1
+        ehrenmarken: 1
+        injuries: "Down at Nachtwache; none lasting"
+        out: 0
+        notes: "Schrotflinte. Valor Cross 2nd Class (Umschlagplatz). Killed Mateusz Dragan at Funkstille. Brother of Stefan Vogel, Eisenfaust."
+
+  - name: Aid and technical section (attached)
+    team: s78_aid_section
+    soldiers:
+      - name: San. Ilse Kerner
+        troop: s78_sanitaeter
+        rank: regular
+        xp: 3
+        advances: []
+        advances_due: 0
+        citations: 0
+        ehrenmarken: 0
+        injuries: ""
+        out: 0
+        notes: "Company aid section, attached 2426.04.07. Fires only in self-defence (6\") by the squad's practice."
+      - name: Feldmech. Hanne Vossberg
+        troop: s78_feldmechaniker
+        rank: regular
+        xp: 3
+        advances: []
+        advances_due: 0
+        citations: 0
+        ehrenmarken: 0
+        injuries: ""
+        out: 0
+        notes: "Battalion technical section. Keeps the MG and launcher running; saved two data blocks at Funkstille. Carries the Tracer for Mission 6."
+
+  - name: Squad 3 "Eisenfaust" (not yet fielded)
+    team: s78_autocannon_squad
+    soldiers:
+      - { name: Uffz. Klaus Hoffman, troop: s78_unteroffizier, rank: regular, xp: 0, advances: [], advances_due: 0, citations: 0, ehrenmarken: 0, injuries: "", out: 0, notes: "Urban room-clearing expert; distrusts mercenaries, respects competence." }
+      - { name: Hans Muller, troop: s78_autokanonier, rank: regular, xp: 0, advances: [], advances_due: 0, citations: 0, ehrenmarken: 0, injuries: "", out: 0, notes: "Autokanone. Fearless." }
+      - { name: Stefan Vogel, troop: s78_grenadier, rank: regular, xp: 0, advances: [], advances_due: 0, citations: 0, ehrenmarken: 0, injuries: "", out: 0, notes: "The squad's cautious precision shooter: take Marksman when his first skill advance comes." }
+      - { name: Lukas Becker, troop: s78_grenadier, weapon: s78_schrotflinte, rank: regular, xp: 0, advances: [], advances_due: 0, citations: 0, ehrenmarken: 0, injuries: "", out: 0, notes: "Schrotflinte and breaching charge: the squad's breacher." }
+      - { name: Niklas Weber, troop: s78_grenadier, rank: regular, xp: 0, advances: [], advances_due: 0, citations: 0, ehrenmarken: 0, injuries: "", out: 0, notes: "Youngest rifleman." }

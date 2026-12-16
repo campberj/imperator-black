@@ -59,6 +59,17 @@ ranged:
   - { id: dsd1_cannon, faction: separatist, name: Heavy blaster cannon,     damage: 2d12, short_range: 30, ap: 1, keywords: [] }
   - { id: dt12,        faction: separatist, name: DT-12 heavy blaster pistol, damage: 2d8, short_range: 12, ap: 0, keywords: [handy] }
 
+  # 78th Sturm Battalion (faction: sturm78). Themed names from the Feuertaufe campaign; listed with the 78th in chapter 9.
+  - { id: s78_lasgewehr,   faction: sturm78, name: Lasgewehr M.38,        damage: 2d8,  short_range: 30, ap: 0, keywords: [] }
+  - { id: s78_laspistole,  faction: sturm78, name: Laspistole,            damage: 2d6,  short_range: 8,  ap: 0, keywords: [handy] }
+  - { id: s78_plasmapistole, faction: sturm78, name: Plasmapistole,       damage: 2d10, short_range: 10, ap: 0, keywords: [handy] }
+  - { id: s78_schrotflinte, faction: sturm78, name: Schrotflinte,         damage: 2d12, short_range: 10, ap: 0, keywords: [handy], range_penalty: [-2, -3] }
+  - { id: s78_hochenergie, faction: sturm78, name: Hochenergie-Lasgewehr, damage: 2d8,  short_range: 24, ap: 1, keywords: [] }
+  - { id: s78_plasmagewehr, faction: sturm78, name: Plasmagewehr,         damage: 2d10, short_range: 24, ap: 1, keywords: [] }
+  - { id: s78_scharfschuetzengewehr, faction: sturm78, name: Scharfschützengewehr, damage: 2d10, short_range: 48, ap: 0, keywords: [] }
+  - { id: s78_laser_mg,    faction: sturm78, name: Laser-MG M.40,         damage: 2d8,  short_range: 30, ap: 0, auto: 3, keywords: [auto, suppressing] }
+  - { id: s78_autokanone,  faction: sturm78, name: Autokanone,            damage: 2d10, short_range: 30, ap: 1, auto: 2, keywords: [auto, cumbersome] }
+
 melee:
   - { id: unarmed,       name: "Unarmed / weapon butt",      damage: 2d4, ap: 0 }
   - { id: knife,         name: "Knife or bayonet",           damage: 2d8, ap: 0 }
@@ -67,6 +78,8 @@ melee:
   - { id: lightsaber,    faction: republic, name: Lightsaber, damage: 2d12, ap: 2 }
   - { id: electrostaff,  faction: separatist, name: Electrostaff, damage: 2d10, ap: 1 }
   - { id: vibrosword,    faction: separatist, name: Vibrosword,   damage: 2d10, ap: 1 }
+  - { id: s78_grabenkeule, faction: sturm78, name: Grabenkeule (trench club), damage: 2d10, ap: 0 }
+  - { id: s78_saebel,      faction: sturm78, name: Offizierssäbel,       damage: 2d10, ap: 1 }
 
 # Thrown weapons use the Throw action. throw_range: short range in inches.
 thrown:
@@ -97,6 +110,14 @@ thrown:
     damage: 2d10
     ap: 0
     keywords: [explosion, confined_bonus]
+
+  - id: s78_leuchtgranate
+    faction: sturm78
+    name: Leuchtgranate (flare)
+    throw_range: 8
+    blast_radius: 6
+    effect: "Lights the area: no darkness penalty for shots at models within 6\" of the point, until the end of the next round"
+    keywords: []
 
 demolitions:
   - id: breaching_charge

@@ -961,6 +961,35 @@
       "dsd1_cannon": [],
       "dt12": [
         "carbine"
+      ],
+      "s78_lasgewehr": [
+        "rifle"
+      ],
+      "s78_laspistole": [
+        "sidearm",
+        "carbine"
+      ],
+      "s78_plasmapistole": [
+        "carbine"
+      ],
+      "s78_schrotflinte": [
+        "carbine"
+      ],
+      "s78_hochenergie": [
+        "rifle"
+      ],
+      "s78_plasmagewehr": [
+        "rifle"
+      ],
+      "s78_scharfschuetzengewehr": [
+        "rifle"
+      ],
+      "s78_laser_mg": [
+        "support"
+      ],
+      "s78_autokanone": [
+        "support",
+        "heavy"
       ]
     }
   }

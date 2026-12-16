@@ -130,3 +130,14 @@ gear:
     text: "At the start of each round, the carrier may reveal one enemy blind (chapter 16) or contact (chapter 10) within 12\", in line of sight or not."
     grants_skills: {}
     status: proposed
+  # 78th Sturm Battalion.
+  - id: s78_granatwerfer
+    name: Granatwerfer
+    text: "The carrier may Throw its frag and smoke grenades using Shoot instead of Physique, with a throw range of 18\". It also fires flare rounds without using a grenade slot: until the end of the next round, no darkness penalty for shots at models within 6\" of the point. Its Throws are fired (chapter 6: a natural 2 is a dud), Very loud, and count as Shoot actions for reactions."
+    grants_skills: {}
+    status: proposed
+  - id: s78_sprengladung
+    name: Sprengladung (demolition charge)
+    text: "One charge. As a breaching charge (chapter 6), but it also destroys a section of bunker or reinforced wall, or opens a firing slit into a doorway-sized gap (chapter 12). Very loud."
+    grants_skills: {}
+    status: proposed

@@ -84,6 +84,13 @@ The proof-of-concept campaign starts with the **Boarding element**: one VAT fire
 | Support team | Support | 1× Anti-armour Trooper, 1× Specialist, 1× Marksman | An anti-armour trooper, a specialist and a marksman, attached to a squad. |
 | Assault squad | Line | 4× Assault Trooper | Four assault troopers for close work. |
 | Heavy infantry squad | Line | 1× Heavy Infantry Sergeant, 4× Heavy Infantry | A sergeant and four power-armoured heavy infantry: five elite models. |
+| 78th grenadier squad | Line | 1× Unteroffizier, 3× Grenadier, 1× Werfergrenadier, 1× MG Gunner | An Unteroffizier, three Grenadiers, a Werfergrenadier and a Laser-MG gunner (Squad 2 "Stahlschild"). |
+| 78th autocannon squad | Line | 1× Unteroffizier, 3× Grenadier, 1× Autocannon Gunner | An Unteroffizier, three Grenadiers and an autocannon gunner (Squad 3 "Eisenfaust"). |
+| Aid and technical section | Support | 1× Sanitäter, 1× Feldmechaniker | A Sanitäter and a Feldmechaniker attached from company and battalion: they keep the squad alive and its weapons working. |
+| Pionier squad | Assault | 1× Unteroffizier, 3× Pionier | An Unteroffizier and three Pioniere with shotguns and demolition charges: they open bunkers and wire. |
+| Sturmgrenadier squad | Line | 1× Sturmgrenadier Feldwebel, 4× Sturmgrenadier | A Feldwebel and four Sturmgrenadiers in carapace with high-energy lasguns or plasma: the battalion's shock troops. |
+| Scharfschützen pair | Support | 2× Scharfschütze | Two snipers in camouflage cloaks, for overwatch over open ground. |
+| Command section | Support | 1× Funker, 1× Sanitäter | A Funker and a Sanitäter; a Leutnant or General Klaus joins it as a character and calls the guns through the Funker. |
 <!-- /table -->
 
 ## Task Force Boone
@@ -129,6 +136,8 @@ Gear marked **Proposed** adds a rule that is new in this version; it is in play 
 | Stim injector | One use. As an action, the carrier, or a friendly model in base contact that is not Down, removes one Wounded marker. | **Proposed** |
 | Command uplink | For Rally, a friendly model within 6" of the carrier counts as within 6" and in line of sight of any friendly Leader within 12" of the carrier. | **Proposed** |
 | Motion scanner | At the start of each round, the carrier may reveal one enemy blind (chapter 16) or contact (chapter 10) within 12", in line of sight or not. | **Proposed** |
+| Granatwerfer | The carrier may Throw its frag and smoke grenades using Shoot instead of Physique, with a throw range of 18". It also fires flare rounds without using a grenade slot: until the end of the next round, no darkness penalty for shots at models within 6" of the point. Its Throws are fired (chapter 6: a natural 2 is a dud), Very loud, and count as Shoot actions for reactions. | **Proposed** |
+| Sprengladung (demolition charge) | One charge. As a breaching charge (chapter 6), but it also destroys a section of bunker or reinforced wall, or opens a firing slit into a doorway-sized gap (chapter 12). Very loud. | **Proposed** |
 <!-- /table -->
 
 ## Skills
@@ -460,6 +469,76 @@ Hankou Advanced Maritime Systems' security force, mostly recently retired PNLAN 
 <!-- /table -->
 
 Teams are in the tables of organisation above. Cards are printed in `docs/print/ImperatorBlack_near-present-cards.pdf`.
+
+## 78th Sturm Battalion
+
+Profiles for **Valour Korps** (The Makers Cult) and **Death Korps of Krieg** miniatures as the 78th Sturm Battalion: siege infantry from the fortress-moon Eisenwald, serving on the colony world Bargos. They come from RJ's *Feuertaufe* campaign (Squad 2 "Stahlschild", 1st Company), first played in Five Parsecs: Tactics. Infantry are drilled and valued, not spent: the battalion fights by small-unit initiative and combined arms.
+
+They use the Shoot scale in chapter 1. Grenadiers, gunners and Pioniere are trained military (1); Sturmgrenadiers, snipers and the Leutnant are professionals (2); General Klaus is elite (3). Soldiers who have proved themselves reach Shoot 2 through advances (chapter 14), not on their profile. The Sanitäter and the Feldmechaniker are attached specialists, not riflemen (Shoot 0).
+
+**Conversion notes** (from the campaign's Five Parsecs: Tactics profiles, used with its Independent Action house rules). The Military profile becomes Shoot 1, Fight 1, Nerve 1; Move stays at 6" (the campaign's 4" × 1.5). Combat Skill +2 becomes Shoot 2; Toughness 4 becomes Physique 2; the Sergeant's second Kill Point becomes Fight 2 and Nerve 2 with *Leader*; Savvy +2 becomes Tech 2. The 78th armoury keeps its names on core weapon classes: the Lasgewehr is a rifle, the Laser-MG an LMG, the Schrotflinte a shotgun; the Plasmapistole hits hard at short range but, as a pistol, has no AP. The Grabenkeule's stun and the shotgun's Critical trait are not carried over. Upgrades the campaign's soldiers bought with XP become advances on the roster, not new profiles: see [Stahlschild's roster](../docs/rosters/78th-stahlschild.yaml). The four Steel Lions faction rules and the campaign's honour tokens become **doctrines**, below. Cavalry, mortars, flamers and field guns wait for vehicle, indirect-fire and flame rules after the proof of concept.
+
+**Doctrines** are rules every troop of the faction follows (decision 7.18). They are proposed: none has been played in Imperator Black. A doctrine that names a Leader means a model with the *Leader* skill.
+
+<!-- table:doctrines.sturm78 -->
+| Doctrine | Effect | Status |
+|---|---|---|
+| **Iron discipline** | +1 to breaking tests. A 78th model that fails one Moves to the nearest cover out of enemy line of sight, never toward its entry point, and never flees. | **Proposed** |
+| **Siege veterans** | +1 to close combat exchange rolls while the model is in a building, bunker, crater, ditch or trench (chapter 12). | **Proposed** |
+| **Fire mission (Artilleriefeuerauftrag)** | On land, once per mission: a 78th Leader, or a model with a command uplink, calls battalion guns as an action (Very loud). Name a point it can see. At the end of the next round, roll a die: on a 1 or 2 the shells land d6" from the point, in the direction the die's tip points. Every model within 4" of where they land, friend or foe, takes 2d10 damage, AP 1 (one roll, as an explosion), and every model within 8" gains 1 Suppression. Walls do not block it, but a model inside a bunker is unharmed. | **Proposed** |
+| **Redemption through sacrifice** | Once per mission, at the start of a 78th model's activation: for this activation it ignores Pinned and gets +2 to Shoot and close combat tests. At the end of the activation it gains 2 Suppression. | **Proposed** |
+| **Ehrenmarken (campaign)** | Each time a 78th soldier earns the citation (chapter 14), it also gains an Ehrenmarke, an honour token. Spend one to reroll one die that soldier rolled, including an injury roll. Ehrenmarken are kept until spent. | **Proposed** |
+<!-- /table -->
+
+<!-- table:troops.sturm78 -->
+| Troop | Rank, class | MOV | SHT | FGT | PHY | NRV | TEC | W | SZ | Armour | Weapon | Kit | Skills |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Unteroffizier** | Regular leader | 6" | 1 | 2 | 1 | 2 | 0 | 1 | 2 | Flak (1) | Plasmapistole / Lasgewehr M.38 / Schrotflinte | Grabenkeule (trench club), Frag grenade, Smoke grenade | Leader |
+| **Grenadier** | Regular trooper | 6" | 1 | 1 | 1 | 1 | 0 | 1 | 2 | Flak (1) | Lasgewehr M.38 / Schrotflinte | Knife or bayonet, Frag grenade; option: Breaching charge | — |
+| **Werfergrenadier** | Regular trooper | 6" | 1 | 1 | 1 | 1 | 0 | 1 | 2 | Flak (1) | Laspistole | Knife or bayonet, Frag grenade, Smoke grenade, Granatwerfer | — |
+| **MG Gunner** | Regular specialist | 6" | 1 | 1 | 2 | 1 | 0 | 1 | 2 | Flak (1) | Laser-MG M.40 | Knife or bayonet, Frag grenade | — |
+| **Autocannon Gunner** | Regular specialist | 5" | 1 | 1 | 2 | 1 | 0 | 1 | 2 | Flak (1) | Autokanone | Knife or bayonet, Frag grenade | — |
+| **Sanitäter** | Regular specialist | 6" | 0 | 0 | 1 | 1 | 2 | 1 | 2 | Flak (1) | Laspistole | Unarmed / weapon butt, Trauma kit | — |
+| **Feldmechaniker** | Regular specialist | 6" | 0 | 1 | 1 | 1 | 2 | 1 | 2 | Flak (1) | — | Breaching tool or heavy blade, Breaching tool, Hacking rig | — |
+| **Funker** | Regular specialist | 6" | 1 | 1 | 1 | 1 | 1 | 1 | 2 | Flak (1) | Lasgewehr M.38 | Knife or bayonet, Frag grenade, Command uplink | — |
+| **Pionier** | Regular trooper | 6" | 1 | 1 | 2 | 1 | 1 | 1 | 2 | Flak (1) | Schrotflinte / Lasgewehr M.38 | Breaching tool or heavy blade, Frag grenade, Smoke grenade, Sprengladung (demolition charge) | — |
+| **Scharfschütze** | Veteran specialist | 6" | 2 | 1 | 1 | 2 | 0 | 1 | 2 | Flak (1) | Scharfschützengewehr | Knife or bayonet, Camouflage cloak | Marksman 1 |
+| **Sturmgrenadier Feldwebel** | Veteran leader | 6" | 2 | 2 | 1 | 3 | 0 | 1 | 2 | Composite plate (2) | Hochenergie-Lasgewehr / Plasmapistole | Grabenkeule (trench club), Frag grenade, Smoke grenade | Leader |
+| **Sturmgrenadier** | Veteran trooper | 6" | 2 | 2 | 1 | 2 | 0 | 1 | 2 | Composite plate (2) | Hochenergie-Lasgewehr / Plasmagewehr | Knife or bayonet, Frag grenade, Smoke grenade | — |
+| **Leutnant** | Veteran character | 6" | 2 | 2 | 1 | 3 | 0 | 1 | 2 | Flak (1) | Plasmapistole / Laspistole | Offizierssäbel, Frag grenade | Leader |
+| **General Klaus** | Elite character | 6" | 3 | 2 | 2 | 4 | 1 | 2 | 2 | Composite plate (2) | Plasmapistole | Offizierssäbel, Frag grenade, Command uplink | Leader |
+<!-- /table -->
+
+### 78th weapons and armour
+
+The 78th wear flak (Armour 1) over their greatcoats; Sturmgrenadiers and the General wear composite carapace (2). Bayonets are knives. Their grenades are the core frag and smoke, plus flares.
+
+<!-- table:kit.sturm78 -->
+| Weapon | Damage | Short range | Beyond / double | AP | Keywords |
+|---|---|---|---|---|---|
+| Lasgewehr M.38 | 2d8 | 30" | -1 / -2 | 0 | — |
+| Laspistole | 2d6 | 8" | -1 / -2 | 0 | Handy |
+| Plasmapistole | 2d10 | 10" | -1 / -2 | 0 | Handy |
+| Schrotflinte | 2d12 | 10" | -2 / -3 | 0 | Handy |
+| Hochenergie-Lasgewehr | 2d8 | 24" | -1 / -2 | 1 | — |
+| Plasmagewehr | 2d10 | 24" | -1 / -2 | 1 | — |
+| Scharfschützengewehr | 2d10 | 48" | -1 / -2 | 0 | — |
+| Laser-MG M.40 | 2d8 | 30" | -1 / -2 | 0 | Auto 3, Suppressing |
+| Autokanone | 2d10 | 30" | -1 / -2 | 1 | Auto 2, Cumbersome |
+
+| Melee weapon | Damage | AP |
+|---|---|---|
+| Grabenkeule (trench club) | 2d10 | 0 |
+| Offizierssäbel | 2d10 | 1 |
+
+| Grenade | Throw range | Radius | Damage / effect |
+|---|---|---|---|
+| Leuchtgranate (flare) | 8" | 6" | Lights the area: no darkness penalty for shots at models within 6" of the point, until the end of the next round |
+<!-- /table -->
+
+**Gear.** *Granatwerfer* (Werfergrenadier) and *Sprengladung* (Pioniere) are in the gear table above. The Sanitäter carries a trauma kit (the *Sanitätstasche*), the Feldmechaniker a breaching tool (the *Schlagbohrer*, an impact drill) and a hacking rig, the Funker a command uplink.
+
+The 78th's fireteams are in the tables of organisation above: the **grenadier squad** is Stahlschild's organisation, the **autocannon squad** Eisenfaust's. Cards, with a doctrine card and a fireteam card first, are printed in `docs/print/ImperatorBlack_78th-sturm-cards.pdf`. The Valour Korps range beyond the campaign's squads (Pioniere, Sturmgrenadiers, snipers, the command section and General Klaus) is statted from the range as a whole: field only what you own.
 
 ## Generic forces
 

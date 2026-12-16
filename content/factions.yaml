@@ -43,6 +43,32 @@ factions:
     name: Separatist Alliance
     side: enemy
     summary: "The Confederacy of Independent Systems' droid army: battle droids by the hundred, droidekas, commando droids and MagnaGuards, run by tactical droids and General Grievous."
+  - id: sturm78
+    name: 78th Sturm Battalion
+    side: player
+    summary: "Siege infantry in greatcoats and gas masks, raised on the fortress-moon Eisenwald and serving on Bargos: drilled grenadier squads with a laser MG or autocannon, pioneers, assault grenadiers and snipers. Infantry are trained and valued, not spent."
+    # Faction doctrines (decision 7.18): rules every troop of the faction follows. Proposed: not yet played in Imperator Black.
+    doctrines:
+      - id: iron_discipline
+        name: Iron discipline
+        status: proposed
+        text: "+1 to breaking tests. A 78th model that fails one Moves to the nearest cover out of enemy line of sight, never toward its entry point, and never flees."
+      - id: siege_veterans
+        name: Siege veterans
+        status: proposed
+        text: "+1 to close combat exchange rolls while the model is in a building, bunker, crater, ditch or trench (chapter 12)."
+      - id: fire_mission
+        name: Fire mission (Artilleriefeuerauftrag)
+        status: proposed
+        text: "On land, once per mission: a 78th Leader, or a model with a command uplink, calls battalion guns as an action (Very loud). Name a point it can see. At the end of the next round, roll a die: on a 1 or 2 the shells land d6\" from the point, in the direction the die's tip points. Every model within 4\" of where they land, friend or foe, takes 2d10 damage, AP 1 (one roll, as an explosion), and every model within 8\" gains 1 Suppression. Walls do not block it, but a model inside a bunker is unharmed."
+      - id: redemption
+        name: Redemption through sacrifice
+        status: proposed
+        text: "Once per mission, at the start of a 78th model's activation: for this activation it ignores Pinned and gets +2 to Shoot and close combat tests. At the end of the activation it gains 2 Suppression."
+      - id: ehrenmarken
+        name: Ehrenmarken (campaign)
+        status: proposed
+        text: "Each time a 78th soldier earns the citation (chapter 14), it also gains an Ehrenmarke, an honour token. Spend one to reroll one die that soldier rolled, including an injury roll. Ehrenmarken are kept until spent."
 
 # composition: troop id and count. alternatives: other troop ids the generator may swap in.
 elements:
