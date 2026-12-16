@@ -372,6 +372,62 @@
     "sep_dsd1": {
       "tv": 138,
       "requisition": 11
+    },
+    "s78_unteroffizier": {
+      "tv": 60,
+      "requisition": 5
+    },
+    "s78_grenadier": {
+      "tv": 42,
+      "requisition": 4
+    },
+    "s78_werfer": {
+      "tv": 41,
+      "requisition": 4
+    },
+    "s78_mg_gunner": {
+      "tv": 67,
+      "requisition": 6
+    },
+    "s78_autokanonier": {
+      "tv": 60,
+      "requisition": 5
+    },
+    "s78_sanitaeter": {
+      "tv": 32,
+      "requisition": 3
+    },
+    "s78_feldmechaniker": {
+      "tv": 35,
+      "requisition": 3
+    },
+    "s78_funker": {
+      "tv": 45,
+      "requisition": 4
+    },
+    "s78_pionier": {
+      "tv": 61,
+      "requisition": 5
+    },
+    "s78_scharfschuetze": {
+      "tv": 65,
+      "requisition": 5
+    },
+    "s78_sturm_feldwebel": {
+      "tv": 86,
+      "requisition": 7
+    },
+    "s78_sturmgrenadier": {
+      "tv": 70,
+      "requisition": 6
+    },
+    "s78_leutnant": {
+      "tv": 71,
+      "requisition": 6
+    },
+    "s78_general_klaus": {
+      "tv": 119,
+      "requisition": 10
     }
   },
   "weapon_base": {
@@ -413,7 +469,16 @@
     "b2_rocket": 16.8,
     "droideka_cannons": 21.1,
     "dsd1_cannon": 16.9,
-    "dt12": 7.3
+    "dt12": 7.3,
+    "s78_lasgewehr": 8.3,
+    "s78_laspistole": 3.8,
+    "s78_plasmapistole": 10.1,
+    "s78_schrotflinte": 12.7,
+    "s78_hochenergie": 10.4,
+    "s78_plasmagewehr": 13.7,
+    "s78_scharfschuetzengewehr": 12.6,
+    "s78_laser_mg": 21.1,
+    "s78_autokanone": 18.7
   },
   "melee_base": {
     "unarmed": 1.0,
@@ -422,7 +487,9 @@
     "combat_blade": 5.2,
     "lightsaber": 6.8,
     "electrostaff": 5.2,
-    "vibrosword": 5.2
+    "vibrosword": 5.2,
+    "s78_grabenkeule": 4.3,
+    "s78_saebel": 5.2
   },
   "survival": {
     "0,1": 1.0,

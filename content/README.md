@@ -24,7 +24,7 @@ The .NET loader (`ContentSet.Parse` in `app/src/Imperator.Core`) runs the same c
 | `skills.yaml` | `skills` | Model skills, with per-level rules text and status |
 | `gear.yaml` | `gear` | Equipment: rules text, skills granted, status (`settled` or `proposed`) |
 | `troops.yaml` | `troops` | Troop types: one profile per kind of soldier, for every faction |
-| `factions.yaml` | `factions`, `elements`, `threat_tiers` | Factions; enemy elements (troop compositions, tier, behavior); threat tiers |
+| `factions.yaml` | `factions`, `elements`, `threat_tiers` | Factions (with optional `doctrines`: id, name, status, text; decision 7.18); enemy elements (troop compositions, tier, behavior); threat tiers |
 | `rosters.yaml` | `fireteam_types`, `classes`, `teams`, `starting_forces` | Fireteam types and troop classes, standard player fireteams, and the PoC starting force |
 | `layouts.yaml` | `tiles`, `vessel_roll`, d6 tables, `rooms`, `small_rooms`, `vessels`, `hazards` | Ship and station deck layouts (rules chapter 11) |
 | `terrain.yaml` | `types`, `height`, `noise`, `conditions`, `environments`, `environment_roll`, `boards` | Land terrain and table setup (rules chapter 12) |

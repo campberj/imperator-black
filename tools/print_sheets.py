@@ -51,6 +51,7 @@ FACTION_COLOUR = {
     "hankou": colors.HexColor("#6e3b3b"),
     "generic": colors.HexColor("#4a5a3a"),
     "separatist": colors.HexColor("#5a3f6b"),
+    "sturm78": colors.HexColor("#4a3f36"),
 }
 
 by_id = lambda section: {x["id"]: x for x in section}
@@ -261,23 +262,63 @@ def cut_marks(c):
         c.line(letter[0] - 0.1 * inch, y, letter[0] - MARGIN_X + 0.08 * inch, y)
 
 
+def faction_card_drawers(fac_id):
+    """Faction reference cards, printed before the troops: doctrines (decision 7.18) and standard fireteams.
+    Only factions with doctrines get them."""
+    fac = FACTIONS[fac_id]
+    docs = fac.get("doctrines", [])
+    if not docs:
+        return []
+    colour = FACTION_COLOUR[fac_id]
+    drawers, chunk, size = [], [], 0
+    for d in docs:   # fill each card to about 850 characters of rules text
+        if chunk and size + len(d["text"]) > 850:
+            drawers.append(chunk)
+            chunk, size = [], 0
+        chunk.append(d)
+        size += len(d["text"])
+    drawers.append(chunk)
+    out = []
+    for i, chunk in enumerate(drawers, 1):
+        flow = []
+        for d in chunk:
+            tag = " <font color='#8a5a12'>[proposed]</font>" if d["status"] == "proposed" else ""
+            flow += [Paragraph(f"{d['name']}{tag}", S_HEAD), Paragraph(d["text"], S_BODY), Spacer(1, 3)]
+        title = "Doctrines" + (f" ({i}/{len(drawers)})" if len(drawers) > 1 else "")
+        out.append(lambda c, x, y, t=title, f=flow: text_card(c, x, y, t, f"{fac['name']}  ·  every troop of the faction",
+                                                             f, colour, "chapter 9"))
+    names = {t["id"]: t["name"] for t in C["troops"]["troops"]}
+    types = {t["id"]: t["name"] for t in C["rosters"]["fireteam_types"]}
+    flow = []
+    for tm in C["rosters"]["teams"]:
+        if tm["faction"] != fac_id:
+            continue
+        models = ", ".join(f'{s["count"]}× {names[s["troop"]]}' for s in tm["slots"])
+        flow += [Paragraph(f"<b>{tm['name']}</b> ({types[tm['type']]})", S_BODY), Paragraph(models, S_SMALL), Spacer(1, 2)]
+    if flow:
+        out.append(lambda c, x, y, f=flow: text_card(c, x, y, "Fireteams", f"{fac['name']}  ·  standard fireteams", f, colour, "chapter 9"))
+    return out
+
+
 def unit_cards(factions=("tfb", "freespace", "contractor", "un", "directorate"), name="unit-cards.pdf"):
     order = list(factions)
     troops = sorted([t for t in C["troops"]["troops"] if t["faction"] in order], key=lambda t: order.index(t["faction"]))
+    drawers = [d for f in order for d in faction_card_drawers(f)]
+    drawers += [lambda c, x, y, t=t: draw_card(c, x, y, t) for t in troops]
     path = OUT / (PREFIX + name)
     c = canvas.Canvas(str(path), pagesize=letter)
     c.setTitle("Imperator Black — Unit Cards")
     c.setAuthor("Imperator Black")
     slots = [(MARGIN_X, MARGIN_Y + CARD_H), (MARGIN_X + CARD_W, MARGIN_Y + CARD_H), (MARGIN_X, MARGIN_Y), (MARGIN_X + CARD_W, MARGIN_Y)]
-    for i, t in enumerate(troops):
+    for i, draw in enumerate(drawers):
         if i and i % 4 == 0:
             c.showPage()
         if i % 4 == 0:
             cut_marks(c)
         x, y = slots[i % 4]
-        draw_card(c, x, y, t)
+        draw(c, x, y)
     c.save()
-    return path, len(troops)
+    return path, len(drawers)
 
 
 # ---------------------------------------------------------------- behavior cards (chapter 10)
@@ -736,6 +777,8 @@ if __name__ == "__main__":
     p, n = unit_cards(("anchorage", "hankou"), "near-present-cards.pdf")
     print(f"Wrote {p.relative_to(ROOT)} ({n} cards)")
     p, n = unit_cards(("generic",), "generic-cards.pdf")
+    print(f"Wrote {p.relative_to(ROOT)} ({n} cards)")
+    p, n = unit_cards(("sturm78",), "78th-sturm-cards.pdf")
     print(f"Wrote {p.relative_to(ROOT)} ({n} cards)")
     print(f"Wrote {quick_reference().relative_to(ROOT)}")
     p, n = behavior_cards()

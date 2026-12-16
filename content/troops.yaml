@@ -1460,3 +1460,222 @@ troops:
     gear: []
     skills: { automated: 1, self_destruct: 1 }
     miniatures: "Star Wars: Legion DSD1 Dwarf Spider Droid"
+
+  # 78th Sturm Battalion (faction: sturm78). Valour Korps or Death Korps of Krieg miniatures; the Feuertaufe campaign's squads.
+  # Grenadiers are trained military (Shoot 1); veterans reach 2 through advances. Listed with the 78th in chapter 9.
+  - id: s78_unteroffizier
+    faction: sturm78
+    name: Unteroffizier
+    role: Squad leader
+    class: leader
+    rank: regular
+    stats: { move: 6, shoot: 1, fight: 2, physique: 1, nerve: 2, tech: 0, wounds: 1, size: 2 }
+    armour: flak
+    weapon: s78_plasmapistole
+    weapon_options: [s78_lasgewehr, s78_schrotflinte]
+    melee: s78_grabenkeule
+    grenades: [frag, smoke]
+    gear: []
+    skills: { leader: 1 }
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: squad sergeant"
+
+  - id: s78_grenadier
+    faction: sturm78
+    name: Grenadier
+    role: Rifleman
+    class: trooper
+    rank: regular
+    stats: { move: 6, shoot: 1, fight: 1, physique: 1, nerve: 1, tech: 0, wounds: 1, size: 2 }
+    armour: flak
+    weapon: s78_lasgewehr
+    weapon_options: [s78_schrotflinte]
+    melee: knife
+    grenades: [frag]
+    gear: []
+    gear_options: [breaching_charge]
+    skills: {}
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: line infantry"
+
+  - id: s78_werfer
+    faction: sturm78
+    name: Werfergrenadier
+    role: Grenade launcher
+    class: trooper
+    rank: regular
+    stats: { move: 6, shoot: 1, fight: 1, physique: 1, nerve: 1, tech: 0, wounds: 1, size: 2 }
+    armour: flak
+    weapon: s78_laspistole
+    melee: knife
+    grenades: [frag, smoke]
+    gear: [s78_granatwerfer]
+    skills: {}
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: grenadier with launcher"
+
+  - id: s78_mg_gunner
+    faction: sturm78
+    name: MG Gunner
+    role: Laser-MG
+    class: specialist
+    rank: regular
+    stats: { move: 6, shoot: 1, fight: 1, physique: 2, nerve: 1, tech: 0, wounds: 1, size: 2 }
+    armour: flak
+    weapon: s78_laser_mg
+    melee: knife
+    grenades: [frag]
+    gear: []
+    skills: {}
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: light laser machine gun"
+
+  - id: s78_autokanonier
+    faction: sturm78
+    name: Autocannon Gunner
+    role: Autokanone
+    class: specialist
+    rank: regular
+    stats: { move: 5, shoot: 1, fight: 1, physique: 2, nerve: 1, tech: 0, wounds: 1, size: 2 }
+    armour: flak
+    weapon: s78_autokanone
+    melee: knife
+    grenades: [frag]
+    gear: []
+    skills: {}
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: autocannon gunner"
+
+  - id: s78_sanitaeter
+    faction: sturm78
+    name: Sanitäter
+    role: Medic
+    class: specialist
+    rank: regular
+    stats: { move: 6, shoot: 0, fight: 0, physique: 1, nerve: 1, tech: 2, wounds: 1, size: 2 }
+    armour: flak
+    weapon: s78_laspistole
+    melee: unarmed
+    grenades: []
+    gear: [trauma_kit]
+    skills: {}
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: medic or nurse"
+
+  - id: s78_feldmechaniker
+    faction: sturm78
+    name: Feldmechaniker
+    role: Technician
+    class: specialist
+    rank: regular
+    stats: { move: 6, shoot: 0, fight: 1, physique: 1, nerve: 1, tech: 2, wounds: 1, size: 2 }
+    armour: flak
+    weapon: null
+    melee: breaching_tool
+    grenades: []
+    gear: [breaching_tool, hacking_rig]
+    skills: {}
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: mechanic or tech-adept"
+
+  - id: s78_funker
+    faction: sturm78
+    name: Funker
+    role: Radio operator
+    class: specialist
+    rank: regular
+    stats: { move: 6, shoot: 1, fight: 1, physique: 1, nerve: 1, tech: 1, wounds: 1, size: 2 }
+    armour: flak
+    weapon: s78_lasgewehr
+    melee: knife
+    grenades: [frag]
+    gear: [command_uplink]
+    skills: {}
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: vox or radio operator"
+
+  - id: s78_pionier
+    faction: sturm78
+    name: Pionier
+    role: Combat engineer
+    class: trooper
+    rank: regular
+    stats: { move: 6, shoot: 1, fight: 1, physique: 2, nerve: 1, tech: 1, wounds: 1, size: 2 }
+    armour: flak
+    weapon: s78_schrotflinte
+    weapon_options: [s78_lasgewehr]
+    melee: breaching_tool
+    grenades: [frag, smoke]
+    gear: [s78_sprengladung]
+    skills: {}
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: engineer or sapper"
+
+  - id: s78_scharfschuetze
+    faction: sturm78
+    name: Scharfschütze
+    role: Sniper
+    class: specialist
+    rank: veteran
+    stats: { move: 6, shoot: 2, fight: 1, physique: 1, nerve: 2, tech: 0, wounds: 1, size: 2 }
+    armour: flak
+    weapon: s78_scharfschuetzengewehr
+    melee: knife
+    grenades: []
+    gear: [camo_cloak]
+    skills: { marksman: 1 }
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: sniper"
+
+  - id: s78_sturm_feldwebel
+    faction: sturm78
+    name: Sturmgrenadier Feldwebel
+    role: Assault leader
+    class: leader
+    rank: veteran
+    stats: { move: 6, shoot: 2, fight: 2, physique: 1, nerve: 3, tech: 0, wounds: 1, size: 2 }
+    armour: composite
+    weapon: s78_hochenergie
+    weapon_options: [s78_plasmapistole]
+    melee: s78_grabenkeule
+    grenades: [frag, smoke]
+    gear: []
+    skills: { leader: 1 }
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: heavy grenadier sergeant"
+
+  - id: s78_sturmgrenadier
+    faction: sturm78
+    name: Sturmgrenadier
+    role: Assault grenadier
+    class: trooper
+    rank: veteran
+    stats: { move: 6, shoot: 2, fight: 2, physique: 1, nerve: 2, tech: 0, wounds: 1, size: 2 }
+    armour: composite
+    weapon: s78_hochenergie
+    weapon_options: [s78_plasmagewehr]
+    melee: knife
+    grenades: [frag, smoke]
+    gear: []
+    skills: {}
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: heavy grenadier in carapace"
+
+  - id: s78_leutnant
+    faction: sturm78
+    name: Leutnant
+    role: Platoon commander
+    class: character
+    rank: veteran
+    stats: { move: 6, shoot: 2, fight: 2, physique: 1, nerve: 3, tech: 0, wounds: 1, size: 2 }
+    armour: flak
+    weapon: s78_plasmapistole
+    weapon_options: [s78_laspistole]
+    melee: s78_saebel
+    grenades: [frag]
+    gear: []
+    skills: { leader: 1 }
+    miniatures: "Valour Korps (The Makers Cult) or Death Korps of Krieg: officer"
+
+  - id: s78_general_klaus
+    faction: sturm78
+    name: General Klaus
+    role: Battalion commander
+    class: character
+    rank: elite
+    stats: { move: 6, shoot: 3, fight: 2, physique: 2, nerve: 4, tech: 1, wounds: 2, size: 2 }
+    armour: composite
+    weapon: s78_plasmapistole
+    melee: s78_saebel
+    grenades: [frag]
+    gear: [command_uplink]
+    skills: { leader: 1 }
+    miniatures: "Valour Korps (The Makers Cult): General Klaus"

@@ -16,10 +16,10 @@ public class ContentLoadingTests
     public void CountsMatchPythonValidator()
     {
         // tools/validate_content.py: "82 troop types, 28 elements, 18 teams, 15 gear items, 9 behavior profiles, 4 vessels."
-        Assert.Equal(93, Set.Troops.Troops.Count);
+        Assert.Equal(107, Set.Troops.Troops.Count);
         Assert.Equal(37, Set.Factions.Elements.Count);
-        Assert.Equal(18, Set.Rosters.Teams.Count);
-        Assert.Equal(21, Set.Gear.Gear.Count);
+        Assert.Equal(25, Set.Rosters.Teams.Count);
+        Assert.Equal(23, Set.Gear.Gear.Count);
         Assert.Equal(10, Set.Behaviors.Behaviors.Count);
         Assert.Equal(4, Set.Layouts.Vessels.Count);
     }

@@ -65,6 +65,19 @@ elements = ids(C["factions"]["elements"], "elements")
 teams = ids(C["rosters"]["teams"], "rosters.teams")
 ids(C["rosters"]["starting_forces"], "rosters.starting_forces")
 
+# Faction doctrines (decision 7.18): optional rules every troop of a faction follows.
+for f in C["factions"]["factions"]:
+    seen = set()
+    for d in f.get("doctrines", []):
+        w = f"faction {f['id']} doctrine {d.get('id')}"
+        if not d.get("id") or d["id"] in seen:
+            errors.append(f"{w}: needs a unique id")
+        seen.add(d.get("id"))
+        if not d.get("name") or not d.get("text"):
+            errors.append(f"{w}: needs a name and text")
+        if d.get("status") not in ("settled", "proposed"):
+            errors.append(f"{w}: status must be settled or proposed")
+
 for w in C["weapons"]["ranged"] + C["weapons"]["thrown"] + C["weapons"].get("demolitions", []):
     for k in w.get("keywords", []):
         need(k, kw_weapon, f"weapon {w['id']} keyword")
@@ -479,6 +492,33 @@ for cf in campaign_files:
             for k in (n.get("effects") or {}):
                 if k not in EFFECTS:
                     errors.append(f"{w} mission {m['label']} {n.get('grade')}: unknown effect '{k}'")
+
+
+# Named-soldier rosters (docs/rosters/*.yaml, decision 7.19): troops, teams and advances due.
+ranged_ids = {w["id"] for w in C["weapons"]["ranged"]}
+every = Cp["advances"]["every"]
+for rf in sorted((ROOT / "docs/rosters").glob("*.yaml")):
+    rd = yaml.safe_load(rf.read_text())
+    w = f"roster {rf.name}"
+    if rd.get("kind") != "roster":
+        errors.append(f"{w}: kind must be roster")
+        continue
+    need(rd.get("faction"), factions, f"{w} faction")
+    for ft in rd.get("fireteams", []):
+        need(ft.get("team"), teams, f"{w} fireteam {ft.get('name')}")
+        for sd in ft.get("soldiers", []):
+            sw = f"{w} soldier {sd.get('name')}"
+            need(sd.get("troop"), troops, f"{sw} troop")
+            tr = next((t for t in C["troops"]["troops"] if t["id"] == sd.get("troop")), None)
+            if tr and tr["faction"] != rd.get("faction"):
+                errors.append(f"{sw}: troop {tr['id']} is not of faction {rd.get('faction')}")
+            if sd.get("weapon") and tr and sd["weapon"] not in [tr["weapon"]] + tr.get("weapon_options", []):
+                errors.append(f"{sw}: weapon {sd['weapon']} is not one of its troop's options")
+            if sd.get("rank") not in ("green", "regular", "veteran", "elite"):
+                errors.append(f"{sw}: rank must be green, regular, veteran or elite")
+            xp, adv, due = sd.get("xp", 0), sd.get("advances", []), sd.get("advances_due", 0)
+            if xp // every != len(adv) + due:
+                errors.append(f"{sw}: {xp} XP gives {xp // every} advances, but {len(adv)} taken + {due} due")
 
 
 if errors:

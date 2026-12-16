@@ -441,6 +441,10 @@ def render_forces(key):
     f, section = key.split(".", 1)
     if f == "kit":
         return faction_kit(section)
+    if f == "doctrines":
+        fac = next(x for x in load("factions")["factions"] if x["id"] == section)
+        return table(["Doctrine", "Effect", "Status"],
+                     [(f'**{d["name"]}**', d["text"], "**Proposed**" if d["status"] == "proposed" else "—") for d in fac.get("doctrines", [])])
     if f == "troops":
         weapons = names("weapons", "ranged")
         melee = names("weapons", "melee")

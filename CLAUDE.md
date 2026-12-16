@@ -30,6 +30,7 @@ python3 tools/generate_mission.py ship --seed N --out docs/scenarios/missions/x.
 python3 tools/print_scenario.py --dashboard  # blank mission dashboard
 python3 tools/print_campaign.py              # campaign sheets (chapter 14): status, arc map, roster, reference
 python3 tools/print_campaign.py --arc docs/scenarios/arcs/<arc>/arc.yaml   # short arc sheet; print its missions with print_scenario.py
+python3 tools/print_campaign.py --roster docs/rosters/<roster>.yaml      # a named-soldier roster, filled in (decision 7.19)
 python3 tools/troop_values.py [--calibrate]   # troop values (chapter 15); --reference after editing values or troops (C# fixture)
 python3 tools/print_builder.py               # troop builder worksheet and cost tables
 python3 tools/packs.py docs/packs/<pack>.yaml   # check and price a pack; --reference after editing building.yaml, values or sample packs

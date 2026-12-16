@@ -192,6 +192,50 @@ teams:
       - { troop: gen_heavy_leader,   count: 1 }
       - { troop: gen_heavy_infantry, count: 4 }
 
+  # 78th Sturm Battalion. The grenadier squad is Stahlschild's organisation; the autocannon squad is Eisenfaust's.
+  - id: s78_grenadier_squad
+    name: 78th grenadier squad
+    faction: sturm78
+    type: line
+    summary: "An Unteroffizier, three Grenadiers, a Werfergrenadier and a Laser-MG gunner (Squad 2 \"Stahlschild\")."
+    slots: [{ troop: s78_unteroffizier, count: 1 }, { troop: s78_grenadier, count: 3 }, { troop: s78_werfer, count: 1 }, { troop: s78_mg_gunner, count: 1 }]
+  - id: s78_autocannon_squad
+    name: 78th autocannon squad
+    faction: sturm78
+    type: line
+    summary: "An Unteroffizier, three Grenadiers and an autocannon gunner (Squad 3 \"Eisenfaust\")."
+    slots: [{ troop: s78_unteroffizier, count: 1 }, { troop: s78_grenadier, count: 3 }, { troop: s78_autokanonier, count: 1 }]
+  - id: s78_aid_section
+    name: Aid and technical section
+    faction: sturm78
+    type: support
+    summary: "A Sanitäter and a Feldmechaniker attached from company and battalion: they keep the squad alive and its weapons working."
+    slots: [{ troop: s78_sanitaeter, count: 1 }, { troop: s78_feldmechaniker, count: 1 }]
+  - id: s78_pionier_squad
+    name: Pionier squad
+    faction: sturm78
+    type: assault
+    summary: "An Unteroffizier and three Pioniere with shotguns and demolition charges: they open bunkers and wire."
+    slots: [{ troop: s78_unteroffizier, count: 1 }, { troop: s78_pionier, count: 3 }]
+  - id: s78_sturm_squad
+    name: Sturmgrenadier squad
+    faction: sturm78
+    type: line
+    summary: "A Feldwebel and four Sturmgrenadiers in carapace with high-energy lasguns or plasma: the battalion's shock troops."
+    slots: [{ troop: s78_sturm_feldwebel, count: 1 }, { troop: s78_sturmgrenadier, count: 4 }]
+  - id: s78_sniper_team
+    name: Scharfschützen pair
+    faction: sturm78
+    type: support
+    summary: "Two snipers in camouflage cloaks, for overwatch over open ground."
+    slots: [{ troop: s78_scharfschuetze, count: 2 }]
+  - id: s78_command_section
+    name: Command section
+    faction: sturm78
+    type: support
+    summary: "A Funker and a Sanitäter; a Leutnant or General Klaus joins it as a character and calls the guns through the Funker."
+    slots: [{ troop: s78_funker, count: 1 }, { troop: s78_sanitaeter, count: 1 }]
+
 starting_forces:
   - id: poc_boarding_element
     name: Boarding element

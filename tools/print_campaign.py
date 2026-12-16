@@ -6,6 +6,9 @@ Writes docs/print/ImperatorBlack_campaign-sheets.pdf. Every table comes from con
 
 Short arcs: python3 tools/print_campaign.py --arc docs/scenarios/arcs/<arc>/arc.yaml
 Writes docs/print/arcs/ImperatorBlack_arc-<id>.pdf: the story, the mission flow, the short arc rules and the roster.
+
+Named-soldier rosters: python3 tools/print_campaign.py --roster docs/rosters/<roster>.yaml
+Writes docs/print/rosters/ImperatorBlack_roster-<id>.pdf: the roster sheet filled in, with each soldier's current attributes.
 """
 import sys
 from pathlib import Path
@@ -13,7 +16,7 @@ from pathlib import Path
 import yaml
 
 from reportlab.lib import colors
-from reportlab.lib.pagesizes import letter
+from reportlab.lib.pagesizes import landscape, letter
 from reportlab.lib.units import inch
 from reportlab.platypus import Flowable, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
@@ -311,7 +314,74 @@ def arc_sheet(path):
     return out
 
 
+
+ADVANCE_ATTR = {"Shoot": "shoot", "Fight": "fight", "Physique": "physique", "Nerve": "nerve", "Tech": "tech"}
+
+
+def soldier_stats(sd):
+    """A soldier's attributes: its troop profile plus the advances on the roster ("+1 Shoot (2)", "+1\" Move (7\")")."""
+    tr = next(t for t in ps.C["troops"]["troops"] if t["id"] == sd["troop"])
+    st = dict(tr["stats"])
+    for a in sd.get("advances", []):
+        if a.startswith('+1" Move'):
+            st["move"] += 1
+            continue
+        for word, key in ADVANCE_ATTR.items():
+            if a.startswith(f"+1 {word}"):
+                st[key] += 1
+    return tr, st
+
+
+def roster_sheet(path):
+    rf = ps.ROOT / path
+    rd = yaml.safe_load(rf.read_text())
+    out_dir = ps.OUT / "rosters"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"{ps.PREFIX}roster-{rd['id']}.pdf"
+    fac = ps.FACTIONS[rd["faction"]]
+    teams = {t["id"]: t["name"] for t in ps.C["rosters"]["teams"]}
+    ranks = {r["id"]: r["name"] for r in ps.C["core"]["ranks"]}
+    weapons = {w["id"]: w["name"] for w in ps.C["weapons"]["ranged"]}
+    every = CP["advances"]["every"]
+    story = [Paragraph(f'{rd["name"]}: roster', H1),
+             Paragraph(f'{fac["name"]}  ·  {rd.get("unit", "")}  ·  {rd.get("campaign", "")}', B),
+             Paragraph(rd.get("as_of", ""), S), Spacer(1, 4)]
+    for line in rd.get("conversion", []):
+        story.append(Paragraph(f"• {line}", S))
+    story += [Spacer(1, 4), Paragraph(f"An advance every {every} XP (chapter 14). Out: missions still to miss. "
+                                      "Cit.: citations, with Ehrenmarken (EM) held. Advance due: roll on the advance table.", S), Spacer(1, 4)]
+    head = ["Name", "Troop and fireteam", "Rank", "XP", "Advances taken", "Cit.", "Injuries", "Out", "Notes"]
+    WL = landscape(letter)[0] - 1.1 * inch
+    widths = [1.3 * inch, 1.35 * inch, 0.55 * inch, 0.35 * inch, 1.6 * inch, 0.5 * inch, 1.45 * inch, 0.35 * inch, WL - 7.45 * inch]
+    stat_head = ["Name", "MOV", "SHT", "FGT", "PHY", "NRV", "TEC", "W", "Weapon"]
+    stat_w = [1.6 * inch] + [0.42 * inch] * 7 + [2.0 * inch]
+    for ft in rd["fireteams"]:
+        rows, srows = [], []
+        for sd in ft["soldiers"]:
+            tr, st = soldier_stats(sd)
+            adv = "; ".join(sd.get("advances", [])) or "—"
+            if sd.get("advances_due"):
+                adv += f'  <b>[{sd["advances_due"]} due]</b>'
+            cit = str(sd.get("citations", 0)) + (f' ({sd["ehrenmarken"]} EM)' if sd.get("ehrenmarken") else "")
+            rows.append([f'<b>{sd["name"]}</b>', f'{tr["name"]}<br/>{teams[ft["team"]]}', ranks[sd["rank"]], sd.get("xp", 0), adv, cit,
+                         sd.get("injuries", "") or "—", sd.get("out", 0), sd.get("notes", "")])
+            dash = lambda v: "—" if v is None else v
+            wpn = weapons.get(sd.get("weapon") or tr["weapon"], "—")
+            srows.append([sd["name"], f'{st["move"]}"', dash(st["shoot"]), dash(st["fight"]), dash(st["physique"]),
+                          dash(st["nerve"]), dash(st["tech"]), st["wounds"], wpn])
+        stats = grid(stat_head, srows, stat_w, font=ps.style(6.8, leading=8.2))
+        stats.hAlign = "LEFT"
+        story += [Paragraph(ft["name"], H2), grid(head, rows, widths, font=ps.style(6.8, leading=8.2)), Spacer(1, 3), stats, Spacer(1, 8)]
+    story += [Paragraph("Replacements and new soldiers", H2), grid(head, [], widths, blank=4, row_h=0.34 * inch)]
+    doc = SimpleDocTemplate(str(out), pagesize=landscape(letter), leftMargin=0.55 * inch, rightMargin=0.55 * inch,
+                            topMargin=0.45 * inch, bottomMargin=0.45 * inch, title=f'{rd["name"]}: roster', author="Imperator Black")
+    doc.build(story)
+    return out
+
 def main():
+    if "--roster" in sys.argv:
+        print(f"Wrote {roster_sheet(sys.argv[sys.argv.index('--roster') + 1]).relative_to(ps.ROOT)}")
+        return
     if "--arc" in sys.argv:
         print(f"Wrote {arc_sheet(sys.argv[sys.argv.index('--arc') + 1]).relative_to(ps.ROOT)}")
         return

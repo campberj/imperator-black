@@ -95,6 +95,15 @@ Armour and Wounds multiply the whole total. A model that survives twice as many 
 | Twin blaster cannons (Separatist Alliance) | 21.1 | 31.7 | 42.2 | 52.8 | 63.3 |
 | Heavy blaster cannon (Separatist Alliance) | 16.9 | 25.3 | 33.8 | 42.2 | 50.7 |
 | DT-12 heavy blaster pistol (Separatist Alliance) | 7.3 | 10.9 | 14.6 | 18.2 | 21.9 |
+| Lasgewehr M.38 (78th Sturm Battalion) | 8.3 | 12.5 | 16.6 | 20.8 | 24.9 |
+| Laspistole (78th Sturm Battalion) | 3.8 | 5.7 | 7.6 | 9.5 | 11.4 |
+| Plasmapistole (78th Sturm Battalion) | 10.1 | 15.1 | 20.2 | 25.2 | 30.3 |
+| Schrotflinte (78th Sturm Battalion) | 12.7 | 19 | 25.4 | 31.8 | 38.1 |
+| Hochenergie-Lasgewehr (78th Sturm Battalion) | 10.4 | 15.6 | 20.8 | 26 | 31.2 |
+| Plasmagewehr (78th Sturm Battalion) | 13.7 | 20.5 | 27.4 | 34.2 | 41.1 |
+| Scharfschützengewehr (78th Sturm Battalion) | 12.6 | 18.9 | 25.2 | 31.5 | 37.8 |
+| Laser-MG M.40 (78th Sturm Battalion) | 21.1 | 31.7 | 42.2 | 52.8 | 63.3 |
+| Autokanone (78th Sturm Battalion) | 18.7 | 28 | 37.4 | 46.8 | 56.1 |
 <!-- /table -->
 
 A weapon's base value starts from the average wound row it deals on a hit against Armour 0, 1 and 2. A fight is won by the hit that puts a model Down, so harder hits are worth more than their row: the row is raised to the power 1.5, scaled so a 2d8, AP 0 weapon keeps its row, then doubled. A heavy, armour-piercing weapon costs more than its row alone would say, and a light one less. Melee weapons use the same curve at three-quarters weight. The base value is then adjusted for range, Auto N (each target after the first counts 0.6), Explosion (X), and keywords: Handy and Suppressing add to it, while Cumbersome and One per round take away. A launcher with a choice of rounds uses its best round, plus 10% for the choice.
@@ -111,6 +120,8 @@ A weapon's base value starts from the average wound row it deals on a hit agains
 | Lightsaber | 6.8 | 10.2 | 13.6 | 17 | 20.4 |
 | Electrostaff | 5.2 | 7.8 | 10.4 | 13 | 15.6 |
 | Vibrosword | 5.2 | 7.8 | 10.4 | 13 | 15.6 |
+| Grabenkeule (trench club) | 4.3 | 6.4 | 8.6 | 10.8 | 12.9 |
+| Offizierssäbel | 5.2 | 7.8 | 10.4 | 13 | 15.6 |
 <!-- /table -->
 
 ### Gear, grenades and skills
@@ -139,6 +150,8 @@ A weapon's base value starts from the average wound row it deals on a hit agains
 | Stim injector | 2 |
 | Command uplink | 2 |
 | Motion scanner | 3 |
+| Granatwerfer | 3.5 × Shoot multiplier |
+| Sprengladung (demolition charge) | 4 |
 <!-- /table -->
 
 <!-- table:values.grenades -->
@@ -148,6 +161,7 @@ A weapon's base value starts from the average wound row it deals on a hit agains
 | Flashbang | 1.5 × Physique multiplier |
 | Smoke grenade | 1 |
 | Thermal detonator | 3 × Physique multiplier |
+| Leuchtgranate (flare) | 1 |
 <!-- /table -->
 
 <!-- table:values.skills -->
